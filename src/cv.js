@@ -180,6 +180,15 @@ window.CVfromSL=(c,topic)=>{let t=T.find(x=>x.slId===c.id);
    dr:[{to:c.u,x:neg?'Halo Kak, mohon maaf atas ketidaknyamanannya. Laporan Kakak sudah kami terima dan kami teruskan ke petugas terkait. Kami kabari lagi di sini ya 🙏':'Halo Kak, terima kasih sudah menyampaikan. Info terkini bisa dipantau di akun ini ya 🙏'}],log:[{t:clock(),x:'Diteruskan dari Social Listening',k:'b'}]};
   T.unshift(t);audit('Utas dibuat dari Social Listening',t.id+' · '+c.id)}
  cur=t.id;tab=t.st;window.ICCshow('cv');ICC.toast('Utas #'+t.id+' dibuka di Percakapan Medsos','b')};window.CVrefresh=()=>{if(!$('#cvv').hidden)render();else badge();window.ADmini&&window.ADmini()};
+/* new incoming mention from the live stream on the Command Center map (DEMO) */
+window.CVnew=o=>{const neg=o.sent==='neg';
+ const t={id:'MS-0'+(++nx),pf:o.pf,u:o.u,st:'baru',own:null,pub:0,sla:15,hist:'Belum pernah',sent:neg?'Negatif':'Netral',day:0,kat:o.kat,ruas:o.ruas,live:1,
+  sum:'Masuk langsung dari <b>Command Center · live aduan</b> ('+esc(o.ruas)+'). Belum ada balasan.',
+  msgs:[{w:'u',u:o.u,t:clock(),x:o.x,nw:1}],
+  ask:[{h:o.type==='Pertanyaan'?'Pertanyaan baru':'Keluhan baru',tg:[[o.kat,'b'],[o.ruas,'b']],p:'AI hanya memakai fakta yang sudah terverifikasi data '+OPS+'.',a:neg?'Balas dengan empati, ajak ke DM bila butuh data pribadi':'Jawab singkat dengan info terkini ruas'}],
+  dr:[{to:o.u,x:neg?'Halo Kak, mohon maaf atas ketidaknyamanannya. Laporan Kakak di '+o.ruas+' sudah kami teruskan ke petugas di lapangan. Kami kabari lagi di sini ya 🙏':'Halo Kak, terima kasih pertanyaannya. Kami cek dulu info terkini di '+o.ruas+' dan segera kami kabari di sini ya 🙏'}],
+  log:[{t:clock(),x:'Masuk dari live aduan Command Center',k:'b'}]};
+ T.unshift(t);audit('Aduan baru masuk',t.id+' · '+o.pf+' · '+o.ruas);window.CVrefresh&&window.CVrefresh();return t};
 window.CVopen=id=>{if(get(id)){cur=id;tab=get(id).st}window.ICCshow('cv')};
 /* menu item, next to Manajemen Aduan */
 {const ad=[...document.querySelectorAll('.nv')].find(n=>n.textContent.includes('Manajemen Aduan'));
