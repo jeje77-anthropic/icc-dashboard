@@ -1,0 +1,51 @@
+{
+/* Review & Approval: one queue, grouped by risk tier. Mirrors the approval items every section already sends here (ICC.addAp). DEMO DATA. */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clock=()=>($('.clock b')?.textContent||'14:32').slice(0,5).replace(':','.');
+const card=()=>$$('.card').find(c=>/Draf AI Menunggu/.test($('.ch h3',c)?.textContent||''));
+const audit=(a,d)=>window.PBaudit&&window.PBaudit(a,d);
+const DONE=[],ESC=new Set();
+const src=m=>/Multichannel/i.test(m)?'Multichannel':/hak jawab|klarifikasi|media/i.test(m)?'Media & Reputasi':/rekomendasi|pengalihan/i.test(m)?'Rekomendasi AI':'Command Center';
+const items=()=>{const c=card();return c?$$('.ap',c).filter(a=>!a.classList.contains('gone')):[]};
+const metaOf=a=>{const h=$('.h',a);return [...h.childNodes].filter(n=>!(n.nodeType===1&&(n.classList.contains('tag')||n.classList.contains('aib')))).map(n=>n.textContent).join('').trim()};
+const tierOf=a=>/KRITIS|KRISIS/i.test($('.tag',a)?.textContent||'')||/kecelakaan|korban|krisis/i.test($('.tt',a)?.textContent||'')?'k':'s';
+/* challenger (Penantang) note: a rule of thumb per content type, never blocks */
+const pen=(tt,meta)=>/kecelakaan|korban/i.test(tt)?['w','△ Penantang: tambahkan kalimat empati, hindari "lalu lintas terganggu" bila ada korban']:/tarif|hoaks|klarifikasi|hak jawab/i.test(tt+' '+meta)?['w','△ Penantang: hindari kata "hoaks" di judul, bisa memancing debat']:['ok','✓ Penantang: aman'];
+const TIERS={k:['Krisis','jalur cepat · persetujuan pimpinan · batas 10 menit, lalu naik ke pejabat cadangan'],s:['Sensitif','jalur lengkap · satu penyetuju di Corporate Communication']};
+const RULES=[['Pemeliharaan terjadwal','Template: lokasi, KM, jam, lajur, saran rute. Syarat: jadwal resmi dari unit pemeliharaan.',1],
+ ['Contraflow & one way','Template: ruas, KM, jam buka-tutup. Syarat: perintah resmi dari TCC dan kepolisian.',1],
+ ['Ganjil-genap','Template: ruas, jam berlaku. Syarat: jadwal resmi.',1],
+ ['Info cuaca & jalan licin','Template: ruas, KM, saran berkendara. Syarat: peringatan resmi cuaca dan laporan petugas.',0]];
+const SAMPLE=[['06.00','Contraflow KM 47–65 dibuka','template contraflow','sesuai perintah TCC'],['06.00','Ganjil-genap Japek berlaku','template ganjil-genap','sesuai jadwal'],['05.30','Pemeliharaan Jagorawi KM 12 selesai','template pemeliharaan','sesuai jadwal unit']];
+let showS=false;
+function row(a,i){const tg=$('.tag',a),meta=metaOf(a),fc=$('.fc',a),btns=$$('.ft button',a),tt=$('.tt',a)?.textContent||'';
+ const fcC=fc?(fc.classList.contains('w')?'w':/✕|tidak sesuai|beda/i.test(fc.textContent)?'x':'ok'):'',p=fcC==='x'?null:pen(tt,meta),k=tierOf(a);
+ return`<div class="rv-it" data-i="${i}"><span class="tg"><span class="rv-tag ${tg?esc(tg.className.replace('tag','').trim()):''}">${esc(tg?tg.textContent:'')}</span><em>${esc(src(meta+' '+tt))}</em></span>
+  <span class="bd"><b data-t="1">${esc(tt)}</b><p>${esc(meta)} · ${esc($('.pv',a)?.textContent||'')}</p></span>
+  <span class="fc"><span class="${fcC}">${fcC==='x'?'✕':'✓'} Verifikasi: ${esc(fc?fc.textContent.replace(/^[✓✕⚠]\s*/,'').replace(/^Cek fakta AI:\s*/i,''):'sesuai')}</span>${p?`<span class="pn ${p[0]}">${esc(p[1])}</span>`:''}<small>${$$('.chs .chi',a).length} kanal tujuan</small></span>
+  <span class="ac">${btns.map((b,j)=>`<button class="s-btn sm ${b.classList.contains('ok')?'y':''}" data-b="${j}">${esc(b.textContent)}</button>`).join('')}${k==='k'&&fcC!=='x'?`<button class="s-btn sm rv-up" data-up="1">${ESC.has(tt)?'✓ Dinaikkan':'Naik ke pimpinan'}</button>`:''}</span></div>`}
+function render(){
+ const L=items();$('#rCnt').textContent=L.length?L.length+' konten':'';
+ const grp=k=>L.map((a,i)=>[a,i]).filter(([a])=>tierOf(a)===k);
+ $('#rList').innerHTML=['k','s'].map(k=>{const G=grp(k);return`<div class="rv-tier ${k}"><b>${TIERS[k][0]}</b><span>${TIERS[k][1]}</span></div>`+(G.map(([a,i])=>row(a,i)).join('')||'<p class="rv-emp">Tidak ada.</p>')}).join('')+
+  `<div class="rv-tier r"><b>Rutin</b><span>tidak perlu persetujuan satu per satu · berjalan dengan aturan di kanan</span></div>
+  <div class="rv-auto">Contraflow KM 47–65 dibuka 06.00 · ganjil-genap Japek · pemeliharaan Jagorawi KM 12. Semua lewat template yang disetujui · <u id="rSmp">${showS?'tutup sampel':'lihat sampel untuk diaudit →'}</u></div>
+  ${showS?`<div class="rv-smp">${SAMPLE.map((s,j)=>`<div><span>${esc(s[0])}</span><b>${esc(s[1])}</b><em>${esc(s[2])} · ${esc(s[3])}</em><button class="s-btn sm" data-sm="${j}">${s[4]?'✓ Diaudit':'Tandai sudah diaudit'}</button></div>`).join('')}</div>`:''}`;
+ $$('#rList .rv-it').forEach(el=>{const a=L[+el.dataset.i],btns=$$('.ft button',a),title=$('.tt',a)?.textContent||'';
+  $('[data-t]',el).onclick=()=>$('.tt',a).click();
+  const up=$('[data-up]',el);if(up)up.onclick=()=>{if(ESC.has(title))return;ESC.add(title);audit('Eskalasi','Review & Approval · '+title+' → Pimpinan CC');window.ICC&&ICC.toast('⤴ Dinaikkan ke Pimpinan CC: '+title,'p');render()};
+  $$('[data-b]',el).forEach(b=>b.onclick=()=>{const o=btns[+b.dataset.b];if(!o)return;const ok=o.classList.contains('ok');
+   o.click();if(ok){DONE.unshift([clock(),'Disetujui',title]);audit('Disetujui',title)}setTimeout(render,500)})});
+ const sm=$('#rSmp');if(sm)sm.onclick=()=>{showS=!showS;render()};
+ $$('#rList [data-sm]').forEach(b=>b.onclick=()=>{const s=SAMPLE[+b.dataset.sm];if(s[4])return;s[4]=1;audit('Audit sampel',s[1]);render()});
+ $('#rDone').innerHTML=DONE.map(d=>`<div class="rv-dn"><span>${esc(d[0])}</span><span><span class="rv-tag ok">${esc(d[1])}</span></span><span>${esc(d[2])}</span></div>`).join('')||'<p class="rv-emp">Belum ada keputusan di sesi ini.</p>';
+ $('#rRules').innerHTML=RULES.map((r,j)=>`<div class="rv-rl"><div><b>${esc(r[0])}</b><p>${esc(r[1])}</p>${r[2]?'':'<p class="nt">Belum disetujui. Masih lewat persetujuan biasa.</p>'}</div>${r[2]?`<span class="rv-tag ok">Aktif</span>`:`<button class="s-btn sm y" data-rl="${j}">Setujui aturan</button>`}</div>`).join('');
+ $$('#rRules [data-rl]').forEach(b=>b.onclick=()=>{const r=RULES[+b.dataset.rl];r[2]=1;audit('Aturan disetujui',r[0]);window.ICC&&ICC.toast('✓ Aturan "'+r[0]+'" aktif','g');render()});
+}
+let built=false;
+const rvBadge=()=>{const n=$$('.nv').find(x=>x.textContent.includes('Review')),bd=n&&$('.bd',n);if(bd)bd.textContent=items().length};
+setInterval(rvBadge,1500);rvBadge();
+window.RVrender=()=>{if(!built){built=true;$('#rBack').onclick=()=>window.ICCshow('dash')}render()};
+{const c=card(),l=c&&$('.ch .lnk',c);if(l){l.style.cursor='pointer';l.onclick=e=>{e.stopPropagation();window.ICCshow('rv')}}}
+}

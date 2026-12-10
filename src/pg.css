@@ -1,0 +1,28 @@
+.pgv .s-top{display:flex;align-items:center;gap:12px}
+.pg-sp{flex:1}
+.pg-tabs{display:flex;border:1px solid var(--sl,#1d3c66);border-radius:9px;overflow:hidden}
+.pg-tabs button{background:transparent;border:0;color:var(--sm,#9fb3cc);font:inherit;font-size:12.5px;padding:7px 14px;cursor:pointer}
+.pg-tabs button.on{background:#F2B705;color:#06162D;font-weight:700}
+.pg-sub{color:var(--sm,#9fb3cc);font-size:13px;margin:4px 0 14px}
+.pg-tb{width:100%;border-collapse:collapse;font-size:12.8px;background:transparent;color:inherit;border-radius:0;table-layout:auto}
+.pg-tb thead,.pg-tb tr{background:transparent}
+.pg-tb th{background:transparent;text-align:left;font-size:11px;letter-spacing:.04em;color:var(--sm,#9fb3cc);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--sl,#1d3c66)}
+.pg-tb td{padding:10px;border-bottom:1px solid var(--sl,#1d3c66);vertical-align:middle;white-space:normal;color:inherit}
+.pgv .pg-tb tr:hover td{background:rgba(120,150,190,.08)}
+.pg-tb small{display:block;color:var(--sm,#9fb3cc);font-size:11.5px}
+.pg-tb select,.pg-in select,.pg-in input{background:transparent;color:inherit;border:1px solid var(--sl,#1d3c66);border-radius:7px;padding:5px 8px;font:inherit;font-size:12.5px}
+.pg-tb select option,.pg-in select option{color:#0f223f}
+.pg-st{font-size:11.5px;font-weight:700}
+.pg-st.on{color:#3fbf86}.pg-st.off{color:var(--sm,#9fb3cc)}.pg-st.demo{color:#f2c94c}
+.pg-ac{display:flex;gap:6px;justify-content:flex-end}
+.pg-in{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.pg-in input{min-width:200px}
+.pg-mx td,.pg-mx th{text-align:center}
+.pg-mx td:first-child,.pg-mx th:first-child{text-align:left}
+.pg-ck{display:inline-flex;width:22px;height:22px;border-radius:6px;border:1px solid var(--sl,#1d3c66);align-items:center;justify-content:center;cursor:pointer;font-size:13px;font-weight:700;user-select:none}
+.pg-ck.y{background:rgba(63,191,134,.18);border-color:#3fbf86;color:#3fbf86}
+.pg-ck.lk{cursor:not-allowed;opacity:.55}
+.pg-note{font-size:11.5px;color:var(--sm,#9fb3cc);margin-top:8px;line-height:1.5}
+.pg-lv{font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:5px;background:rgba(120,150,190,.18);color:#9fb7d6}
+.pg-lv.k{background:rgba(229,83,75,.16);color:#ff8f88}.pg-lv.p{background:rgba(242,183,5,.16);color:#f2c94c}
+.pg-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}

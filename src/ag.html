@@ -1,0 +1,25 @@
+<section class="slv agv" id="agv" hidden>
+  <div class="s-top">
+    <span class="s-back" id="gBack">← Command Center</span>
+    <h1>Agen AI · Tata Kelola Informasi</h1>
+    <span class="s-demo">DEMO DATA</span>
+    <span class="ga-tr"><button class="s-btn" id="gPlay">▶ Putar skenario</button><button class="s-btn ga-stop" id="gStop">■ Hentikan semua agen otomatis</button></span>
+  </div>
+  <p class="ga-sub">AI menyiapkan, manusia memutuskan. Setiap informasi melewati rangkaian agen yang sama sebelum sampai ke publik.</p>
+  <div class="s-c ga-net" id="gNetW"><div class="gn-stage"><canvas id="gNet" role="img" aria-label="Grafik interaksi antar agen AI"></canvas></div>
+    <div class="gn-lg"><span><i class="d"></i>data mengalir</span><span><i class="h"></i>data ditahan (tidak cocok)</span><span><i class="o"></i>perintah Orchestrator</span><span><s></s>umpan balik / kirim ulang</span><span><i class="hm"></i>menunggu keputusan manusia</span></div>
+    <div class="gn-talk"><small>PERCAKAPAN ANTAR AGEN · LANGSUNG</small><div id="gTalk"></div></div>
+  </div>
+  <div class="ga-g">
+    <div class="s-c"><div class="s-ch"><h3>Alur agen</h3></div>
+      <p class="ga-h">Klik agen untuk melihat pekerjaannya. Data yang tidak lolos cek ditahan dan tidak ditampilkan.</p>
+      <div class="ga-flow" id="gFlow"></div>
+    </div>
+    <div class="s-c ga-pn" id="gPanel"></div>
+  </div>
+  <div class="ga-g b">
+    <div class="s-c" id="gHeldC"><div class="s-ch"><h3>Data ditahan</h3></div><p class="ga-h">Tidak ditampilkan di dashboard dan tidak dipakai AI sampai dicek petugas.</p><div id="gHeld"></div></div>
+    <div class="s-c"><div class="s-ch"><h3>Pengaturan otonomi</h3></div><p class="ga-h">Apa yang boleh dijalankan AI sendiri. Setiap perubahan tercatat di log audit.</p><div id="gAuto"></div>
+      <p class="ga-note"><b>Terbatas</b> = AI menjalankan hanya dengan template yang sudah disetujui dan data TCC terverifikasi. Petugas mengaudit sampel dan bisa menghentikan kapan saja.</p></div>
+  </div>
+</section>

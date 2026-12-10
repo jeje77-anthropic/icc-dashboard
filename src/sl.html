@@ -1,0 +1,41 @@
+<section class="slv" id="slv" hidden>
+  <div class="s-top">
+    <span class="s-back" id="sBack">← Command Center</span>
+    <h1>Social Listening &amp; Sentiment Analysis</h1>
+    <span class="s-demo">DEMO DATA</span>
+    <div class="s-ing" id="sIng"><i></i><span id="sIngT">Data demo · belum terhubung API</span><button class="s-btn sm" id="sIngB">Jeda</button></div>
+    <select class="s-sel" id="sRole" title="Peran pengguna"><option value="analis">Peran: Analis Corp Comm</option><option value="spv">Peran: Supervisor</option><option value="viewer">Peran: Viewer (hanya lihat)</option></select>
+    <button class="s-btn" id="sAudit">≣ Audit log</button>
+    <button class="s-btn" id="sApi">⚙ Integrasi API</button>
+    <div class="s-sub">Percakapan publik di media sosial tentang ruas tol dan layanan</div>
+  </div>
+
+  <div class="s-fbar">
+    <div class="s-seg" id="sPer"><span data-d="1">24 jam</span><span data-d="7" class="on">7 hari</span><span data-d="30">30 hari</span></div>
+    <div class="s-pf" id="sPf"></div>
+    <select class="s-sel" id="sSen"><option value="">Semua sentimen</option><option value="pos">Positif</option><option value="neu">Netral</option><option value="neg">Negatif</option><option value="irr">Tidak relevan</option></select>
+    <select class="s-sel" id="sCat"></select>
+    <div class="s-q">⌕<input id="sQ" placeholder="Cari kata kunci, hashtag, ruas, gerbang…"></div>
+    <button class="s-btn sm" id="sReset">Reset filter</button>
+  </div>
+
+  <div class="s-tabs" id="sTabs">
+    <span data-t="ov" class="on">Overview Interaksi</span>
+    <span data-t="se">Analisis Sentimen</span>
+    <span data-t="ch">Performa Kanal</span>
+    <span data-t="tr">Trending Issues &amp; Early Warning <em id="sAlertN">0</em></span>
+    <span data-t="rp">Laporan &amp; Insight</span>
+  </div>
+  <div class="s-pane on" id="p-ov"></div>
+  <div class="s-pane" id="p-se"></div>
+  <div class="s-pane" id="p-ch"></div>
+  <div class="s-pane" id="p-tr"></div>
+  <div class="s-pane" id="p-rp"></div>
+  <div class="s-flow" style="margin-top:18px">
+    <div class="s-flowh"><b>Alur kerja social sentiment</b><span style="margin-left:auto" class="s-legend"><span><i style="background:#5b3fd6"></i>AI Agent</span><span><i style="background:#a1790a"></i>Tim Corp Comm (manusia)</span><span><i style="background:#1d6b6b"></i>Unit operasional</span></span></div>
+    <div class="s-ph"><span>Akuisisi &amp; analisis AI</span><span>Penyajian &amp; review</span><span>Verifikasi &amp; aksi</span><span>Monitoring &amp; laporan</span></div>
+    <div class="s-steps" id="sSteps"></div>
+  </div>
+
+  <div class="s-tip" id="sTip"></div>
+</section>

@@ -1,0 +1,6 @@
+.cs-src{margin-top:10px;background:#0a2040;border:1px dashed #2e5c94;border-radius:9px;padding:8px 11px;font-size:12.5px;color:#c7d5e8;font-style:italic}.cs-src small{display:block;font-style:normal;font-size:10.5px;color:#8fa6c4;font-weight:700;margin-bottom:2px}
+.cs-prev{background:#f5f7fb;border-radius:12px;padding:10px 12px;margin-top:2px}.cs-ph{display:flex;align-items:center;gap:8px;margin-bottom:6px}.cs-ph b{color:#0b1b33;font-size:13px;display:block}.cs-ph small{color:#667;font-size:11px}
+.cs-av{width:30px;height:30px;border-radius:50%;background:#0b2a5c;color:#f6c21c;display:grid;place-items:center;font-weight:800;font-size:11px}
+.cs-prev textarea{width:100%;background:#fff !important;color:#1b2a3a !important;border:1px solid #d5dde8 !important;font-size:13px;line-height:1.5}
+.cs-cc{text-align:right;font-size:11px;color:#667;margin-top:3px}
+#cTab{margin-top:0}

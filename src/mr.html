@@ -1,0 +1,47 @@
+<section class="slv mrv" id="mrv" hidden>
+  <div class="s-top">
+    <span class="s-back" id="mBack">← Command Center</span>
+    <h1>Media &amp; Reputasi</h1>
+    <span class="s-demo">DEMO DATA</span>
+    <div class="s-ing" id="mIng"><i></i><span id="mIngT">12 media contoh · belum terhubung</span></div>
+    <button class="s-btn" id="mClip">📄 Buat clipping media</button>
+    <div class="s-sub">Berita media tentang ruas tol dan perusahaan, diringkas AI</div>
+  </div>
+
+  <div class="s-fbar">
+    <div class="s-seg" id="mPer"><span data-d="1">24 jam</span><span data-d="7" class="on">7 hari</span><span data-d="30">30 hari</span></div>
+    <div class="s-seg" id="mTyp"></div>
+    <select class="s-sel" id="mTone"><option value="">Semua tone</option><option value="pos">Positif</option><option value="neu">Netral</option><option value="neg">Negatif</option></select>
+    <select class="s-sel" id="mRuas"></select>
+    <div class="s-q">⌕<input id="mQ" placeholder="Cari judul, media, ruas, narasumber…"></div>
+    <button class="s-btn sm" id="mReset">Reset filter</button>
+  </div>
+
+
+  <div class="s-g">
+    <div class="s8 m-col">
+    <div class="s-c s-ai" id="mAiC">
+      <div class="s-ch"><h3>✦ Asisten AI Media <span class="s-aib">ringkas &amp; analisis</span></h3><div class="r"><button class="s-btn sm" id="mAiR">↻ Perbarui ringkasan</button></div></div>
+      <div id="mAiOut" class="m-aiout"></div>
+      <div class="m-ask"><span>✦</span><input id="mAsk" placeholder="Tanya AI tentang pemberitaan… mis. “berita negatif hari ini apa saja?”"><button class="s-btn sm y" id="mAskB">Tanya</button></div>
+      <div class="m-chips" id="mChips"></div>
+    </div>
+    <div class="s-c m-news"><div class="s-ch"><h3>Daftar berita <small id="mCnt"></small></h3><div class="r"><div class="s-seg" id="mSort"><span data-s="ts" class="on">Terbaru</span><span data-s="reach">Jangkauan</span><span data-s="neg">Negatif dulu</span></div></div></div><div id="mList"></div><div class="s-more" id="mMore"></div></div>
+    </div>
+    <div class="s4 m-col">
+    <div class="s-c"><div class="s-ch"><h3>Klaster isu media <small>dikelompokkan AI</small></h3><div class="r">klik untuk saring</div></div><div id="mCl"></div></div>
+    <div class="s-c" style="display:flex;flex-direction:column;gap:16px">
+      <div><div class="s-ch"><h3>Pemberitaan per ruas</h3><div class="r">klik untuk saring</div></div><div id="mRu"></div></div>
+      <div><div class="s-ch"><h3>Tone per jenis media</h3></div><div class="s-chart" id="mTy"></div></div>
+      <div><div class="s-ch"><h3>Media teratas</h3></div><table class="s-tbl" id="mOut"></table></div>
+      <div><div class="s-ch"><h3>Narasumber paling dikutip</h3></div><div id="mSrc"></div></div>
+    </div>
+    </div>
+  </div>
+  <div class="s-g m-bot">
+    <div class="s-k s3 m-kv" id="mK"></div>
+    <div class="s-c s4"><div class="s-ch"><h3>Indeks reputasi media</h3><div class="r">0–100</div></div><div id="mGauge"></div></div>
+    <div class="s-c s5"><div class="s-ch"><h3>Tren pemberitaan <small>klik batang untuk saring</small></h3><div class="r" id="mDayChip"></div></div><div class="s-chart" id="mTr"></div><div class="s-legend"><span><i style="background:#27D89A"></i>Positif</span><span><i style="background:#FFC928"></i>Netral</span><span><i style="background:#FF6473"></i>Negatif</span></div></div>
+  </div>
+  <div class="s-tip" id="mTip"></div>
+</section>

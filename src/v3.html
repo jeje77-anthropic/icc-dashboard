@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>JM-ICC · Dashboard Laporan</title>
+<style>
+:root{
+  --bg:#06152b; --card:#0c2446; --card2:#0f2b52; --line:#1b3c6b; --line2:#23497e;
+  --text:#e8eef7; --muted:#8fa6c4; --dim:#5f7a9e;
+  --yellow:#f6c21c; --green:#22c55e; --red:#ef4444; --blue:#3b82f6; --cyan:#38bdf8; --gray:#94a3b8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:13px;width:1680px}
+.mono{font-family:"DejaVu Sans Mono",monospace}
+svg text{font-family:Inter,sans-serif}
+/* top */
+.top{height:68px;display:flex;align-items:center;padding:0 22px;gap:22px;background:linear-gradient(90deg,#08214a,#0b2a5c 60%,#08214a);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;width:228px}
+.mark{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd84d,#e0a800);display:grid;place-items:center;color:#0b2a5c;font-weight:900;font-size:15px;border:3px solid #1d4f9a}
+.brand b{font-size:19px;font-weight:800;display:block;line-height:1}
+.brand span{font-size:10.5px;color:#b9c9e0}
+.vsep{width:1px;height:38px;background:#3a5f94}
+.ttl b{font-size:22px;font-weight:800;display:block;line-height:1.05}
+.ttl span{font-size:15px;color:#d5e1f2}
+.top .r{margin-left:auto;display:flex;align-items:center;gap:20px}
+.clock{text-align:right}.clock small{display:block;font-size:12px;color:#b9c9e0}.clock b{font-size:20px}
+.sys{display:flex;align-items:center;gap:8px;border:1px solid #2a7a4c;background:#0d3a2a;color:#bff3d2;padding:7px 14px;border-radius:8px;font-weight:600;font-size:12.5px}
+.gdot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px #22c55e33}
+.usr{display:flex;align-items:center;gap:9px;padding-left:18px;border-left:1px solid #3a5f94}
+.usr .av{width:34px;height:34px;border-radius:50%;background:#c9d6e8;color:#0b2a5c;display:grid;place-items:center;font-weight:800;font-size:12px}
+.usr b{font-size:13.5px;display:block}.usr span{font-size:11px;color:#b9c9e0}
+/* side */
+.wrap{display:flex}
+.side{width:240px;flex-shrink:0;padding:18px 12px;display:flex;flex-direction:column;gap:4px;background:linear-gradient(180deg,#081a36,#06152b);border-right:1px solid var(--line)}
+.nv{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:9px;color:#d3def0;font-size:13.5px}
+.nv .ic{width:22px;height:22px;border:1.6px solid #8fb0d8;border-radius:6px;display:grid;place-items:center;font-size:11px;color:#b9cde8}
+.nv.on{background:linear-gradient(90deg,#f6c21c,#f0b400);color:#0b2244;font-weight:700}
+.nv.on .ic{border-color:#0b2244;color:#0b2244}
+.nv .bd{margin-left:auto;background:var(--red);color:#fff;font-size:10.5px;font-weight:700;border-radius:10px;padding:2px 7px}
+/* main */
+.main{flex:1;padding:18px 20px 22px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.ph{display:flex;align-items:center;gap:14px}
+.ph h1{font-size:22px;font-weight:800}
+.ph p{color:var(--muted);font-size:13px;margin-top:2px}
+.seg{margin-left:auto;display:flex;background:#0a1f3d;border:1px solid var(--line2);border-radius:9px;padding:3px}
+.seg span{padding:6px 14px;border-radius:7px;font-size:12.5px;color:#c7d5e8;font-weight:600}
+.seg span.on{background:var(--yellow);color:#0b2244}
+.btn{border:1px solid var(--line2);background:#0a1f3d;color:var(--text);border-radius:9px;padding:8px 14px;font-size:12.5px;font-weight:600}
+.btn.y{background:var(--yellow);border-color:var(--yellow);color:#0b2244;font-weight:800}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.ch{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.ch h3{font-size:15px;font-weight:700}
+.ch h3 span{font-weight:400;color:var(--muted);font-size:12.5px}
+.ch .r{margin-left:auto;display:flex;gap:14px;align-items:center;font-size:11.5px;color:#c7d5e8}
+.ch .r i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.lnk{color:var(--cyan);font-size:12px;font-weight:600}
+.live{display:inline-flex;align-items:center;gap:6px;background:#0d3a2a;color:#86efac;font-size:11px;font-weight:700;padding:3px 9px;border-radius:12px}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c7{grid-column:span 7}.c8{grid-column:span 8}
+.r2{grid-row:span 2}
+/* kpi */
+.kpi{display:flex;flex-direction:column;gap:4px;padding:14px 17px 10px}
+.kpi .l{font-size:13px;color:#c7d5e8;display:flex;align-items:center;gap:8px}
+.kpi .l i{width:8px;height:8px;border-radius:50%}
+.kpi .v{display:flex;align-items:baseline;gap:10px}
+.kpi .v b{font-size:32px;font-weight:800;letter-spacing:-.02em}
+.kpi .v small{font-size:15px;font-weight:600;color:#c7d5e8}
+.dl{font-size:12px;font-weight:700;padding:2px 7px;border-radius:6px}
+.dl.g{background:#0d3a2a;color:#4ade80}.dl.r{background:#3d1520;color:#f87171}
+.kpi .s{font-size:11.5px;color:var(--muted)}
+/* donut legend */
+.lg{display:flex;flex-direction:column;gap:12px;flex:1}
+.lg div{display:flex;align-items:center;gap:9px;font-size:13px}
+.lg i{width:11px;height:11px;border-radius:3px}
+.lg b{margin-left:auto;font-size:14px}
+.lg span.p{color:var(--muted);width:44px;text-align:right;font-size:12px}
+/* updates */
+.up{display:flex;flex-direction:column}
+.ui{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.ui:last-child{border:0}
+.ui .t{width:44px;flex-shrink:0;font-size:11.5px;color:var(--muted);padding-top:2px}
+.ui .bar{width:4px;border-radius:2px;flex-shrink:0}
+.ui b{font-size:13px;display:block}
+.ui p{font-size:12px;color:#c7d5e8;margin-top:2px}
+.ui .st{margin-left:auto;align-self:flex-start;font-size:10.8px;font-weight:700;padding:3px 8px;border-radius:5px;white-space:nowrap}
+.st.p{background:#1e3a8a;color:#bfdbfe}.st.w{background:#4a3a0a;color:#fde68a}.st.d{background:#14532d;color:#bbf7d0}.st.e{background:#7f1d1d;color:#fecaca}
+.mleg{display:flex;gap:16px;font-size:11.5px;color:#c7d5e8;margin-top:8px}
+.mleg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="mark">JM</div><div><b>JASAMARGA</b><span>Indonesia Highway Corp.</span></div></div>
+  <div class="vsep"></div>
+  <div class="ttl"><b>JM-ICC</b><span>Corporate Communication Command Center</span></div>
+  <div class="r">
+    <div class="clock"><small>Selasa, 08 Des 2026</small><b>14:32 WIB</b></div>
+    <div class="sys"><span class="gdot"></span>Sistem Normal</div>
+    <div class="usr"><div class="av">CC</div><div><b>Corporate Comm.</b><span>Supervisor</span></div></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <aside class="side">
+    <div class="nv on"><span class="ic">⌂</span>Dashboard</div>
+    <div class="nv"><span class="ic">✉</span>Laporan &amp; Aduan<span class="bd">48</span></div>
+    <div class="nv"><span class="ic">◎</span>Sentimen Publik</div>
+    <div class="nv"><span class="ic">⚠</span>Info Operasional</div>
+    <div class="nv"><span class="ic">✓</span>Review &amp; Approval</div>
+    <div class="nv"><span class="ic">➤</span>Publikasi</div>
+    <div class="nv"><span class="ic">↗</span>Analytics</div>
+    <div class="nv"><span class="ic">≣</span>Audit Log</div>
+    <div class="nv"><span class="ic">⚙</span>Pengaturan</div>
+  </aside>
+
+  <main class="main">
+    <div class="ph">
+      <div><h1>Ringkasan Laporan</h1><p>Update laporan &amp; aduan pengguna jalan dari seluruh kanal · diperbarui 1 menit lalu</p></div>
+      <div class="seg"><span>Hari ini</span><span class="on">7 hari</span><span>30 hari</span></div>
+      <span class="btn">Semua ruas ▾</span>
+      <span class="btn y">⤓ Unduh Laporan</span>
+    </div>
+
+    <!-- KPI -->
+    <div class="grid">
+      <div class="card kpi c3"><div class="l"><i style="background:var(--blue)"></i>Laporan Masuk</div><div class="v"><b>2.418</b><span class="dl r">▲ 12%</span></div><div id="sp1"></div></div>
+      <div class="card kpi c3"><div class="l"><i style="background:var(--green)"></i>Laporan Selesai</div><div class="v"><b>2.326</b><small>96,2%</small><span class="dl g">▲ 3,8pp</span></div><div id="sp2"></div></div>
+      <div class="card kpi c3"><div class="l"><i style="background:var(--yellow)"></i>Rata-rata Waktu Respons</div><div class="v"><b>8,5</b><small>menit</small><span class="dl g">▼ 36%</span></div><div id="sp3"></div></div>
+      <div class="card kpi c3"><div class="l"><i style="background:var(--cyan)"></i>Sentimen Positif</div><div class="v"><b>72,6%</b><span class="dl g">▲ 5,4pp</span></div><div id="sp4"></div></div>
+    </div>
+
+    <div class="grid">
+      <!-- trend -->
+      <div class="card c8">
+        <div class="ch"><h3>Tren Laporan Harian <span>(14 hari)</span></h3>
+          <div class="r"><span><i style="background:var(--blue)"></i>Masuk</span><span><i style="background:var(--green)"></i>Selesai</span><span><i style="background:var(--yellow);height:3px;border-radius:2px"></i>Rata-rata respons (mnt)</span></div></div>
+        <div id="trend"></div>
+      </div>
+      <!-- status donut -->
+      <div class="card c4">
+        <div class="ch"><h3>Status Laporan</h3><div class="r"><span class="lnk">Detail →</span></div></div>
+        <div style="display:flex;align-items:center;gap:22px;height:250px">
+          <div id="donut"></div>
+          <div class="lg">
+            <div><i style="background:var(--green)"></i>Selesai<b>2.326</b></div>
+            <div><i style="background:var(--blue)"></i>Diproses<b>48</b></div>
+            <div><i style="background:var(--yellow)"></i>Menunggu Unit<b>26</b></div>
+            <div><i style="background:var(--red)"></i>Lewat SLA<b>18</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card c4">
+        <div class="ch"><h3>Laporan per Kategori</h3></div>
+        <div id="cat"></div>
+      </div>
+      <div class="card c4">
+        <div class="ch"><h3>Laporan per Kanal</h3></div>
+        <div id="chan"></div>
+      </div>
+      <div class="card c4">
+        <div class="ch"><h3>Kepatuhan SLA</h3><div class="r">target 95%</div></div>
+        <div style="display:flex;justify-content:space-around">
+          <div id="g1"></div><div id="g2"></div>
+        </div>
+        <div id="sent" style="margin-top:12px"></div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card c7">
+        <div class="ch"><h3>Sebaran Laporan per Ruas</h3><div class="r"><span class="live">Live</span></div></div>
+        <div id="map"></div>
+        <div class="mleg"><span><i style="background:var(--blue)"></i>Jumlah laporan (ukuran lingkaran)</span><span><i style="background:var(--red)"></i>Ada kejadian aktif</span><span><i style="background:var(--yellow)"></i>Pekerjaan jalan</span></div>
+      </div>
+      <div class="card c5 r2">
+        <div class="ch"><h3>Update Laporan Terbaru</h3><div class="r"><span class="live">Live</span><span class="lnk">Semua →</span></div></div>
+        <div class="up">
+          <div class="ui"><span class="t">14:30</span><span class="bar" style="background:var(--red)"></span><div><b>Kecelakaan Japek KM 47 arah Cikampek</b><p>Lajur 3–4 ditutup · 38 laporan publik terkait</p></div><span class="st e">Kritis</span></div>
+          <div class="ui"><span class="t">14:22</span><span class="bar" style="background:var(--blue)"></span><div><b>Transaksi gagal GT Bekasi Timur</b><p>Diteruskan ke unit transaksi · via WhatsApp</p></div><span class="st w">Menunggu Unit</span></div>
+          <div class="ui"><span class="t">14:15</span><span class="bar" style="background:var(--green)"></span><div><b>Antrean GT Cikatama terurai</b><p>Gardu tambahan dibuka · balasan terkirim ke 12 pelapor</p></div><span class="st d">Selesai</span></div>
+          <div class="ui"><span class="t">14:02</span><span class="bar" style="background:var(--yellow)"></span><div><b>Preservasi Japek KM 35–37</b><p>21.00–04.00 WIB · info terbit di 9 kanal</p></div><span class="st p">Terbit</span></div>
+          <div class="ui"><span class="t">13:48</span><span class="bar" style="background:var(--green)"></span><div><b>Genangan Cipularang KM 88 surut</b><p>Lalu lintas normal kembali · update terbit</p></div><span class="st d">Selesai</span></div>
+          <div class="ui"><span class="t">13:31</span><span class="bar" style="background:var(--blue)"></span><div><b>Pertanyaan tarif ruas Cipularang</b><p>17 pertanyaan serupa · dijawab otomatis</p></div><span class="st d">Selesai</span></div>
+          <div class="ui"><span class="t">13:10</span><span class="bar" style="background:var(--blue)"></span><div><b>Kepadatan JORR arah Pondok Indah</b><p>Dipantau via CCTV · 9 laporan publik</p></div><span class="st p">Diproses</span></div>
+          <div class="ui"><span class="t">12:54</span><span class="bar" style="background:var(--green)"></span><div><b>Kebersihan rest area KM 57 ditindaklanjuti</b><p>Konfirmasi unit pengelola rest area</p></div><span class="st d">Selesai</span></div>
+        </div>
+      </div>
+      <div class="card c7">
+        <div class="ch"><h3>Jam Sibuk Laporan Masuk</h3><div class="r"><span>sedikit</span><span id="hl"></span><span>banyak</span></div></div>
+        <div id="heat"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+const C={blue:'#3b82f6',green:'#22c55e',yellow:'#f6c21c',red:'#ef4444',cyan:'#38bdf8',gray:'#94a3b8',grid:'#1b3c6b',muted:'#8fa6c4',text:'#e8eef7'};
+const S=(w,h,inner,pa="xMidYMid meet")=>`<svg width="100%" viewBox="0 0 ${w} ${h}" preserveAspectRatio="${pa}" style="display:block">${inner}</svg>`;
+const fmt=n=>n.toLocaleString('id-ID');
+
+// sparklines
+function spark(id,data,color){const w=330,h=40,mx=Math.max(...data),mn=Math.min(...data);
+ const pts=data.map((v,i)=>[i*(w-4)/(data.length-1)+2,h-4-(v-mn)/(mx-mn||1)*(h-10)]);
+ const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+ document.getElementById(id).innerHTML=S(w,h,`<path d="${d} L${w-2} ${h} L2 ${h}Z" fill="${color}" opacity=".15"/><path d="${d}" fill="none" stroke="${color}" stroke-width="2"/>`);}
+spark('sp1',[290,310,305,330,320,350,368,342,360,355,372,380,390,418],C.blue);
+spark('sp2',[270,300,298,318,315,338,352,335,350,349,360,371,380,402],C.green);
+spark('sp3',[14,13.5,13,12.4,12,11.2,10.8,10.1,9.6,9.4,9.1,8.9,8.7,8.5],C.yellow);
+spark('sp4',[64,65,66,65.5,67,68,68.4,69,70,70.5,71,71.8,72,72.6],C.cyan);
+
+// trend
+(function(){const w=880,h=250,L=40,R=36,T=10,B=28;
+ const inn=[290,310,305,330,320,350,368,342,360,355,372,380,390,418],done=[270,300,298,318,315,338,352,335,350,349,360,371,380,402],
+ rsp=[14,13.5,13,12.4,12,11.2,10.8,10.1,9.6,9.4,9.1,8.9,8.7,8.5];
+ const days=['25','26','27','28','29','30','1','2','3','4','5','6','7','8'];
+ const mx=500,pw=(w-L-R)/inn.length,y=v=>T+(h-T-B)*(1-v/mx),y2=v=>T+(h-T-B)*(1-v/20);let g='';
+ for(let v=0;v<=500;v+=100){g+=`<line x1="${L}" x2="${w-R}" y1="${y(v)}" y2="${y(v)}" stroke="${C.grid}"/><text x="${L-8}" y="${y(v)+4}" font-size="10.5" fill="${C.muted}" text-anchor="end">${v}</text>`}
+ for(let v=0;v<=20;v+=5)g+=`<text x="${w-R+8}" y="${y2(v)+4}" font-size="10.5" fill="${C.yellow}">${v}</text>`;
+ inn.forEach((v,i)=>{const x=L+i*pw+pw*.16,bw=pw*.32;
+  g+=`<rect x="${x}" y="${y(v)}" width="${bw}" height="${y(0)-y(v)}" rx="3" fill="${C.blue}"/><rect x="${x+bw+3}" y="${y(done[i])}" width="${bw}" height="${y(0)-y(done[i])}" rx="3" fill="${C.green}"/>`;
+  g+=`<text x="${L+i*pw+pw/2}" y="${h-8}" font-size="10.5" fill="${C.muted}" text-anchor="middle">${days[i]} ${i<6?'Nov':'Des'}</text>`});
+ const d=rsp.map((v,i)=>(i?'L':'M')+(L+i*pw+pw/2)+' '+y2(v)).join(' ');
+ g+=`<path d="${d}" fill="none" stroke="${C.yellow}" stroke-width="2.5"/>`+rsp.map((v,i)=>`<circle cx="${L+i*pw+pw/2}" cy="${y2(v)}" r="3" fill="#0c2446" stroke="${C.yellow}" stroke-width="2"/>`).join('');
+ const lx=L+13*pw+pw/2;g+=`<rect x="${lx-58}" y="${y(418)-30}" width="70" height="22" rx="5" fill="#1d6fd1"/><text x="${lx-23}" y="${y(418)-15}" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">418 masuk</text>`;
+ document.getElementById('trend').innerHTML=S(w,h,g);})();
+
+// donut
+(function(){const v=[[2326,C.green],[48,C.blue],[26,C.yellow],[18,C.red]],tot=2418,r=82,cx=100,cy=100,sw=26;let a=-Math.PI/2,g='';
+ // enlarge tiny slices visually? keep true but min arc
+ v.forEach(([n,c])=>{let da=Math.max(n/tot,0.025)*Math.PI*2;if(c===C.green)da=(1-0.075)*Math.PI*2;const a2=a+da,l=da>Math.PI?1:0;
+  g+=`<path d="M${cx+r*Math.cos(a)} ${cy+r*Math.sin(a)} A${r} ${r} 0 ${l} 1 ${cx+r*Math.cos(a2)} ${cy+r*Math.sin(a2)}" fill="none" stroke="${c}" stroke-width="${sw}"/>`;a=a2+0.0;});
+ g+=`<text x="100" y="98" font-size="28" font-weight="800" fill="${C.text}" text-anchor="middle">96,2%</text><text x="100" y="120" font-size="12" fill="${C.muted}" text-anchor="middle">laporan selesai</text>`;
+ document.getElementById('donut').innerHTML='<div style="width:200px">'+S(200,200,g)+'</div>';})();
+
+// horizontal bars
+function hbar(id,rows,color,w=400){const rh=34,h=rows.length*rh,mx=Math.max(...rows.map(r=>r[1]));let g='';
+ rows.forEach(([k,v,c],i)=>{const y=i*rh,bw=(w-150)*v/mx;
+  g+=`<text x="0" y="${y+15}" font-size="12.5" fill="${C.text}">${k}</text><rect x="0" y="${y+21}" width="${w-60}" height="7" rx="3.5" fill="#1a355c"/><rect x="0" y="${y+21}" width="${bw}" height="7" rx="3.5" fill="${c||color}"/><text x="${w}" y="${y+28}" font-size="13" font-weight="700" fill="${C.text}" text-anchor="end">${fmt(v)}</text>`});
+ document.getElementById(id).innerHTML=S(w,h,g);}
+hbar('cat',[['Kepadatan lalu lintas',642],['Pekerjaan jalan / preservasi',588],['Tarif & transaksi',391],['Kecelakaan / gangguan',276],['Layanan rest area',214],['Lainnya',307,C.gray]],C.blue);
+
+// channel columns
+(function(){const rows=[['WhatsApp',712,'#25d366'],['X',534,'#e8eef7'],['Instagram',421,'#dd2a7b'],['Travoy',318,C.yellow],['Call Center',247,C.cyan],['Facebook',121,'#1877f2'],['TikTok',65,'#a78bfa']];
+ const w=400,h=204,B=26,T=20,mx=750,pw=w/rows.length;let g='';
+ rows.forEach(([k,v,c],i)=>{const bh=(h-B-T)*v/mx,x=i*pw+pw*.2,bw=pw*.6;
+  g+=`<rect x="${x}" y="${h-B-bh}" width="${bw}" height="${bh}" rx="4" fill="${c}" opacity=".9"/><text x="${x+bw/2}" y="${h-B-bh-6}" font-size="11.5" font-weight="700" fill="${C.text}" text-anchor="middle">${v}</text><text x="${x+bw/2}" y="${h-8}" font-size="10.5" fill="${C.muted}" text-anchor="middle">${k}</text>`});
+ g+=`<line x1="0" x2="${w}" y1="${h-B}" y2="${h-B}" stroke="${C.grid}"/>`;
+ document.getElementById('chan').innerHTML=S(w,h,g);})();
+
+// gauges
+function gauge(id,val,label,sub){const w=170,h=110,cx=85,cy=92,r=68,sw=14;const arc=(a0,a1,c)=>{const p=a=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];const [x0,y0]=p(a0),[x1,y1]=p(a1);return `<path d="M${x0} ${y0} A${r} ${r} 0 0 1 ${x1} ${y1}" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linecap="round"/>`};
+ const a=Math.PI+Math.PI*val/100,ta=Math.PI+Math.PI*.95;
+ let g=arc(Math.PI,2*Math.PI,'#1a355c')+arc(Math.PI,a,val>=95?C.green:C.yellow);
+ g+=`<line x1="${cx+(r-12)*Math.cos(ta)}" y1="${cy+(r-12)*Math.sin(ta)}" x2="${cx+(r+12)*Math.cos(ta)}" y2="${cy+(r+12)*Math.sin(ta)}" stroke="#fff" stroke-width="2"/>`;
+ g+=`<text x="${cx}" y="${cy-8}" font-size="24" font-weight="800" fill="${C.text}" text-anchor="middle">${val.toString().replace('.',',')}%</text>`;
+ document.getElementById(id).innerHTML=`<div style="text-align:center"><div style="width:170px">${S(w,h,g)}</div><div style="font-size:12.5px;font-weight:600">${label}</div><div style="font-size:11px;color:${C.muted}">${sub}</div></div>`;}
+gauge('g1',94.8,'Respons ≤ 15 menit','target 95%');
+gauge('g2',96.2,'Selesai ≤ 3 hari','target 95%');
+
+// sentiment stacked bar
+(function(){const s=[['Positif',72.6,C.green],['Netral',16.8,C.yellow],['Negatif',8.3,C.red],['Lainnya',2.3,C.gray]];const w=400;let x=0,g='';
+ s.forEach(([k,v,c])=>{const bw=w*v/100;g+=`<rect x="${x}" y="22" width="${bw-2}" height="16" fill="${c}" rx="3"/>`;x+=bw});
+ x=0;let lx=0;s.forEach(([k,v,c])=>{g+=`<circle cx="${lx+5}" cy="56" r="4.5" fill="${c}"/><text x="${lx+14}" y="60" font-size="11.5" fill="${C.text}">${k} <tspan font-weight="700">${v.toString().replace('.',',')}%</tspan></text>`;lx+=w/4+4});
+ g+=`<text x="0" y="12" font-size="12.5" font-weight="600" fill="${C.text}">Sentimen percakapan publik</text>`;
+ document.getElementById('sent').innerHTML=S(w,66,g);})();
+
+// map
+(function(){const w=900,h=270;let g=`<rect width="${w}" height="${h}" rx="8" fill="#081b36"/>`;
+ g+=`<path d="M30 120 C90 92 150 104 230 98 C320 90 400 112 490 114 C580 118 650 108 740 122 C800 130 850 148 870 168 C840 190 770 186 700 192 C620 198 550 180 470 188 C380 198 300 188 220 180 C150 172 80 170 40 156Z" fill="#10305a" stroke="#1f4a80"/>`;
+ g+=`<path d="M70 118 L180 132 L300 142 L400 136 L470 156 L600 146 L690 166 L810 158 M180 132 L210 194" fill="none" stroke="#2f5d96" stroke-width="5" stroke-linecap="round"/>`;
+ const pts=[[70,118,486,'Jakarta (Dalam Kota/JORR)',C.blue],[150,128,312,'Japek KM 47',C.red],[210,194,198,'Cipularang',C.blue],[300,142,264,'Cikopo–Palimanan',C.yellow],[400,136,121,'Palimanan–Kanci',C.blue],[470,156,96,'Batang–Semarang',C.blue],[600,146,142,'Semarang–Solo',C.yellow],[690,166,73,'Solo–Ngawi',C.blue],[810,158,188,'Surabaya',C.blue],[95,148,170,'Jagorawi',C.blue]];
+ pts.forEach(([x,y,n,k,c])=>{const r=6+Math.sqrt(n)*1.25;g+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity=".35"/><circle cx="${x}" cy="${y}" r="${r*.45}" fill="${c}"/>`});
+ const lab=[[70,118,'Jakarta · 486',-34,-30],[150,128,'Japek KM 47 · 312',10,-38],[95,148,'Jagorawi · 170',-80,44],[210,194,'Cipularang · 198',16,40],[300,142,'Cikopo–Palimanan · 264',-20,-40],[600,146,'Semarang–Solo · 142',-40,-36],[810,158,'Surabaya · 188',-60,-34],[400,136,'Palimanan · 121',-10,48],[470,156,'Batang · 96',10,38],[690,166,'Solo–Ngawi · 73',-30,36]];
+ lab.forEach(([x,y,t,dx,dy])=>{g+=`<text x="${x+dx}" y="${y+dy}" font-size="11.5" font-weight="600" fill="${C.text}">${t}</text>`});
+ document.getElementById('map').innerHTML=S(w,h,g);})();
+
+// heatmap
+(function(){const days=['Sen','Sel','Rab','Kam','Jum','Sab','Min'],w=900,L=40,T=4,cw=(w-L)/24,ch=24;let g='';
+ const base=h=>[.15,.1,.08,.08,.12,.3,.6,.9,.85,.6,.5,.55,.6,.55,.5,.6,.8,.95,.85,.6,.45,.35,.25,.18][h];
+ const col=v=>{const a=[[22,48,88],[37,99,235],[125,211,252]];const t=Math.min(v,1);const [c0,c1]=t<.6?[a[0],a[1]]:[a[1],a[2]];const u=t<.6?t/.6:(t-.6)/.4;return `rgb(${c0.map((x,i)=>Math.round(x+(c1[i]-x)*u)).join(',')})`};
+ let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+ days.forEach((d,j)=>{g+=`<text x="0" y="${T+j*(ch+3)+16}" font-size="11" fill="${C.muted}">${d}</text>`;
+  for(let hh=0;hh<24;hh++){let v=base(hh)*(j>=4?1.1:1)*(j==6&&hh>15?1.15:1)+(rnd()-.5)*.15;g+=`<rect x="${L+hh*cw}" y="${T+j*(ch+3)}" width="${cw-3}" height="${ch}" rx="3" fill="${col(v)}"/>`}});
+ for(let hh=0;hh<24;hh+=3)g+=`<text x="${L+hh*cw+cw/2-1}" y="${T+7*(ch+3)+13}" font-size="10.5" fill="${C.muted}" text-anchor="middle">${String(hh).padStart(2,'0')}:00</text>`;
+ document.getElementById('heat').innerHTML=S(w,T+7*(ch+3)+20,g);
+ document.getElementById('hl').innerHTML='<div style="width:110px">'+S(110,10,[0,.2,.4,.6,.8,1].map((v,i)=>`<rect x="${i*18}" y="0" width="16" height="10" rx="2" fill="${col(v)}"/>`).join(''))+'</div>';})();
+</script>
+</body>
+</html>

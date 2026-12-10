@@ -1,0 +1,80 @@
+<section class="slv pbv" id="pbv" hidden>
+  <div class="s-top">
+    <span class="s-back" id="pBack">← Command Center</span>
+    <h1>Multichannel Publishing</h1>
+    <span class="s-demo">DEMO DATA</span>
+    <div class="s-ing"><i></i><span>Simulasi · belum terhubung ke akun medsos</span></div>
+    <button class="s-btn" id="pNew">＋ Post baru</button>
+    <div class="s-sub">Isi sekali, cek, lihat preview, lalu terbitkan ke semua kanal</div>
+  </div>
+  <div hidden><div id="pFlow"></div><div id="pK"></div><div id="pSw"></div><div id="pGd"></div></div>
+
+  <div class="pb-v">
+    <div class="s-c pb-f">
+      <div class="s-ch"><h3><span class="pb-n">1</span>Isi informasi</h3><div class="r"><select class="s-sel" id="pE"></select></div></div>
+      <div class="pb-src" id="pSrcN"></div>
+      <div class="fg"><label>Jenis informasi<select id="pJn"></select></label><label>Status<select id="pSt"><option>Rencana</option><option>Berjalan</option><option>Selesai</option><option>Berubah</option><option>Ditunda</option></select></label></div>
+      <div class="fg"><label>Ruas tol<select id="pRu"></select></label><label><span class="pl" data-l="km">Lokasi KM</span><input id="pKm" placeholder="mis. 39+000"></label></div>
+      <div class="fg"><label><span class="pl" data-l="arah">Arah</span><input id="pAr" placeholder="mis. Cikampek"></label><div class="fg pb-ln"><label>Jumlah lajur<select id="pNl"><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label><span class="pl" data-l="lajur">Lajur ditutup</span><input id="pCl" placeholder="mis. 2 atau bahu"></label></div></div>
+      <div class="fg"><label><span class="pl" data-l="mulai">Mulai</span><input id="pMu" type="datetime-local"></label><label><span class="pl" data-l="selesai">Selesai</span><input id="pSe" type="datetime-local"></label></div>
+      <label class="fw"><span class="pl" data-l="pokok">Jenis pekerjaan</span><input id="pPk"></label>
+      <div class="fg"><label>Estimasi dampak<input id="pEs" placeholder="boleh kosong"></label><label><span class="pl" data-l="saran">Saran tindakan</span><input id="pSa" placeholder="mis. Berangkat sebelum 22.00"></label></div>
+      <div class="fg"><label>Sumber<select id="pSr"></select></label><label>Diperbarui (WIB)<input id="pUp" type="time"></label></div>
+    </div>
+
+    <div class="s-c">
+      <div class="s-ch"><h3><span class="pb-n">2</span>Cek kelengkapan</h3><div class="r" id="pGateS"></div></div>
+      <div class="pb-bar"><span id="pBar"></span></div>
+      <div class="pb-gate" id="pGate"></div>
+      <div class="pb-act"><button class="s-btn sm" id="pAsk">↩ Minta data ke sumber</button><button class="s-btn sm y" id="pPass">✓ Lengkap, buat semua post</button></div>
+    </div>
+
+    <div class="s-c">
+      <div class="s-ch"><h3><span class="pb-n">3</span>Pratinjau &amp; caption</h3><div class="r" id="pSpec"></div></div>
+      <div class="pb-map" id="pMap"></div>
+      <div class="pb-out">
+        <div class="pb-dev"><div class="pb-sty" id="pSty"></div><div id="pDev"></div><div class="pb-fr" id="pFr"></div></div>
+        <div class="pb-side">
+          <div class="pb-capw"><div class="s-ch"><h3 id="pCapT">Caption</h3><div class="r"><small id="pCc"></small></div></div><textarea id="pX" rows="9"></textarea></div>
+          <div class="mi-fc" id="pChk"></div>
+          <label class="pb-rev"><input type="checkbox" id="pRev"><span><b>Sudah saya cek</b></span></label>
+          <div class="pb-act"><button class="s-btn sm" id="pPng">⤓ PNG</button><button class="s-btn sm" id="pCopy">⧉ Salin</button><button class="s-btn sm" id="pAp">Ajukan approval</button><button class="s-btn sm y" id="pPub">Terbitkan</button></div>
+          <div class="pb-note" id="pNote"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-c">
+      <div class="s-ch"><h3><span class="pb-n">4</span>Terbitkan</h3><div class="r"><button class="s-btn sm y" id="pAll">⇉ Terbitkan semua yang sudah dicek</button></div></div>
+      <div class="pb-qw"><table class="s-tbl pb-q" id="pCs"></table></div>
+    </div>
+
+    <div class="s-c"><div class="s-ch"><h3>Daftar post</h3><div class="r"><span class="pb-lnk" id="pStd">Standar post →</span></div></div><div class="pb-qw"><table class="s-tbl pb-q" id="pQ"></table></div></div>
+  </div>
+</section>
+
+<section class="slv stv" id="stv" hidden>
+  <div class="s-top">
+    <span class="s-back" id="stBack">← Command Center</span>
+    <h1>Standar Informasi &amp; Tata Kelola</h1>
+    <span class="s-demo">PEDOMAN</span>
+    <button class="s-btn" id="stCsv">⤓ Ekspor riwayat (CSV)</button>
+    <div class="s-sub">Info yang baik membantu pengguna memutuskan: berangkat lebih awal, geser jam, atau pilih rute lain</div>
+  </div>
+  <div class="st-tags" id="stTags"></div>
+  <div class="s-c"><div class="s-ch"><h3>Satu sumber, semua kanal</h3><div class="r">prinsip</div></div><div class="st-5" id="stP"></div></div>
+  <div class="s-g">
+    <div class="s-c s7"><div class="s-ch"><h3>5 syarat info yang baik</h3><div class="r"></div></div><div id="stQ"></div></div>
+    <div class="s-c s5"><div class="s-ch"><h3>Wajib ada sebelum terbit</h3><div class="r"></div></div><div id="stG"></div></div>
+  </div>
+  <div class="s-c"><div class="s-ch"><h3>Alur informasi T0–T4</h3><div class="r"></div></div><div id="stT"></div></div>
+  <div class="s-g">
+    <div class="s-c s5"><div class="s-ch"><h3>5 pengaman kredibilitas</h3></div><div id="stK"></div></div>
+    <div class="s-c s7"><div class="s-ch"><h3>Ukuran keberhasilan</h3><div class="r">nilai demo</div></div><div id="stKpi"></div></div>
+  </div>
+  <div class="s-c"><div class="s-ch"><h3>Siapa mengerjakan apa</h3><div class="r">usulan</div></div><details class="st-more"><summary>Lihat tabel peran (RACI)</summary><div class="pb-qw"><table class="s-tbl st-raci" id="stR"></table></div><p class="pb-rule">R = pelaksana · A = penanggung jawab akhir · C = dikonsultasikan · I = diinformasikan. Keluhan medsos diteruskan ke operasi ruas.</p></details></div>
+  <div class="s-g">
+    <div class="s-c s7"><div class="s-ch"><h3>Tahapan penerapan</h3><div class="r"></div></div><div id="stRm"></div></div>
+    <div class="s-c s5"><div class="s-ch"><h3>Riwayat aktivitas</h3><div class="r"><span class="st-lf" id="stLf"></span><span id="stLc"></span></div></div><div class="pb-qw st-log"><table class="s-tbl pb-q" id="stL"></table></div></div>
+  </div>
+</section>

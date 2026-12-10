@@ -1,0 +1,169 @@
+{
+/* Manajemen Aduan Publik: monitor only. Medsos status comes from Percakapan Medsos; disposisi & eskalasi start here. DEMO DATA. */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ICC=window.ICC,ME='Sari';
+const audit=(a,d)=>window.PBaudit&&window.PBaudit(a,d);
+const clock=()=>($('.clock b')?.textContent||'14:32').slice(0,5).replace(':','.');
+const CH={X:['X','#111','X'],IG:['Instagram','#c13584','IG'],FB:['Facebook','#1877f2','FB'],TT:['TikTok','#000','TT'],TH:['Threads','#7c3aed','@'],YT:['YouTube','#dc2626','YT'],WA:['WhatsApp','#25d366','WA'],CC:['Call center','#555','CC'],APP:['Aplikasi','#0ea5e9','APP']};
+const DAYS=[['Hari ini','SELASA, 8 DESEMBER 2026 · HARI INI'],['Kemarin','SENIN, 7 DESEMBER 2026'],['Minggu','MINGGU, 6 DESEMBER 2026'],['Sabtu','SABTU, 5 DESEMBER 2026']];
+const CT={tuntas:'tuntas',tiket:'lewat tiket',nores:'tanpa respons',skip:'tidak perlu'};
+const UNITS=['Unit Operasi Ruas','Unit Layanan Transaksi','Unit Layanan Digital','Unit Hukum & Klaim','Anak usaha · Pemeliharaan Jalan','Anak usaha · Pengelola Rest Area','Anak usaha · Layanan Derek & Ambulans'];
+const AIU={'Transaksi / saldo':'Unit Layanan Transaksi','Kerusakan jalan / klaim':'Unit Hukum & Klaim','Fasilitas rest area':'Anak usaha · Pengelola Rest Area','Antrean gerbang':'Unit Operasi Ruas','Info lalu lintas':'Unit Operasi Ruas','Aplikasi':'Unit Layanan Digital','Penerangan jalan':'Anak usaha · Pemeliharaan Jalan','Tarif / kebijakan':'Unit Layanan Transaksi'};
+const LEVELS=['Pimpinan CC','Corporate Secretary','Direksi'];
+/* medsos threads from Percakapan Medsos: add category, ruas, day and first-response minutes */
+const META={'MS-0412':['Transaksi / saldo','Japek · KM 47',0,6],'MS-0415':['Info lalu lintas','Japek · KM 48–55',0,7],'MS-0409':['Antrean gerbang','Japek · GT Cikarang',0,8,1],'MS-0420':['Fasilitas rest area','Japek · KM 57 A',0],'MS-0421':['Tarif / kebijakan','Semua ruas',0],'MS-0398':['Info lalu lintas','Japek',1,12],'MS-0390':['Kerusakan jalan / klaim','Jagorawi · KM 23',0,9],'MS-0380':['Fasilitas rest area','Japek · KM 62',1,6]};
+const CV=window.CVdata||[];
+CV.forEach(t=>{const m=META[t.id];if(!m)return;t.kat=t.kat||m[0];t.ruas=t.ruas||m[1];t.day=m[2];t.resp=m[3];t.over=m[4];
+ if(t.id==='MS-0390'){t.disp=[{to:'Unit Hukum & Klaim',st:'belum',late:'lewat 3 jam'},{to:'Anak usaha · Pemeliharaan Jalan',st:'selesai'}];t.log=[{t:'10.31',x:'Pindah ke DM · tiket AD-2270 dibuat',k:'y'},{t:'10.40',x:'Didisposisi ke Unit Hukum & Klaim dan Anak usaha · Pemeliharaan Jalan · batas tanggapan 1×24 jam',k:'p'},{t:'13.20',x:'Anak usaha · Pemeliharaan Jalan: lubang KM 23 sudah ditambal ✓',k:'g'}]}
+ if(t.id==='MS-0409'){t.escTo='Pimpinan CC';t.log=[{t:'14.31',x:'Dieskalasi ke Pimpinan CC oleh Dimas',k:'p'}]}
+ if(t.id==='MS-0380')t.closeType='tuntas';});
+/* aduan from other channels (handled at their own desk) */
+const O=[
+ {id:'AD-5101',ch:'WA',u:'+62 8xx-xxxx-1182',anon:1,x:'Toilet rest area KM 57 arah Jakarta airnya mati.',kat:'Fasilitas rest area',ruas:'Japek · KM 57 B',day:0,jam:'14.02',st:'sedang',resp:6,by:'Agen WA · Rudi',disp:[{to:'Anak usaha · Pengelola Rest Area',st:'belum',late:'lewat 1 jam'}],log:[{t:'14.08',x:'Dibalas Agen WA · Rudi → Sedang ditangani',k:'y'},{t:'14.10',x:'Didisposisi ke Anak usaha · Pengelola Rest Area · batas 3 jam',k:'p'}]},
+ {id:'AD-5099',ch:'APP',u:'Pengguna aplikasi (demo)',x:'Riwayat perjalanan tidak muncul setelah update aplikasi.',kat:'Aplikasi',ruas:'—',day:0,jam:'12.05',st:'sedang',resp:15,by:'Tim Aplikasi',log:[{t:'12.20',x:'Dibalas Tim Aplikasi → Sedang ditangani',k:'y'}]},
+ {id:'AD-5098',ch:'CC',u:'Penelepon (demo)',anon:1,x:'Kartu tol tidak terbaca di gerbang, saldo masih ada.',kat:'Transaksi / saldo',ruas:'Cipali · GT Cikopo',day:0,jam:'11.20',st:'selesai',ct:'tiket',resp:4,by:'Call center · Wati',log:[{t:'11.24',x:'Diterima Call center · Wati → Sedang ditangani',k:'y'},{t:'11.40',x:'Didisposisi ke Unit Layanan Transaksi',k:'p'},{t:'13.05',x:'Unit Layanan Transaksi: saldo dikembalikan ✓',k:'g'},{t:'13.10',x:'Ditandai selesai · lewat tiket',k:'g'}]},
+ {id:'AD-5097',ch:'TT',u:'@roadtrip_demo',x:'Video antrean panjang di GT Cikampek Utama pagi tadi.',kat:'Antrean gerbang',ruas:'Cipali · GT Cikampek Utama',day:0,jam:'09.15',st:'selesai',ct:'tuntas',resp:11,by:'Sari',log:[{t:'09.26',x:'Dibalas Sari → Sedang ditangani',k:'y'},{t:'10.02',x:'Ditandai selesai · tuntas',k:'g'}]},
+ {id:'AD-5084',ch:'WA',u:'+62 8xx-xxxx-4410',anon:1,x:'Lampu penerangan jalan mati di KM 30 arah Bogor.',kat:'Penerangan jalan',ruas:'Jagorawi · KM 30',day:1,jam:'20.10',st:'selesai',ct:'tiket',resp:7,by:'Agen WA · Rudi',log:[{t:'20.17',x:'Dibalas Agen WA · Rudi',k:'y'},{t:'20.20',x:'Didisposisi ke Anak usaha · Pemeliharaan Jalan',k:'p'},{t:'23.40',x:'Ditandai selesai · lewat tiket',k:'g'}]},
+ {id:'AD-5079',ch:'CC',u:'Penelepon (demo)',anon:1,x:'Kaca mobil retak kena batu dari truk di KM 92.',kat:'Kerusakan jalan / klaim',ruas:'Cipularang · KM 92',day:1,jam:'15.40',st:'selesai',ct:'tiket',resp:5,by:'Call center · Wati',log:[{t:'15.45',x:'Diterima Call center · Wati',k:'y'},{t:'16.00',x:'Didisposisi ke Unit Hukum & Klaim',k:'p'},{t:'18.30',x:'Ditandai selesai · lewat tiket',k:'g'}]},
+ {id:'AD-5076',ch:'IG',u:'@lina_demo',x:'Rest area KM 88 kotor, tempat sampah penuh.',kat:'Fasilitas rest area',ruas:'Cipularang · KM 88',day:1,jam:'10.12',st:'selesai',ct:'tuntas',resp:9,by:'Sari',log:[{t:'10.21',x:'Dibalas Sari',k:'y'},{t:'12.00',x:'Ditandai selesai · tuntas',k:'g'}]},
+ {id:'AD-5061',ch:'X',u:'@arief_demo',x:'Info buka tutup jalur di Puncak hari ini?',kat:'Info lalu lintas',ruas:'Jagorawi · Ciawi',day:2,jam:'07.40',st:'selesai',ct:'tuntas',resp:5,by:'Dimas',log:[{t:'07.45',x:'Dibalas Dimas',k:'y'},{t:'08.30',x:'Ditandai selesai · tuntas',k:'g'}]},
+ {id:'AD-5058',ch:'FB',u:'Yuni (demo)',x:'Mesin top up di rest area KM 19 rusak.',kat:'Transaksi / saldo',ruas:'Japek · KM 19',day:2,jam:'13.15',st:'selesai',ct:'tiket',resp:10,by:'Dimas',log:[{t:'13.25',x:'Dibalas Dimas',k:'y'},{t:'13.30',x:'Didisposisi ke Unit Layanan Transaksi',k:'p'},{t:'17.10',x:'Ditandai selesai · lewat tiket',k:'g'}]},
+ {id:'AD-5052',ch:'IG',u:'@bagus_demo',x:'Promo apa ini min? (tautan mencurigakan)',kat:'Lainnya',ruas:'—',day:2,jam:'18.02',st:'selesai',ct:'skip',resp:3,by:'Sari',log:[{t:'18.05',x:'Ditandai selesai · tidak perlu (spam)',k:'g'}]},
+ {id:'AD-5040',ch:'X',u:'@wira_demo',x:'Contraflow arah Bandung jam berapa?',kat:'Info lalu lintas',ruas:'Cipularang',day:3,jam:'09.10',st:'selesai',ct:'tuntas',resp:6,by:'Sari',log:[{t:'09.16',x:'Dibalas Sari',k:'y'},{t:'10.00',x:'Ditandai selesai · tuntas',k:'g'}]},
+ {id:'AD-5037',ch:'WA',u:'+62 8xx-xxxx-0927',anon:1,x:'Derek lama datang di KM 70.',kat:'Layanan derek',ruas:'Cipali · KM 70',day:3,jam:'16.25',st:'selesai',ct:'tiket',resp:4,by:'Agen WA · Rudi',log:[{t:'16.29',x:'Dibalas Agen WA · Rudi',k:'y'},{t:'16.35',x:'Didisposisi ke Anak usaha · Layanan Derek & Ambulans',k:'p'},{t:'18.00',x:'Ditandai selesai · lewat tiket',k:'g'}]}];
+const hm=s=>{const m=String(s||'').match(/(\d{1,2})\.(\d{2})/);return m?+m[1]*60+ +m[2]:0};
+const tm=s=>String(s||'').replace(/^Kemarin\s*/,'');
+/* one row shape for both sources */
+function row(src){
+ if(src.msgs){const t=src;t.log=t.log||[];t.disp=t.disp||[];const us=t.msgs.filter(m=>m.w==='us'),fu=t.msgs[0],lu=t.msgs.filter(m=>m.u===t.u).slice(-1)[0]||fu;
+  return {id:t.id,cv:t,ch:t.pf,u:t.u,x:lu.x.length<25?fu.x:lu.x,first:fu.x,kat:t.kat,ruas:t.ruas||'—',day:t.day??0,jam:tm(fu.t),
+   stRaw:t.st==='selesai'?'selesai':(!us.length?'belum':'sedang'),ct:t.closeType,resp:t.resp,sla:t.sla,over:t.over,by:t.own,disp:t.disp,escTo:t.escTo||(t.esc2?'Pimpinan CC':null),log:t.log,tick:t.tick,
+   hist:t.hist==='Belum pernah'?'baru pertama':t.hist,note:t.st==='lanjut'?'Lanjutan · balasan publik '+t.pub+'/3':t.st==='tunggu'?'menunggu balasan pengguna':t.st==='dm'?'Pindah ke DM · tiket '+t.tick:''}}
+ const o=src;return {id:o.id,o,ch:o.ch,u:o.u,x:o.x,first:o.x,kat:o.kat,ruas:o.ruas,day:o.day,jam:o.jam,stRaw:o.st,ct:o.ct,resp:o.resp,by:o.by,disp:o.disp||(o.disp=[]),escTo:o.escTo,log:o.log||(o.log=[]),hist:o.anon?'disamarkan':'',note:''}}
+function stat(r){
+ if(r.stRaw==='selesai')return{g:'dn',k:'selesai',lab:'Selesai',c:'g',sub:CT[r.ct]||'tuntas'};
+ if(r.escTo)return{g:'op',k:'disp',lab:'Dieskalasi',c:'p',sub:'ke '+r.escTo};
+ if(r.disp.some(d=>d.st!=='selesai'))return{g:'op',k:'disp',lab:'Didisposisi',c:'p',sub:r.disp.filter(d=>d.st!=='selesai').map(d=>d.to.replace('Anak usaha · ','Anak usaha · ')).join(', ')};
+ if(r.stRaw==='belum')return{g:'op',k:'belum',lab:'Belum ditangani',c:'r',sub:'belum ada petugas'};
+ return{g:'op',k:'sedang',lab:'Sedang ditangani',c:'y',sub:(r.by||'')+(r.cv?.st==='lanjut'?' · ada lanjutan':r.cv?.st==='tunggu'?' · menunggu pengguna':r.cv?.st==='dm'?' · di DM':'')};
+}
+function waktu(r,s){
+ if(s.g==='op'&&r.over)return`<span class="wk" style="color:#ff8a95">⏱ lewat ${r.sla??2} mnt</span>`;
+ if(s.g==='op'&&r.sla!=null)return`<span class="wk" style="color:#FFC928">⏱ sisa ${r.sla} mnt</span>`;
+ if(r.resp)return`<span class="wk" style="color:#27D89A">✓ ${r.resp} mnt</span>`;
+ return s.k==='belum'?'<span class="wk" style="color:#FFC928">⏱ menunggu</span>':'<span class="wk" style="color:#27D89A">✓ dibalas</span>'}
+const all=()=>[...CV.filter(t=>META[t.id]||t.day!=null).map(row),...O.map(row)];
+const F={ch:'',kat:'',st:'',ru:'',q:''},OPEN=new Set([0]);
+function pass(r){const s=stat(r);if(F.ch&&r.ch!==F.ch)return false;if(F.kat&&r.kat!==F.kat)return false;if(F.ru&&!String(r.ruas).startsWith(F.ru))return false;
+ if(F.st&&(F.st==='selesai'?s.k!=='selesai':s.k!==F.st))return false;
+ if(F.q){const q=F.q.toLowerCase();if(![r.id,r.u,r.x,r.first,r.kat,r.ruas].join(' ').toLowerCase().includes(q))return false}return true}
+const chIc=c=>`<span class="ad-ch"><i style="background:${CH[c][1]}">${CH[c][2]}</i>${c==='CC'?'Call':c==='APP'?'App':c}</span>`;
+function trow(r){const s=stat(r);return`<div class="ad-tr" data-id="${r.id}"><span class="tm">${esc(r.jam)}</span>${chIc(r.ch)}<span class="u"><b>${esc(r.u)}</b><span>${esc(r.hist||'')}</span></span><span class="x">${esc(r.x)}${r.note?`<em>${esc(r.note)}</em>`:''}</span><span class="kr"><span class="ap s">${esc(r.kat)}</span><span>${esc(r.ruas)}</span></span><span class="sc"><span class="ap ${s.c}">${s.lab}</span><em>${esc(s.sub)}</em></span>${waktu(r,s)}<span class="go">Detail ›</span></div>`}
+const HEAD='<div class="ad-tr h"><span>JAM</span><span>KANAL</span><span>PENGIRIM</span><span>ISI ADUAN</span><span>KATEGORI · RUAS</span><span>STATUS · PENANGANAN</span><span>WAKTU</span><span></span></div>';
+const urg=r=>{const s=stat(r);return(r.over?0:s.k==='belum'?1:r.sla!=null?2:s.k==='disp'?3:4)*10000+(r.sla??0)*10-hm(r.jam)/1000};
+let ORDERED=[];
+function list(){
+ window.ADmini&&window.ADmini();
+ const rows=all(),act=F.ch||F.kat||F.st||F.ru||F.q;ORDERED=[];
+ $('#aDays').innerHTML=DAYS.map((d,i)=>{const R=rows.filter(r=>r.day===i&&pass(r));if(act&&!R.length)return'';
+  const op=R.filter(r=>stat(r).g==='op').sort((a,b)=>urg(a)-urg(b)),dn=R.filter(r=>stat(r).g==='dn').sort((a,b)=>hm(b.jam)-hm(a.jam));
+  const open=OPEN.has(i)||act;op.concat(dn).forEach(r=>ORDERED.push({id:r.id,day:i,g:stat(r).g}));
+  const cnt=k=>op.filter(r=>stat(r).k===k).length,top=(()=>{const m={};R.forEach(r=>m[r.kat]=(m[r.kat]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,2).map(e=>`<b>${esc(e[0])} (${e[1]})</b>`).join(' · ')})();
+  const ctc={};dn.forEach(r=>{const k=CT[r.ct]||'tuntas';ctc[k]=(ctc[k]||0)+1});
+  return`<div class="ad-dsep ${i?'':'now'}"><span>${d[1]}</span></div><div class="ad-day"><div class="ad-dh" data-day="${i}"><span class="dt">${d[0]}</span><span class="ap b">${R.length} aduan</span>${open?(top?`<span class="nt">Terbanyak: ${top}</span>`:''):`<span class="ad-hb r">⏳ Belum selesai<b>${op.length}</b></span><span class="ad-hb g">✅ Sudah selesai<b>${dn.length}</b></span>`}<span class="tg">${open?'▾ Tutup':'▸ Buka'}</span></div>
+  ${open?`<div class="ad-grp ad-op"><div class="ad-gh"><b>⏳ Belum selesai</b>${cnt('belum')?`<span class="ap r">${cnt('belum')} belum ditangani</span>`:''}${cnt('sedang')?`<span class="ap y">${cnt('sedang')} sedang ditangani</span>`:''}${cnt('disp')?`<span class="ap p">${cnt('disp')} didisposisi / eskalasi</span>`:''}<span class="gc">${op.length} aduan · urut dari yang paling mendesak</span></div>${op.length?HEAD+op.map(trow).join(''):'<p class="ad-emp">Tidak ada aduan yang belum selesai.</p>'}</div>
+  <div class="ad-grp ad-dn"><div class="ad-gh"><b>✅ Sudah selesai</b>${Object.entries(ctc).map(([k,n])=>`<span class="ap ${k==='tuntas'?'g':k==='lewat tiket'?'p':'s'}">${n} ${k}</span>`).join('')}<span class="gc">${dn.length} aduan</span></div>${dn.length?HEAD+dn.map(trow).join(''):'<p class="ad-emp">Belum ada aduan yang selesai.</p>'}</div>`:''}</div>`}).join('')||'<p class="ad-emp">Tidak ada aduan yang cocok dengan filter.</p>';
+ $$('#aDays .ad-dh').forEach(h=>h.onclick=()=>{const i=+h.dataset.day;OPEN.has(i)?OPEN.delete(i):OPEN.add(i);list()});
+ $$('#aDays .ad-tr:not(.h)').forEach(e=>e.onclick=()=>openDet(e.dataset.id,true));
+}
+function filters(){
+ $('#aCh').innerHTML=[['','Semua kanal'],...Object.entries(CH).map(([k,v])=>[k,v[0]])].map(([k,v])=>`<span class="ad-chip ${F.ch===k?'on':''}" data-c="${k}">${v}</span>`).join('');
+ $$('#aCh .ad-chip').forEach(c=>c.onclick=()=>{F.ch=c.dataset.c;filters();list()});
+}
+function bindF(){const rows=all(),kats=[...new Set(rows.map(r=>r.kat))].sort(),rus=[...new Set(rows.map(r=>String(r.ruas).split(' · ')[0]).filter(x=>x&&x!=='—'&&x!=='Semua ruas'))].sort();
+ $('#aKat').innerHTML='<option value="">Semua kategori</option>'+kats.map(k=>`<option>${esc(k)}</option>`).join('');
+ $('#aRu').innerHTML='<option value="">Semua ruas</option>'+rus.map(k=>`<option>${esc(k)}</option>`).join('');
+ $('#aKat').onchange=e=>{F.kat=e.target.value;list()};$('#aSt').onchange=e=>{F.st=e.target.value;list()};$('#aRu').onchange=e=>{F.ru=e.target.value;list()};$('#aQ').oninput=e=>{F.q=e.target.value.trim();list()};
+ filters()}
+/* ---------- detail ---------- */
+const find=id=>all().find(r=>r.id===id);
+let curId=null;
+function timeline(r){const s=stat(r),L=[];
+ if(r.cv){const t=r.cv,fu=t.msgs[0],us=t.msgs.find(m=>m.w==='us');L.push({t:tm(fu.t),x:'Aduan masuk dari '+CH[r.ch][0],k:'g'});if(us)L.push({t:tm(us.t),x:'Dibalas '+(us.by||'petugas')+' → Sedang ditangani',k:'y'})}
+ else L.push({t:r.jam,x:'Aduan masuk dari '+CH[r.ch][0],k:'g'});
+ r.log.forEach(l=>L.push(l));
+ if(s.g==='dn'&&!r.log.some(l=>/selesai/i.test(l.x)))L.push({t:'',x:'Ditandai selesai · '+s.sub,k:'g'});
+ if(s.g==='op'){r.disp.filter(d=>d.st!=='selesai').forEach(d=>L.push({t:'—',x:d.to+': belum menanggapi'+(d.late?' · '+d.late:''),k:'r',now:1}));
+  L.push({t:'nanti',x:r.cv?'Selesai saat dicentang di Percakapan Medsos':'Selesai saat ditutup oleh '+(r.by||'petugas kanal'),off:1})}
+ return L.map(l=>`<div class="d ${l.now?'now':''} ${l.off?'off':''}"><i class="${l.k||''}"></i><b>${esc(l.t)}</b><span>${esc(l.x)}</span></div>`).join('')}
+function det(){
+ const r=find(curId),el=$('#adDet');if(!r)return showList();
+ const s=stat(r),pos=ORDERED.filter(o=>{const x=ORDERED.find(z=>z.id===curId);return x&&o.day===x.day&&o.g===x.g}),i=pos.findIndex(o=>o.id===curId);
+ const sugg=AIU[r.kat]||UNITS[0],done=s.g==='dn';
+ el.innerHTML=`<div class="ad-dtop"><span class="ad-bk" id="aDBack">← Kembali ke laporan</span><span class="ad-cr">Manajemen Aduan Publik › ${DAYS[r.day][0]} › ${done?'Sudah selesai':'Belum selesai'}</span><span class="s-demo">DEMO DATA</span>
+ <span class="ad-nv"><span data-n="-1" class="${i>0?'':'off'}">‹ Aduan sebelumnya</span><span>${i+1} dari ${pos.length}</span><span data-n="1" class="${i<pos.length-1?'':'off'}">Aduan berikutnya ›</span></span></div>
+ <div class="ad-dg"><div class="s-c">
+  <div class="ad-hd"><b>Kasus #${esc(r.id)}</b>${chIc(r.ch)}<span class="ap ${s.c}">${s.lab}</span>${r.tick?`<span class="ap s">Tiket ${esc(r.tick)}</span>`:''}</div>
+  <div class="ad-meta"><div><small>Pengirim</small><b>${esc(r.u)}</b></div><div><small>Kategori</small><b>${esc(r.kat)}</b></div><div><small>Ruas</small><b>${esc(r.ruas)}</b></div><div><small>Petugas</small><b>${esc(r.by||'Belum ada')}</b></div></div>
+  <div class="ad-qt">“${esc(r.first)}”${r.x!==r.first?`<br><span style="color:#9fb3cf;font-size:12px">Terbaru: “${esc(r.x)}”</span>`:''}</div>
+  <h4 class="ad-h4">Riwayat penanganan <small>${r.cv?'otomatis dari Percakapan Medsos':'dari '+CH[r.ch][0]}</small></h4>
+  <div class="ad-tl">${timeline(r)}</div>
+  <div class="ad-bt">${r.cv?'<button class="s-btn sm" id="aToCv">💬 Buka di Percakapan Medsos ↗</button><button class="s-btn sm" id="aToPb">📢 Buat info publik</button>':`<span class="ad-why">Ditangani lewat ${CH[r.ch][0]}.</span><button class="s-btn sm" id="aToPb">📢 Buat info publik</button>`}${!done&&r.disp.some(d=>d.st!=='selesai')?'<button class="s-btn sm" id="aRem">🔔 Ingatkan unit</button>':''}</div>
+ </div><div>
+  <div class="ad-box"><h4>↳ Disposisi ke unit / anak usaha</h4>
+   ${r.disp.length?`<div class="ad-dl">${r.disp.map(d=>`<div><span class="ap ${d.st==='selesai'?'g':'p'}">${d.st==='selesai'?'Sudah ditanggapi':'Menunggu'}</span>${esc(d.to)}<em style="color:${d.late?'#ff8a95':'#9fb3cf'}">${esc(d.late||d.batas||'')}</em></div>`).join('')}</div>`:''}
+   ${done?'<p class="ad-why" style="margin-top:6px">Aduan sudah selesai. Disposisi baru tidak diperlukan.</p>':`<div class="ad-ff" style="margin-top:${r.disp.length?10:0}px"><label>Tujuan<select id="aTo">${UNITS.map(u=>`<option ${u===sugg?'selected':''}>${esc(u)}</option>`).join('')}</select></label><label>Sifat<span class="ad-seg" id="aSf"><em>Biasa</em><em class="on">Segera</em><em>Sangat segera</em></span></label>
+   <label>Batas tanggapan<select id="aBt"><option>3 jam</option><option selected>1 × 24 jam</option><option>2 × 24 jam</option><option>3 × 24 jam</option></select></label><label>Tembusan<select id="aTb"><option>—</option><option selected>Pimpinan CC</option><option>Corporate Secretary</option></select></label></div>
+   <label class="ad-full">Catatan untuk unit<textarea id="aNt">Mohon ditindaklanjuti: ${esc(r.kat.toLowerCase())} di ${esc(r.ruas)}. Kronologi${r.tick?' dan tiket':''} terlampir.</textarea></label>
+   <div class="ad-ai">✦ Saran AI: kategori <b>${esc(r.kat)}</b> biasanya ditangani <b>${esc(sugg)}</b>.</div>
+   <div class="ad-bt"><button class="s-btn sm y" id="aDisp">Kirim disposisi</button></div>`}</div>
+  <div class="ad-box es"><h4>⚑ Eskalasi ke pimpinan</h4>
+   ${r.escTo?`<p class="ad-why" style="color:#cfc4ff;margin-bottom:8px">Sudah dieskalasi ke <b>${esc(r.escTo)}</b>. Menunggu keputusan.</p>`:''}
+   ${done?'<p class="ad-why">Aduan sudah selesai.</p>':`<div class="ad-lv" id="aLv">${LEVELS.map((l,j)=>`<span class="${(r.escTo?l===r.escTo:j===0)?'on':''}">${l}</span>`).join('')}</div>
+   <p class="ad-why">Disarankan bila: isu bisa viral, ada korban, menyangkut tarif atau kebijakan, unit lewat batas tanggapan, atau pengguna sudah mengadu ≥ 3 kali.</p>
+   <div class="ad-bt"><button class="s-btn sm" id="aEsc">⚑ ${r.escTo?'Naikkan lagi':'Eskalasi'}</button></div>`}</div>
+ </div></div>`;
+ $('#aDBack').onclick=()=>history.state&&history.state.ad?history.back():showList();
+ $$('.ad-nv [data-n]',el).forEach(b=>b.onclick=()=>{const n=pos[i+ +b.dataset.n];if(n)openDet(n.id,false,true)});
+ $('#aToCv')?.addEventListener('click',()=>window.CVopen&&window.CVopen(r.id));
+ $('#aToPb')?.addEventListener('click',()=>{if(!window.PBopen)return;const km=((r.ruas||'').match(/KM\s*[\d+]+/i)||[''])[0];window.PBopen({tpl:/maaf|antre|saldo|transaksi/i.test(r.kat||'')?'maaf':'lalin',h:r.x,r:r.ruas,km,from:'Aduan '+r.id,ch:['x']});window.PBaudit&&PBaudit('Draf info dari aduan',r.id+' · ke Multichannel')});
+ $('#aRem')?.addEventListener('click',()=>{const u=r.disp.filter(d=>d.st!=='selesai').map(d=>d.to);r.log.push({t:clock(),x:'Pengingat dikirim ke '+u.join(', '),k:'y'});audit('Pengingat disposisi',r.id);ICC.toast('Pengingat dikirim ke '+esc(u.join(', ')),'b');det()});
+ $$('#aSf em').forEach(e=>e.onclick=()=>$$('#aSf em').forEach(x=>x.classList.toggle('on',x===e)));
+ $$('#aLv span').forEach(e=>e.onclick=()=>$$('#aLv span').forEach(x=>x.classList.toggle('on',x===e)));
+ $('#aDisp')?.addEventListener('click',()=>{const to=$('#aTo').value,sf=$('#aSf .on').textContent,bt=$('#aBt').value;
+  if(r.disp.some(d=>d.to===to&&d.st!=='selesai'))return ICC.toast('Aduan ini sudah didisposisi ke '+esc(to),'o');
+  r.disp.push({to,st:'belum',batas:'batas '+bt});r.log.push({t:clock(),x:'Didisposisi ke '+to+' · '+sf.toLowerCase()+' · batas '+bt,k:'p'});
+  if(r.cv)r.cv.disp=r.disp;audit('Disposisi',r.id+' → '+to);ICC.toast('Disposisi terkirim ke '+esc(to));window.CVrefresh&&window.CVrefresh();det()});
+ $('#aEsc')?.addEventListener('click',()=>{const lv=$('#aLv .on').textContent;const tgt=r.cv||r.o;tgt.escTo=lv;r.escTo=lv;r.log.push({t:clock(),x:'Dieskalasi ke '+lv+' oleh '+ME,k:'p'});
+  if(r.cv)r.cv.log=r.log;audit('Eskalasi',r.id+' → '+lv);ICC.toast('Aduan #'+esc(r.id)+' dieskalasi ke '+esc(lv),'b');window.CVrefresh&&window.CVrefresh();det()});
+}
+function showList(){curId=null;$('#adDet').hidden=true;$('#adList').hidden=false;list()}
+function openDet(id,push,replace){curId=id;if(push)history.pushState({ad:id},'');else if(replace)history.replaceState({ad:id},'');
+ $('#adList').hidden=true;$('#adDet').hidden=false;det();window.scrollTo(0,0)}
+let built=false;
+function bind(){built=true;bindF();$('#aBack').onclick=()=>window.ICCshow('dash');
+ window.addEventListener('popstate',e=>{if(window.ICCcur()!=='ad')return;const id=e.state&&e.state.ad;if(id&&find(id))openDet(id);else showList()});
+ const nv=[...document.querySelectorAll('.nv')].find(n=>n.textContent.includes('Manajemen Aduan'));
+ nv&&nv.addEventListener('click',()=>{if(curId){history.pushState({ad:null},'');showList()}})}
+window.ADrender=()=>{if(!built)bind();list();const id=history.state&&history.state.ad;if(id&&find(id))openDet(id);else showList()};
+window.ADopen=id=>{window.ICCshow('ad');if(find(id))openDet(id,true)};
+
+/* Command Center card "Aduan & Pertanyaan Terbaru" now reads the same data as this page */
+const miniCard=()=>$$('.card').find(c=>/Aduan &|Aduan & Pertanyaan/.test($('.ch h3',c)?.textContent||''));
+/* removed from Command Center: complaints live in Manajemen Aduan Publik; the AI drafts card takes the full row */
+window.ADmini=()=>{const c=miniCard();if(!c)return;const nx=c.nextElementSibling;c.remove();
+ if(nx&&nx.classList.contains('card')){nx.classList.add('cc-wide');nx.style.gridColumn='1 / -1'}};
+window.ADminiOld=()=>{const c=miniCard();if(!c)return;let m=$('.ad-mini',c);
+ if(!m){[...c.children].forEach(x=>{if(!x.classList.contains('ch'))x.style.display='none'});m=document.createElement('div');m.className='ad-mini';c.appendChild(m);
+  const l=$('.ch .lnk',c);if(l){l.textContent='Buka Manajemen Aduan →';l.style.cursor='pointer';l.onclick=e=>{e.stopPropagation();window.ICCshow('ad')}}}
+ const R=all().filter(r=>r.day===0),op=R.filter(r=>stat(r).g==='op').sort((a,b)=>urg(a)-urg(b)),dn=R.filter(r=>stat(r).g==='dn');
+ m.innerHTML=`<div class="ad-mh"><span class="ad-hb r">⏳ Belum selesai<b>${op.length}</b></span><span class="ad-hb g">✅ Sudah selesai<b>${dn.length}</b></span><span class="nt">hari ini</span></div>`+
+  op.slice(0,6).map(r=>{const s=stat(r);return`<div class="ad-mr" data-id="${r.id}"><span class="tm">${esc(r.jam)}</span>${chIc(r.ch)}<span class="x">${esc(r.x)}</span><span class="ad-pl ${s.c}">${s.lab}</span></div>`}).join('')+
+  (op.length>6?`<div class="ad-mm">+${op.length-6} aduan lainnya</div>`:'');
+ $$('.ad-mr',m).forEach(e=>e.onclick=()=>window.ADopen(e.dataset.id));
+ {const all0=all().filter(r=>stat(r).g==='op').length,nb=$$('.nv').find(n=>n.textContent.includes('Manajemen Aduan'));const bd=nb&&$('.bd',nb);if(bd)bd.textContent=all0}};
+window.ADmini();
+/* Tracking Kasus is merged into this page */
+{const tk=$$('.nv').find(n=>n.textContent.includes('Tracking Kasus'));if(tk)tk.style.display='none'}
+}

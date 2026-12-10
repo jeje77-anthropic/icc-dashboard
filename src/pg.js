@@ -1,0 +1,60 @@
+{
+/* Pengaturan & Pengguna: users, roles and permissions, approval ladder, channels and data sources. DEMO DATA. */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const audit=(a,d)=>window.PBaudit&&window.PBaudit(a,d);
+const toast=(m,c)=>window.ICC&&window.ICC.toast(m,c);
+const ROLES=['Admin Sistem','Pimpinan CC','Supervisor / Approver','Petugas CC','Petugas TCC','Unit / Anak usaha'];
+const U=[
+ {n:'Admin (demo)',u:'Corporate Communication',r:0,sh:'Kantor',on:1},
+ {n:'Kepala CC (demo)',u:'Corporate Communication',r:1,sh:'Kantor',on:1},
+ {n:'Sari (demo)',u:'Corporate Communication',r:2,sh:'Pagi',on:1},
+ {n:'Rudi (demo)',u:'Corporate Communication',r:2,sh:'Malam',on:1},
+ {n:'Dimas (demo)',u:'Corporate Communication',r:3,sh:'Pagi',on:1},
+ {n:'Ayu (demo)',u:'Corporate Communication',r:3,sh:'Siang',on:1},
+ {n:'Operator TCC 1 (demo)',u:'Traffic Control Center',r:4,sh:'24 jam',on:1},
+ {n:'Unit Transaksi (demo)',u:'Unit Transaksi',r:5,sh:'Kantor',on:1},
+ {n:'Pengelola Rest Area (demo)',u:'Anak usaha',r:5,sh:'Kantor',on:1},
+ {n:'Petugas CC lama (demo)',u:'Corporate Communication',r:3,sh:'Pagi',on:0}];
+const PERM=['Lihat dashboard','Input kejadian','Balas medsos & aduan','Setujui info rutin','Setujui PENTING','Setujui KRITIS','Disposisi aduan','Ubah aturan & otonomi agen','Kelola pengguna','Lihat audit log'];
+/* role x permission; 2 = locked on, -1 = locked off (kebijakan) */
+const M=[
+ [2,1,0,0,0,0,0,1,2,2],
+ [2,0,0,1,1,2,1,1,0,2],
+ [2,0,1,1,1,1,1,0,0,1],
+ [2,0,2,0,0,-1,1,-1,-1,0],
+ [2,2,0,0,0,-1,0,-1,-1,0],
+ [2,0,1,0,0,-1,0,-1,-1,0]];
+const LOCK={'5':'Info KRITIS hanya boleh disetujui Supervisor atau Pimpinan CC.','7':'Aturan dan otonomi agen hanya diubah Admin atau Pimpinan CC.','8':'Pengelolaan pengguna khusus Admin Sistem.'};
+const AP=[
+ {lv:'k',n:'KRITIS',d:'kecelakaan, korban, krisis, penutupan ruas',by:'Pimpinan CC',bk:'Supervisor shift',t:10},
+ {lv:'p',n:'PENTING',d:'gangguan transaksi, klarifikasi, tarif, hak jawab',by:'Supervisor / Approver',bk:'Pimpinan CC',t:15},
+ {lv:'i',n:'INFO non-template',d:'info operasional yang tidak punya template',by:'Supervisor / Approver',bk:'Supervisor shift',t:20},
+ {lv:'i',n:'INFO bertemplate',d:'contraflow, ganjil-genap, pemeliharaan terjadwal',by:'Otomatis (template disetujui)',bk:'—',t:0}];
+const KN=[['X','api'],['Instagram','api'],['Facebook','api'],['Threads','demo'],['TikTok','demo'],['WhatsApp','api'],['Aplikasi','api'],['Maps','demo'],['Waze','manual']];
+const SD=[['Data operasional TCC (lalu lintas, kejadian)',1],['CCTV ruas tol',1],['Laporan petugas patroli',1],['Call center',1],['Media online (pemantauan berita)',1],['Sensor kecepatan',0]];
+const KS={api:['Terhubung API','on'],demo:['Mode DEMO','demo'],manual:['Manual','off']};
+let tab='us',built=false,adding=false;
+function us(){return`<div class="s-c"><div class="s-ch"><h3>Pengguna</h3></div>
+ ${adding?`<div class="pg-in"><input id="pgN" placeholder="Nama"><input id="pgU" placeholder="Unit"><select id="pgR">${ROLES.map((r,i)=>`<option value="${i}">${r}</option>`).join('')}</select><select id="pgS"><option>Pagi</option><option>Siang</option><option>Malam</option><option>Kantor</option></select><button class="s-btn sm y" id="pgSave">Simpan</button><button class="s-btn sm" id="pgCancel">Batal</button></div>`:`<div class="pg-in"><button class="s-btn sm y" id="pgAdd">+ Tambah pengguna</button></div>`}
+ <table class="pg-tb"><thead><tr><th>NAMA</th><th>UNIT</th><th>PERAN</th><th>SHIFT</th><th>STATUS</th><th></th></tr></thead><tbody>${U.map((x,i)=>`<tr><td><b>${esc(x.n)}</b></td><td>${esc(x.u)}</td><td><select data-r="${i}"${x.on?'':' disabled'}>${ROLES.map((r,j)=>`<option value="${j}"${j===x.r?' selected':''}>${r}</option>`).join('')}</select></td><td>${esc(x.sh)}</td><td><span class="pg-st ${x.on?'on':'off'}">${x.on?'● Aktif':'○ Nonaktif'}</span></td><td><div class="pg-ac"><button class="s-btn sm" data-o="${i}">${x.on?'Nonaktifkan':'Aktifkan'}</button></div></td></tr>`).join('')}</tbody></table>
+ <p class="pg-note">Peran menentukan hak akses (lihat tab Peran &amp; hak akses). Pengguna nonaktif tidak bisa masuk, riwayatnya tetap tersimpan di audit.</p></div>`}
+function hk(){return`<div class="s-c"><div class="s-ch"><h3>Peran &amp; hak akses</h3></div><table class="pg-tb pg-mx"><thead><tr><th>HAK AKSES</th>${ROLES.map(r=>`<th>${r.toUpperCase()}</th>`).join('')}</tr></thead><tbody>${PERM.map((p,j)=>`<tr><td>${esc(p)}</td>${ROLES.map((r,i)=>{const v=M[i][j],lk=v===2||v===-1;return`<td><span class="pg-ck${v>0?' y':''}${lk?' lk':''}" data-i="${i}" data-j="${j}" title="${lk?esc(LOCK[j]||'Dikunci kebijakan'):'Klik untuk ubah'}">${v>0?'✓':''}</span></td>`}).join('')}</tr>`).join('')}</tbody></table>
+ <p class="pg-note">Kotak redup dikunci kebijakan: info KRITIS hanya disetujui Supervisor atau Pimpinan CC, aturan dan otonomi agen hanya diubah Admin atau Pimpinan CC. AI tidak pernah punya hak menyetujui.</p></div>`}
+function ap(){return`<div class="s-c"><div class="s-ch"><h3>Jenjang persetujuan &amp; pengganti</h3></div><table class="pg-tb"><thead><tr><th>TINGKAT</th><th>CONTOH</th><th>DISETUJUI OLEH</th><th>PENGGANTI</th><th>BATAS SEBELUM NAIK KE PENGGANTI</th></tr></thead><tbody>${AP.map((a,i)=>a.t?`<tr><td><span class="pg-lv ${a.lv}">${a.n}</span></td><td>${esc(a.d)}</td><td><select data-a="${i}" data-f="by">${['Pimpinan CC','Supervisor / Approver'].map(o=>`<option${o===a.by?' selected':''}>${o}</option>`).join('')}</select></td><td><select data-a="${i}" data-f="bk">${['Supervisor shift','Pimpinan CC','Supervisor / Approver'].map(o=>`<option${o===a.bk?' selected':''}>${o}</option>`).join('')}</select></td><td><select data-a="${i}" data-f="t">${[5,10,15,20,30].map(o=>`<option value="${o}"${o===a.t?' selected':''}>${o} menit</option>`).join('')}</select></td></tr>`:`<tr><td><span class="pg-lv">${a.n}</span></td><td>${esc(a.d)}</td><td>${esc(a.by)}</td><td>—</td><td>Sampel diaudit Supervisor setelah terbit</td></tr>`).join('')}</tbody></table>
+ <p class="pg-note">Bila pemberi persetujuan tidak merespons sampai batas waktu, persetujuan otomatis naik ke pengganti. Konten tidak pernah terbit tanpa persetujuan manusia, kecuali info bertemplate yang aturannya sudah disetujui.</p></div>`}
+function kn(){return`<div class="pg-two"><div class="s-c"><div class="s-ch"><h3>Kanal terbit</h3></div><table class="pg-tb"><thead><tr><th>KANAL</th><th>CARA KIRIM</th><th></th></tr></thead><tbody>${KN.map((k,i)=>`<tr><td><b>${esc(k[0])}</b></td><td><span class="pg-st ${KS[k[1]][1]}">${KS[k[1]][0]}</span></td><td><div class="pg-ac"><select data-k="${i}">${Object.entries(KS).map(([v,l])=>`<option value="${v}"${v===k[1]?' selected':''}>${l[0]}</option>`).join('')}</select></div></td></tr>`).join('')}</tbody></table><p class="pg-note">Mode DEMO: terbit disimulasikan. Manual: petugas memposting sendiri lalu menandai sudah terbit.</p></div>
+ <div class="s-c"><div class="s-ch"><h3>Sumber data</h3></div><table class="pg-tb"><thead><tr><th>SUMBER</th><th>STATUS</th><th></th></tr></thead><tbody>${SD.map((d,i)=>`<tr><td>${esc(d[0])}</td><td><span class="pg-st ${d[1]?'on':'off'}">${d[1]?'● Tersambung':'○ Belum tersambung'}</span></td><td><div class="pg-ac"><button class="s-btn sm" data-s="${i}">${d[1]?'Putuskan':'Sambungkan'}</button></div></td></tr>`).join('')}</tbody></table><p class="pg-note">Data dari sumber yang belum tersambung tidak dipakai agen untuk validasi.</p></div></div>`}
+function render(){if(!built)bind();$$('#pgTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));const B=$('#pgBody');B.innerHTML={us,hk,ap,kn}[tab]();
+ $('#pgAdd',B)&&($('#pgAdd',B).onclick=()=>{adding=true;render();$('#pgN').focus()});
+ $('#pgCancel',B)&&($('#pgCancel',B).onclick=()=>{adding=false;render()});
+ $('#pgSave',B)&&($('#pgSave',B).onclick=()=>{const n=$('#pgN').value.trim();if(!n){toast('Isi nama pengguna','y');return}const x={n,u:$('#pgU').value.trim()||'—',r:+$('#pgR').value,sh:$('#pgS').value,on:1};U.unshift(x);adding=false;audit('Pengguna ditambahkan',x.n+' · '+ROLES[x.r]);toast('✓ '+x.n+' ditambahkan sebagai '+ROLES[x.r],'g');render()});
+ $$('[data-r]',B).forEach(s=>s.onchange=()=>{const x=U[+s.dataset.r];x.r=+s.value;audit('Peran pengguna diubah',x.n+' → '+ROLES[x.r]);toast('Peran '+x.n+' → '+ROLES[x.r],'b')});
+ $$('[data-o]',B).forEach(b=>b.onclick=()=>{const x=U[+b.dataset.o];x.on=x.on?0:1;audit(x.on?'Pengguna diaktifkan':'Pengguna dinonaktifkan',x.n);toast(x.n+(x.on?' diaktifkan':' dinonaktifkan'),'b');render()});
+ $$('.pg-ck',B).forEach(c=>c.onclick=()=>{const i=+c.dataset.i,j=+c.dataset.j,v=M[i][j];if(v===2||v===-1){toast('🔒 '+(LOCK[j]||'Dikunci kebijakan'),'y');return}M[i][j]=v?0:1;audit('Hak akses diubah',ROLES[i]+' · '+PERM[j]+(M[i][j]?' diberikan':' dicabut'));render()});
+ $$('[data-a]',B).forEach(s=>s.onchange=()=>{const a=AP[+s.dataset.a],f=s.dataset.f;a[f]=f==='t'?+s.value:s.value;audit('Jenjang persetujuan diubah',a.n+' · '+(f==='by'?'disetujui oleh '+a.by:f==='bk'?'pengganti '+a.bk:'batas '+a.t+' menit'));toast('✓ Jenjang '+a.n+' diperbarui','g')});
+ $$('[data-k]',B).forEach(s=>s.onchange=()=>{const k=KN[+s.dataset.k];k[1]=s.value;audit('Cara kirim kanal diubah',k[0]+' → '+KS[k[1]][0]);render()});
+ $$('[data-s]',B).forEach(b=>b.onclick=()=>{const d=SD[+b.dataset.s];d[1]=d[1]?0:1;audit(d[1]?'Sumber data disambungkan':'Sumber data diputus',d[0]);render()})}
+function bind(){built=true;$('#pgBack').onclick=()=>window.ICCshow('dash');$$('#pgTabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;adding=false;render()})}
+window.PGrender=render;
+}
