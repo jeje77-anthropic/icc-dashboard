@@ -19,7 +19,7 @@ const POOL=[
  {pf:'X',u:'@fajar_demo',rd:'merak',f:.5,ruas:'Tangerang–Merak · KM 60',kat:'Kendaraan mogok',type:'Keluhan',sent:'neg',x:'Truk mogok di bahu jalan KM 60 arah Merak, belum ada petugas.'},
  {pf:'IG',u:'@lala.demo',rd:'balsam',f:.5,ruas:'Balikpapan–Samarinda',kat:'Fasilitas rest area',type:'Pertanyaan',sent:'neu',x:'Di tol Balsam sudah ada SPBU belum ya di rest area-nya?'},
  {pf:'FB',u:'Dewi (demo)',rd:'medan',f:.4,ruas:'Belmera · GT Tanjung Mulia',kat:'Antrean gerbang',type:'Apresiasi',sent:'pos',x:'Gerbang Tanjung Mulia sekarang cepat, tidak antre lagi. Mantap!'}];
-let i=0,on=true,timer=null,n=0;const MAX=30;
+let i=0,on=true,timer=null,n=0;const MAX=60;
 const lay=document.createElement('div');lay.className='lv-lay';box.appendChild(lay);
 /* toggle chip in the map header */
 const head=box.closest('.card')&&box.closest('.card').querySelector('.ch .r');
@@ -51,6 +51,6 @@ const pop=()=>{if(!on)return;if(n>=MAX){on=false;chip.classList.remove('on');chi
  el.querySelector('.lv-x').onclick=kill;
  el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{kill();b.dataset.a==='cv'?window.CVopen(o.t.id):window.ADopen(o.t.id)});
  plan()};
-const plan=ms=>{clearTimeout(timer);timer=setTimeout(pop,ms??(16000+Math.random()*8000))};
-plan(6000);
+const plan=ms=>{clearTimeout(timer);timer=setTimeout(pop,ms??(7000+Math.random()*4000))};
+plan(2500);
 window.LVpause=()=>{on=false;clearTimeout(timer);chip.classList.remove('on')};}}
