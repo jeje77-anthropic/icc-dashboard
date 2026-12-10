@@ -1,0 +1,7 @@
+.cc-gone{display:none!important}
+.card.cc-alerts{grid-column:1/-1!important;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:10px 16px;align-items:center}
+.card.cc-alerts>.ch{grid-column:1/-1;margin-bottom:0}
+.card.cc-alerts>.nt{margin:0;height:100%}
+.card.cc-alerts>.cta{margin:0;width:auto;white-space:nowrap;padding-left:22px;padding-right:22px}
+.aibox.cc-ai{margin-top:0}
+@media (max-width:1200px){.card.cc-alerts{grid-template-columns:repeat(2,minmax(0,1fr))}.card.cc-alerts>.cta{grid-column:1/-1}}

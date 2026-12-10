@@ -1245,6 +1245,13 @@ html.lg-lock,html.lg-lock body{overflow:hidden}
 @media (max-width:900px){#lgv{grid-template-columns:1fr}#lgv .lg-hero{display:none}}
 .lg-outbtn{cursor:pointer}
 #lgv .lg-row input[type=checkbox]{-webkit-appearance:checkbox;appearance:auto;accent-color:#0B3D91;width:16px;height:16px;margin:0;background:none;border:0;box-shadow:none;filter:none}
+.cc-gone{display:none!important}
+.card.cc-alerts{grid-column:1/-1!important;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:10px 16px;align-items:center}
+.card.cc-alerts>.ch{grid-column:1/-1;margin-bottom:0}
+.card.cc-alerts>.nt{margin:0;height:100%}
+.card.cc-alerts>.cta{margin:0;width:auto;white-space:nowrap;padding-left:22px;padding-right:22px}
+.aibox.cc-ai{margin-top:0}
+@media (max-width:1200px){.card.cc-alerts{grid-template-columns:repeat(2,minmax(0,1fr))}.card.cc-alerts>.cta{grid-column:1/-1}}
 
 </style>
 </head>
@@ -4509,6 +4516,14 @@ const css=document.createElement('style');css.textContent=`.th-btn{display:inlin
 {const bell=document.querySelector('header .bell')||document.querySelector('.bell');if(bell&&!document.getElementById('thBtn')){const b=document.createElement('button');b.id='thBtn';b.className='th-btn';b.innerHTML='<span>☀</span>';b.title='Ganti ke mode terang';b.onclick=()=>{window.ICCtheme();window.ICC&&ICC.toast(LIGHT?'☀ Mode terang aktif':'☾ Mode gelap aktif','b')};bell.parentNode.insertBefore(b,bell)}}
 let st0=false;try{st0=localStorage.getItem('icc-theme')==='light'}catch(e){}apply(st0);
 }
+
+/* Command Center = pusat informasi gambaran besar: peta + live feed di atas, AI di bawah.
+   Kartu yang sudah punya menu sendiri disembunyikan (persetujuan, performa, sentimen, topik, tahapan). */
+{const m=document.querySelector('.main');if(m){
+ const q=s=>m.querySelector(':scope>'+s),ai=q('.aibox'),kp=q('.kpis'),st=q('.stages'),gr=m.querySelectorAll(':scope>.grid'),g1=gr[0],g2=gr[1];
+ if(g2)[...g2.children].forEach(c=>{const t=(c.querySelector('h3')||{}).textContent||'';c.classList.add(/Notifikasi/.test(t)?'cc-alerts':'cc-gone')});
+ if(st)st.classList.add('cc-gone');
+ if(g1&&kp&&g2&&ai){g1.after(kp);kp.after(g2);g2.after(ai);ai.classList.add('cc-ai')}}}
 
 {const V=document.getElementById('lgv');if(V){const $l=i=>document.getElementById(i),msg=(t,info)=>{const m=$l('lgMsg');m.textContent=t;m.className='lg-msg'+(info?' lg-info':'');m.style.display=t?'block':'none'};
 $l('lgEye').onclick=()=>{const p=$l('lgPw'),s=p.type==='password';p.type=s?'text':'password';$l('lgEye').textContent=s?'Sembunyikan':'Lihat'};
