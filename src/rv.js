@@ -36,7 +36,7 @@ function render(){
   $('[data-t]',el).onclick=()=>$('.tt',a).click();
   const up=$('[data-up]',el);if(up)up.onclick=()=>{if(ESC.has(title))return;ESC.add(title);audit('Eskalasi','Review & Approval · '+title+' → Pimpinan CC');window.ICC&&ICC.toast('⤴ Dinaikkan ke Pimpinan CC: '+title,'p');render()};
   $$('[data-b]',el).forEach(b=>b.onclick=()=>{const o=btns[+b.dataset.b];if(!o)return;const ok=o.classList.contains('ok');
-   o.click();if(ok){DONE.unshift([clock(),'Disetujui',title]);audit('Disetujui',title)}setTimeout(render,500)})});
+   o.click();if(ok&&!a.dataset.kt){DONE.unshift([clock(),'Disetujui',title]);audit('Disetujui',title)}setTimeout(render,500)})});
  const sm=$('#rSmp');if(sm)sm.onclick=()=>{showS=!showS;render()};
  $$('#rList [data-sm]').forEach(b=>b.onclick=()=>{const s=SAMPLE[+b.dataset.sm];if(s[4])return;s[4]=1;audit('Audit sampel',s[1]);render()});
  $('#rDone').innerHTML=DONE.map(d=>`<div class="rv-dn"><span>${esc(d[0])}</span><span><span class="rv-tag ok">${esc(d[1])}</span></span><span>${esc(d[2])}</span></div>`).join('')||'<p class="rv-emp">Belum ada keputusan di sesi ini.</p>';
@@ -44,6 +44,7 @@ function render(){
  $$('#rRules [data-rl]').forEach(b=>b.onclick=()=>{const r=RULES[+b.dataset.rl];r[2]=1;audit('Aturan disetujui',r[0]);window.ICC&&ICC.toast('✓ Aturan "'+r[0]+'" aktif','g');render()});
 }
 let built=false;
+window.RVcatat=(st,t)=>{DONE.unshift([clock(),st,t]);if(!$('#rvv')||!$('#rvv').hidden)try{render()}catch(e){}};
 const rvBadge=()=>{const n=$$('.nv').find(x=>x.textContent.includes('Review')),bd=n&&$('.bd',n);if(bd)bd.textContent=items().length};
 setInterval(rvBadge,1500);rvBadge();
 window.RVrender=()=>{if(!built){built=true;$('#rBack').onclick=()=>window.ICCshow('dash')}render()};

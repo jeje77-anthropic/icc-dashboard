@@ -162,6 +162,17 @@ function device(e,k){const o=oc(e,k),cap=o.cap,f=S.fr,img=`<div class="pm-img pb
  if(k==='dms')return `<div class="pm-dms"><div class="pb-svgw">${art(e,k)}</div><div class="pm-pole"></div><small>Simulasi papan VMS · Tol ${esc(e.ruas)} sebelum KM ${esc(kmN(e))}</small></div>`;return ''}
 
 /* ---------- state transitions ---------- */
+/* Fase 5: agen di server memeriksa draf (dan menulis ulang bila AI aktif); hasilnya tercatat di jejak agen */
+const KSRV={x:'X',th:'TH',fb:'FB',ig_feed:'IG',wa:'WA',web:'WEB',app:'APP',vms:'VMS',tt:'TT'};
+async function agenSrv(e){const ks=chans(e).filter(k=>KSRV[k]);if(!ks.length)return;
+ const periksa={};ks.forEach(k=>{periksa[KSRV[k]]=oc(e,k).cap||''});
+ try{const r=await fetch('/api/agen/draf',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({kejadian:{jenis:e.pk||CAT[e.cat].n,ruas:e.ruas,km:e.km,arah:e.arah,lajur:e.cl,jam:e.mu,selesai:e.se,estimasi:e.es,saran:e.sa,pendukung:[jadwal(e),'Diperbarui '+String(e.up||'').replace(':','.'),'lajur '+e.nl,e.st]},kanal:[...new Set(ks.map(k=>KSRV[k]))],periksa})});
+  const d=await r.json().catch(()=>({}));if(!r.ok||!d.ok){ICC.toast('Agen server: '+(d.error||'tidak bisa dihubungi'),'y');return}
+  let ganti=0;ks.forEach(k=>{const v=(d.verifikasi||[]).find(x=>x.kanal===KSRV[k]);const o=oc(e,k);if(v&&v.sumber==='ai'&&!o.ed){o.cap=d.draf[KSRV[k]];ganti++}});
+  const gagal=(d.verifikasi||[]).filter(v=>!v.lolos),pen=[...new Set(Object.values(d.penantang||{}).flat())];
+  log('Agen server memeriksa draf',e.id+' · '+(d.model==='template'?'verifikasi + penantang':'AI '+d.model+' · '+ganti+' kanal ditulis ulang')+' · jejak #'+d.jejak);
+  ICC.toast(gagal.length?'⚠ Verifikasi server: '+gagal.map(v=>v.kanal+': '+v.masalah.join(', ')).join(' · '):'✓ Verifikasi server: semua angka di draf cocok dengan data'+(pen.length?' · Penantang: '+pen.join(' '):''),gagal.length?'y':'g');
+  if(ganti)light()}catch(x){}}
 function gen(e,force){chans(e).forEach(k=>{const o=oc(e,k);if(force||!o.ed)o.cap=caption(e,k)})}
 function changed(e){e.ver++;const pub=Object.values(O[e.id]||{}).some(o=>o.pub);if(e.t2){e.t2=null;Object.values(O[e.id]||{}).forEach(o=>{o.rev=false});log('Fakta berubah',e.id+' · gerbang T2 perlu diulang'+(pub?', kanal yang sudah terbit perlu pembaruan':''))}gen(e)}
 function publish(e,k){const o=oc(e,k);if(!e.t2||!o.rev||!okCh(e,k))return false;const now=new Date();if(k==='maps')o.pub={st:'Tertahan: perlu kemitraan platform',t:now,ver:e.ver,hold:1};else{o.pub={st:'Terbit (simulasi)',t:now,ver:e.ver};if(!e.t3)e.t3=now}log(k==='maps'?'Distribusi tertahan':'Terbit (simulasi)',e.id+' · '+CH[k][0]);return true}
@@ -249,7 +260,7 @@ function bind(){if(bound)return;bound=true;
  $('#pE').onchange=()=>{S.eid=$('#pE').value;S.fr=0;render()};
  const F={pJn:'cat',pSt:'st',pRu:'ruas',pKm:'km',pAr:'arah',pNl:'nl',pCl:'cl',pMu:'mu',pSe:'se',pPk:'pk',pEs:'es',pSa:'sa',pSr:'src',pUp:'up'};
  Object.entries(F).forEach(([id,f])=>$('#'+id).addEventListener(id==='pSr'||id==='pJn'||id==='pSt'||id==='pRu'||id==='pNl'?'change':'input',()=>{const e=cur();e[f]=f==='src'?+$('#'+id).value:$('#'+id).value.trim();changed(e);if(f==='cat'){rForm(e)}light()}));
- $('#pPass').onclick=()=>{const e=cur();if(!gate(e).pass||e.t2)return;e.t2=new Date();gen(e);log('Lolos gerbang T2',e.id+' · AI menyusun '+chans(e).length+' kanal');ICC.toast('✓ '+e.id+' lolos T2 · draf '+chans(e).length+' kanal disusun','g');light()};
+ $('#pPass').onclick=()=>{const e=cur();if(!gate(e).pass||e.t2)return;e.t2=new Date();gen(e);log('Lolos gerbang T2',e.id+' · AI menyusun '+chans(e).length+' kanal');ICC.toast('✓ '+e.id+' lolos T2 · draf '+chans(e).length+' kanal disusun','g');light();if(window.ICCuser)agenSrv(e)};
  $('#pAsk').onclick=()=>{const e=cur(),g=gate(e);log('Minta klarifikasi',e.id+(g.miss.length?' · kosong: '+g.miss.join(', '):''));ICC.toast('↩ Permintaan klarifikasi dikirim ke '+srcN(e)+(g.miss.length?' · '+g.miss.join(', '):''),'y')};
  $('#pMap').onclick=ev=>{const c=ev.target.closest('[data-c]');if(!c)return;S.ch=c.dataset.c;S.fr=0;rOut(cur())};
  $('#pCs').onclick=ev=>{const c=ev.target.closest('tr[data-c]');if(!c)return;S.ch=c.dataset.c;S.fr=0;rOut(cur());$('#pMap').scrollIntoView({behavior:'smooth',block:'center'})};

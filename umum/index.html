@@ -2062,7 +2062,7 @@ $$('.ap',apCard).forEach(wireAp);
 const ap3=$$('.ap',apCard)[2];if(ap3){const ft=$('.ft',ap3);const b=document.createElement('span');b.style.cssText='margin-left:auto;display:flex;gap:5px';b.innerHTML='<button class="bt rv">Lihat temuan</button>';ft.appendChild(b);
  $('button',b).onclick=()=>modal(`<h2>Temuan cek fakta AI</h2><p class="mt">Preservasi KM 35–37</p><ul class="fcl"><li class="x">✕ Jam pekerjaan di draf: 20.00–03.00 · Sumber: 21.00–04.00</li><li>✓ Lokasi KM 35–37</li><li>✓ Lajur ditutup: 1</li></ul><div class="mact"><button class="mb y" id="fx">✦ Perbaiki otomatis dengan AI</button></div>`,480)&&($('#fx').onclick=async()=>{closeModal();const f=$('.fc',ap3);f.className='fc w';f.textContent='↻ AI memperbaiki…';await sleep(1500);f.className='fc';f.textContent='✓ Cek fakta AI: sesuai';b.innerHTML='<button class="bt rv">Revisi</button><button class="bt ok">Setujui</button>';wireAp(ap3);toast('✦ Jam pekerjaan dikoreksi sesuai sumber','p')});}
 function addAp(tag,tc,meta,title,text){const a=document.createElement('div');a.className='ap new';a.innerHTML=`<div class="h"><span class="tag ${tc}">${tag}</span>${meta}<span style="margin-left:auto" class="aib">✦ Draf AI</span></div><div class="tt">${title}</div><div class="pv">“${text.slice(0,110).replace(/[<>&]/g,'')}…”</div><div class="ft"><div class="chs"><span class="chi" style="background:#000">X</span><span class="chi" style="background:#dd2a7b">IG</span><span class="chi" style="background:#25d366">WA</span></div><span class="fc">✓ Cek fakta AI: sesuai</span><span style="margin-left:auto;display:flex;gap:5px"><button class="bt rv">Revisi</button><button class="bt ok">Setujui</button></span></div>`;
- const first=$('.ap',apCard);first?first.before(a):apCard.appendChild(a);wireAp(a);setPending(pending+1);flash(a);}
+ const first=$('.ap',apCard);first?first.before(a):apCard.appendChild(a);wireAp(a);setPending(pending+1);flash(a);window.ICCapBaru&&window.ICCapBaru(a,{tag,meta,title,text});}
 
 /* ================= TABLE (aduan) ================= */
 const CHN={IG:['Instagram','linear-gradient(135deg,#f58529,#dd2a7b)'],X:['X','#000'],WA:['WhatsApp','#25d366'],f:['Facebook','#1877f2'],TT:['TikTok','#111'],TV:['Aplikasi','#0b2a5c'],'☎':['Call Center','#475569']};
@@ -3237,6 +3237,17 @@ function device(e,k){const o=oc(e,k),cap=o.cap,f=S.fr,img=`<div class="pm-img pb
  if(k==='dms')return `<div class="pm-dms"><div class="pb-svgw">${art(e,k)}</div><div class="pm-pole"></div><small>Simulasi papan VMS · Tol ${esc(e.ruas)} sebelum KM ${esc(kmN(e))}</small></div>`;return ''}
 
 /* ---------- state transitions ---------- */
+/* Fase 5: agen di server memeriksa draf (dan menulis ulang bila AI aktif); hasilnya tercatat di jejak agen */
+const KSRV={x:'X',th:'TH',fb:'FB',ig_feed:'IG',wa:'WA',web:'WEB',app:'APP',vms:'VMS',tt:'TT'};
+async function agenSrv(e){const ks=chans(e).filter(k=>KSRV[k]);if(!ks.length)return;
+ const periksa={};ks.forEach(k=>{periksa[KSRV[k]]=oc(e,k).cap||''});
+ try{const r=await fetch('/api/agen/draf',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({kejadian:{jenis:e.pk||CAT[e.cat].n,ruas:e.ruas,km:e.km,arah:e.arah,lajur:e.cl,jam:e.mu,selesai:e.se,estimasi:e.es,saran:e.sa,pendukung:[jadwal(e),'Diperbarui '+String(e.up||'').replace(':','.'),'lajur '+e.nl,e.st]},kanal:[...new Set(ks.map(k=>KSRV[k]))],periksa})});
+  const d=await r.json().catch(()=>({}));if(!r.ok||!d.ok){ICC.toast('Agen server: '+(d.error||'tidak bisa dihubungi'),'y');return}
+  let ganti=0;ks.forEach(k=>{const v=(d.verifikasi||[]).find(x=>x.kanal===KSRV[k]);const o=oc(e,k);if(v&&v.sumber==='ai'&&!o.ed){o.cap=d.draf[KSRV[k]];ganti++}});
+  const gagal=(d.verifikasi||[]).filter(v=>!v.lolos),pen=[...new Set(Object.values(d.penantang||{}).flat())];
+  log('Agen server memeriksa draf',e.id+' · '+(d.model==='template'?'verifikasi + penantang':'AI '+d.model+' · '+ganti+' kanal ditulis ulang')+' · jejak #'+d.jejak);
+  ICC.toast(gagal.length?'⚠ Verifikasi server: '+gagal.map(v=>v.kanal+': '+v.masalah.join(', ')).join(' · '):'✓ Verifikasi server: semua angka di draf cocok dengan data'+(pen.length?' · Penantang: '+pen.join(' '):''),gagal.length?'y':'g');
+  if(ganti)light()}catch(x){}}
 function gen(e,force){chans(e).forEach(k=>{const o=oc(e,k);if(force||!o.ed)o.cap=caption(e,k)})}
 function changed(e){e.ver++;const pub=Object.values(O[e.id]||{}).some(o=>o.pub);if(e.t2){e.t2=null;Object.values(O[e.id]||{}).forEach(o=>{o.rev=false});log('Fakta berubah',e.id+' · gerbang T2 perlu diulang'+(pub?', kanal yang sudah terbit perlu pembaruan':''))}gen(e)}
 function publish(e,k){const o=oc(e,k);if(!e.t2||!o.rev||!okCh(e,k))return false;const now=new Date();if(k==='maps')o.pub={st:'Tertahan: perlu kemitraan platform',t:now,ver:e.ver,hold:1};else{o.pub={st:'Terbit (simulasi)',t:now,ver:e.ver};if(!e.t3)e.t3=now}log(k==='maps'?'Distribusi tertahan':'Terbit (simulasi)',e.id+' · '+CH[k][0]);return true}
@@ -3324,7 +3335,7 @@ function bind(){if(bound)return;bound=true;
  $('#pE').onchange=()=>{S.eid=$('#pE').value;S.fr=0;render()};
  const F={pJn:'cat',pSt:'st',pRu:'ruas',pKm:'km',pAr:'arah',pNl:'nl',pCl:'cl',pMu:'mu',pSe:'se',pPk:'pk',pEs:'es',pSa:'sa',pSr:'src',pUp:'up'};
  Object.entries(F).forEach(([id,f])=>$('#'+id).addEventListener(id==='pSr'||id==='pJn'||id==='pSt'||id==='pRu'||id==='pNl'?'change':'input',()=>{const e=cur();e[f]=f==='src'?+$('#'+id).value:$('#'+id).value.trim();changed(e);if(f==='cat'){rForm(e)}light()}));
- $('#pPass').onclick=()=>{const e=cur();if(!gate(e).pass||e.t2)return;e.t2=new Date();gen(e);log('Lolos gerbang T2',e.id+' · AI menyusun '+chans(e).length+' kanal');ICC.toast('✓ '+e.id+' lolos T2 · draf '+chans(e).length+' kanal disusun','g');light()};
+ $('#pPass').onclick=()=>{const e=cur();if(!gate(e).pass||e.t2)return;e.t2=new Date();gen(e);log('Lolos gerbang T2',e.id+' · AI menyusun '+chans(e).length+' kanal');ICC.toast('✓ '+e.id+' lolos T2 · draf '+chans(e).length+' kanal disusun','g');light();if(window.ICCuser)agenSrv(e)};
  $('#pAsk').onclick=()=>{const e=cur(),g=gate(e);log('Minta klarifikasi',e.id+(g.miss.length?' · kosong: '+g.miss.join(', '):''));ICC.toast('↩ Permintaan klarifikasi dikirim ke '+srcN(e)+(g.miss.length?' · '+g.miss.join(', '):''),'y')};
  $('#pMap').onclick=ev=>{const c=ev.target.closest('[data-c]');if(!c)return;S.ch=c.dataset.c;S.fr=0;rOut(cur())};
  $('#pCs').onclick=ev=>{const c=ev.target.closest('tr[data-c]');if(!c)return;S.ch=c.dataset.c;S.fr=0;rOut(cur());$('#pMap').scrollIntoView({behavior:'smooth',block:'center'})};
@@ -4118,6 +4129,70 @@ window.ICCdenied=(st,msg)=>{if(st===401){toast('Sesi Anda berakhir. Silakan masu
 }
 
 {
+/* Fase 3–5 di dashboard: antrean persetujuan dari server, draf agen server, analitik nyata, portal unit.
+   Hanya aktif setelah masuk lewat login server (window.ICCuser). Tanpa login, dashboard tetap mode demo. */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=(m,c)=>window.ICC&&ICC.toast(m,c);
+const api=async(url,o)=>{const r=await fetch(url,o?{method:o.m||'POST',headers:{'content-type':'application/json'},body:JSON.stringify(o.b||{})}:{cache:'no-store'});
+ const d=await r.json().catch(()=>({}));if(!r.ok||!d.ok){window.ICCdenied?window.ICCdenied(r.status,d.error):toast(d.error||'Gagal','r');const e=new Error(d.error||r.status);e.status=r.status;throw e}return d};
+const on=()=>!!window.ICCuser;
+const apCard=()=>$$('.card').find(c=>/Draf AI Menunggu/.test($('.ch h3',c)?.textContent||''));
+const KANAL=['X','IG','WA'];
+
+/* ---------- antrean persetujuan bersama ---------- */
+let srvBaru=null;
+window.ICCapBaru=async(a,x)=>{if(srvBaru){a.dataset.kt=srvBaru;return}if(!on())return;
+ try{const d=await api('/api/konten',{b:{judul:x.title,tingkat:x.tag,teks:x.text,kanal:KANAL,sumber:String(x.meta||'').replace(/<[^>]*>/g,''),olehAI:true}});
+  a.dataset.kt=d.konten.nomor;tandai(a,d.konten);toast('Tersimpan di server · '+d.konten.nomor+' menunggu persetujuan','b')}
+ catch(e){a.classList.add('gone');a.style.display='none'}};
+function tandai(a,k){const fc=$('.fc',a);if(!fc)return;const me=window.ICCuser,mine=k.pembuat&&me&&k.pembuat.id===me.id;
+ fc.textContent=(mine?'Dibuat oleh Anda · perlu penyetuju lain':'Oleh '+(k.pembuat?k.pembuat.nama:'—'))+(k.lewat?' · lewat batas, naik ke '+k.naikKe:'');fc.classList.toggle('w',!!(mine||k.lewat))}
+let dikenal={};
+async function sinkron(){if(!on())return;const c=apCard();if(!c)return;
+ let L;try{L=(await api('/api/konten?status=menunggu')).konten}catch(e){return}
+ $$('.ap:not([data-kt])',c).forEach(a=>{a.classList.add('gone');a.style.display='none'});
+ const ada=new Set(L.map(k=>k.nomor));
+ $$('.ap[data-kt]',c).forEach(a=>{if(!ada.has(a.dataset.kt)&&a.dataset.izin!=='1'){a.classList.add('gone');a.style.display='none'}});
+ for(const k of L.slice().reverse()){let a=$(`.ap[data-kt="${k.nomor}"]`,c);
+  if(!a){srvBaru=k.nomor;try{ICC.addAp(k.tingkat,k.tingkat==='KRITIS'?'kr':'in',esc(k.sumber)+' · '+k.nomor,esc(k.judul),k.teks)}finally{srvBaru=null}a=$(`.ap[data-kt="${k.nomor}"]`,c)}
+  if(a)tandai(a,k);dikenal[k.nomor]=k}}
+/* klik Setujui / Revisi pada konten server: keputusan dicatat di server dulu */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.ap[data-kt] .bt');if(!b)return;const a=b.closest('.ap');
+ if(a.dataset.izin==='1')return;e.stopImmediatePropagation();e.preventDefault();
+ const n=a.dataset.kt,title=$('.tt',a)?.textContent||n;
+ if(b.classList.contains('ok')){b.disabled=true;api('/api/konten/'+n+'/aksi',{b:{aksi:'setujui'}}).then(d=>{
+   const K=d.konten.kiriman||[],cnt=s=>K.filter(x=>x.status===s).length;a.dataset.izin='1';b.disabled=false;b.click();
+   window.RVcatat&&RVcatat('Disetujui',title+' · '+n);
+   toast('✓ '+n+' disetujui dan diterbitkan: '+cnt('terkirim')+' terkirim, '+cnt('simulasi')+' simulasi'+(cnt('gagal')?', '+cnt('gagal')+' gagal':''),cnt('gagal')?'y':'g')}).catch(()=>{b.disabled=false})}
+ else putus(a,n,title)},true);
+function putus(a,n,title){ICC.modal(`<h2>Keputusan untuk ${esc(n)}</h2><p class="mt">${esc(title)}</p><small class="ml2">Alasan (wajib, dikirim ke pembuat)</small><textarea id="kRs" rows="3" placeholder="Contoh: tambahkan kalimat empati, cek lagi jam kejadian"></textarea>
+ <div class="mact"><button class="mb" id="kTl">Tolak</button><button class="mb y" id="kRv">Minta revisi</button></div>`,520);
+ const go=aksi=>{const c=$('#kRs').value.trim();if(!c){toast('Tulis alasannya dulu','y');return}
+  api('/api/konten/'+n+'/aksi',{b:{aksi,catatan:c}}).then(()=>{ICC.closeModal();a.classList.add('gone');a.style.display='none';
+   window.RVcatat&&RVcatat(aksi==='tolak'?'Ditolak':'Diminta revisi',title+' · '+n);toast(n+(aksi==='tolak'?' ditolak':' dikembalikan untuk revisi'),'b')}).catch(()=>{})};
+ $('#kTl').onclick=()=>go('tolak');$('#kRv').onclick=()=>go('revisi')}
+
+/* ---------- analitik dari data nyata ---------- */
+let AN=null,anLoad=false;
+const fmt=(v,s)=>v==null?'—':v+(s||'');
+window.ICCanalitikHTML=()=>{if(!on())return'';
+ if(!AN){if(!anLoad){anLoad=true;api('/api/analitik?hari=30').then(d=>{AN=d;const b=$('#caTabs button[data-m="ad"].on');if(b&&!$('#cav').hidden)b.click()}).catch(()=>{}).finally(()=>{anLoad=false})}
+  return'<div class="s-c" style="margin-bottom:14px"><div class="s-ch"><h3>Data nyata dari database</h3></div><p class="pg-note">Memuat…</p></div>'}
+ const A=AN.aduan,K=AN.konten,row=(a,b)=>`<tr><td>${esc(a)}</td><td style="text-align:right"><b>${esc(b)}</b></td></tr>`;
+ const unit=A.perUnit.length?`<table class="pg-tb"><thead><tr><th>Unit tujuan disposisi</th><th style="text-align:right">Disposisi</th><th style="text-align:right">Sudah lapor</th><th style="text-align:right">Rata-rata lapor</th></tr></thead><tbody>${A.perUnit.map(u=>`<tr><td>${esc(u.unit)}</td><td style="text-align:right">${u.disposisi}</td><td style="text-align:right">${u.laporan}</td><td style="text-align:right">${fmt(u.rataLaporanJam,' jam')}</td></tr>`).join('')}</tbody></table>`:'<p class="pg-note">Belum ada disposisi.</p>';
+ return`<div class="s-c" style="margin-bottom:14px"><div class="s-ch"><h3>Data nyata dari database · ${AN.periodeHari} hari terakhir</h3></div>
+  <div class="pg-two"><table class="pg-tb"><tbody>${row('Aduan masuk',A.jumlah)}${row('Selesai',A.selesai+' ('+fmt(A.persenSelesai,'%')+')')}${row('Rata-rata respons pertama',fmt(A.rataResponsMenit,' menit'))}${row('Rata-rata sampai selesai',fmt(A.rataSelesaiJam,' jam'))}</tbody></table>
+  <table class="pg-tb"><tbody>${row('Konten diajukan',K.jumlah)}${row('Draf dari agen AI',K.dariAI)}${row('Rata-rata waktu persetujuan',fmt(K.rataPersetujuanMenit,' menit'))}${row('Kiriman ke kanal',AN.kiriman.reduce((s,x)=>s+x.n,0))}</tbody></table></div>
+  ${unit}<p class="pg-note">Kartu di bawah ini masih contoh (DEMO).</p></div>`};
+
+/* ---------- setelah masuk ---------- */
+window.addEventListener('icc-login',e=>{const u=e.detail;if(!u)return;
+ setTimeout(sinkron,600);setInterval(sinkron,20000);
+ if(u.peran==='Unit / Anak usaha')setTimeout(()=>{window.ICCshow&&ICCshow('ad');toast('Portal unit: aduan yang didisposisikan ke '+(u.unit||'unit Anda'),'b')},700)});
+}
+
+{
 /* Review & Approval: one queue, grouped by risk tier. Mirrors the approval items every section already sends here (ICC.addAp). DEMO DATA. */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -4155,7 +4230,7 @@ function render(){
   $('[data-t]',el).onclick=()=>$('.tt',a).click();
   const up=$('[data-up]',el);if(up)up.onclick=()=>{if(ESC.has(title))return;ESC.add(title);audit('Eskalasi','Review & Approval · '+title+' → Pimpinan CC');window.ICC&&ICC.toast('⤴ Dinaikkan ke Pimpinan CC: '+title,'p');render()};
   $$('[data-b]',el).forEach(b=>b.onclick=()=>{const o=btns[+b.dataset.b];if(!o)return;const ok=o.classList.contains('ok');
-   o.click();if(ok){DONE.unshift([clock(),'Disetujui',title]);audit('Disetujui',title)}setTimeout(render,500)})});
+   o.click();if(ok&&!a.dataset.kt){DONE.unshift([clock(),'Disetujui',title]);audit('Disetujui',title)}setTimeout(render,500)})});
  const sm=$('#rSmp');if(sm)sm.onclick=()=>{showS=!showS;render()};
  $$('#rList [data-sm]').forEach(b=>b.onclick=()=>{const s=SAMPLE[+b.dataset.sm];if(s[4])return;s[4]=1;audit('Audit sampel',s[1]);render()});
  $('#rDone').innerHTML=DONE.map(d=>`<div class="rv-dn"><span>${esc(d[0])}</span><span><span class="rv-tag ok">${esc(d[1])}</span></span><span>${esc(d[2])}</span></div>`).join('')||'<p class="rv-emp">Belum ada keputusan di sesi ini.</p>';
@@ -4163,6 +4238,7 @@ function render(){
  $$('#rRules [data-rl]').forEach(b=>b.onclick=()=>{const r=RULES[+b.dataset.rl];r[2]=1;audit('Aturan disetujui',r[0]);window.ICC&&ICC.toast('✓ Aturan "'+r[0]+'" aktif','g');render()});
 }
 let built=false;
+window.RVcatat=(st,t)=>{DONE.unshift([clock(),st,t]);if(!$('#rvv')||!$('#rvv').hidden)try{render()}catch(e){}};
 const rvBadge=()=>{const n=$$('.nv').find(x=>x.textContent.includes('Review')),bd=n&&$('.bd',n);if(bd)bd.textContent=items().length};
 setInterval(rvBadge,1500);rvBadge();
 window.RVrender=()=>{if(!built){built=true;$('#rBack').onclick=()=>window.ICCshow('dash')}render()};
@@ -4604,7 +4680,7 @@ function wkView(){
  <div class="ca-two"><div class="s-c"><div class="s-ch"><h3>Pola minggu ini · AI</h3></div><ul class="ca-pt"><li>3 dari 7 kejadian lambat di tahap <b>Validasi</b> karena sumber resmi (unit tarif, unit transaksi, unit pemeliharaan) terlambat memberi data.</li><li>Tahap <b>Review</b> lambat saat pemberi persetujuan sedang rapat; belum ada pengganti.</li><li>Kejadian yang memakai <b>template</b> (contraflow) paling cepat dan tanpa ralat.</li><li>1 ralat terjadi karena draf memakai jadwal versi lama.</li></ul></div>
  <div class="s-c"><div class="s-ch"><h3>Saran yang diterima minggu ini</h3></div>${acc.length?acc.map(([e,s])=>`<div class="ca-sg"><b>${esc(s[0])}</b><p>${esc(s[1])} · dari ${e.id}</p></div>`).join(''):'<p class="ca-note">Belum ada. Terima saran di tab Per kejadian.</p>'}</div></div>`}
 function adView(){const sg=ASG.map((s,i)=>{const k='ADU:'+i,d=DEC[k];return`<div class="ca-sg"><b>${esc(s[0])}</b><p>${esc(s[1])}</p><div class="bt">${d?`<span class="dn ${d==='y'?'ca-ok':'ca-no'}">${d==='y'?'✓ Diterima':'✕ Ditolak'}</span>`:`<button class="s-btn sm y" data-d="y" data-k="${k}">Terima</button><button class="s-btn sm" data-d="n" data-k="${k}">Tolak</button>`}</div></div>`}).join('');
- return`<div class="s-c"><div class="s-ch"><h3>Aduan selesai minggu ini · per kategori</h3></div><p class="ca-note" style="margin:0 0 6px">Aduan dinilai polanya, bukan satu per satu. Sumber: Manajemen Aduan Publik dan Percakapan Medsos.</p><table class="ca-tb"><thead><tr><th>KATEGORI</th><th>ADUAN</th><th>RESPONS PERTAMA</th><th>SAMPAI SELESAI</th><th>TEPAT SLA</th><th>DIBUKA ULANG</th><th>UNIT UTAMA</th></tr></thead><tbody>${AK.map(a=>`<tr><td><b>${esc(a[0])}</b></td><td>${a[1]}</td><td>${a[2]}</td><td>${a[3]}</td><td class="${a[4]>=85?'ca-ok':'ca-no'}"><b>${a[4]}%</b></td><td class="${a[5]?'ca-no':''}">${a[5]}</td><td>${esc(a[6])}</td></tr>`).join('')}</tbody></table><p class="ca-note">Target tepat SLA 85%. Merah = di bawah target.</p></div>
+ return`${window.ICCanalitikHTML?window.ICCanalitikHTML():''}<div class="s-c"><div class="s-ch"><h3>Aduan selesai minggu ini · per kategori</h3></div><p class="ca-note" style="margin:0 0 6px">Aduan dinilai polanya, bukan satu per satu. Sumber: Manajemen Aduan Publik dan Percakapan Medsos.</p><table class="ca-tb"><thead><tr><th>KATEGORI</th><th>ADUAN</th><th>RESPONS PERTAMA</th><th>SAMPAI SELESAI</th><th>TEPAT SLA</th><th>DIBUKA ULANG</th><th>UNIT UTAMA</th></tr></thead><tbody>${AK.map(a=>`<tr><td><b>${esc(a[0])}</b></td><td>${a[1]}</td><td>${a[2]}</td><td>${a[3]}</td><td class="${a[4]>=85?'ca-ok':'ca-no'}"><b>${a[4]}%</b></td><td class="${a[5]?'ca-no':''}">${a[5]}</td><td>${esc(a[6])}</td></tr>`).join('')}</tbody></table><p class="ca-note">Target tepat SLA 85%. Merah = di bawah target.</p></div>
  <div class="ca-two"><div class="s-c"><div class="s-ch"><h3>Disposisi ke unit &amp; anak usaha</h3></div><table class="ca-tb"><thead><tr><th>UNIT</th><th>DITERIMA</th><th>RATA-RATA TANGGAPAN</th><th>LEWAT BATAS</th></tr></thead><tbody>${AU.map(u=>`<tr><td>${esc(u[0])}</td><td>${u[1]}</td><td>${u[2]}</td><td class="${u[3]>3?'ca-no':''}"><b>${u[3]}</b></td></tr>`).join('')}</tbody></table></div>
  <div class="s-c"><div class="s-ch"><h3>Titik yang dikeluhkan berulang</h3></div>${AH.map(h=>`<div class="ca-sg"><b>${esc(h[0])}</b><p>${esc(h[1])} · ${esc(h[2])}</p></div>`).join('')}</div></div>
  <div class="ca-two"><div class="s-c"><div class="s-ch"><h3>Pola aduan · AI</h3></div><ul class="ca-pt"><li><b>Transaksi / saldo</b> paling sering lewat SLA (71%): petugas menunggu jawaban unit transaksi sebelum membalas.</li><li><b>Klaim kerusakan jalan</b> paling lama selesai (rata-rata 2 hari) karena butuh berkas dan survei lapangan.</li><li><b>Info lalu lintas</b> hampir semua tepat SLA karena jawabannya ada di data TCC.</li><li>3 titik dikeluhkan berulang; sumber masalahnya di lapangan, bukan di cara membalas.</li></ul></div>
@@ -4671,6 +4747,16 @@ let tab='us',built=false,adding=false;
 /* ---- Pengguna dari server (bila sudah masuk lewat login Vercel) ---- */
 let SU=null,suErr='',pwOpen=0;const srv=()=>!!window.ICCuser;
 const api=async(url,o)=>{const r=await fetch(url,o?{method:o.m,headers:{'content-type':'application/json'},body:JSON.stringify(o.b)}:{cache:'no-store'});const d=await r.json().catch(()=>({}));if(!r.ok||!d.ok){window.ICCdenied?window.ICCdenied(r.status,d.error):toast(d.error||'Gagal','r');throw new Error(d.error||r.status)}return d};
+let KK=null,kkLoad=false;const loadKK=async()=>{if(kkLoad)return;kkLoad=true;try{KK=await api('/api/konektor')}catch(e){KK={keluar:[],masuk:[],err:String(e.message)}}kkLoad=false;if(tab==='kn')render()};
+function knSrv(){if(!KK){loadKK();return'<div class="s-c"><div class="s-ch"><h3>Kanal &amp; sumber data</h3></div><p class="pg-note">Memuat status dari server…</p></div>'}
+ const me=window.ICCuser,adm=me.hak.includes('kelola_pengguna');
+ const st=k=>k.mode==='terhubung'?'<span class="pg-st on">● Terhubung · kirim sungguhan</span>':'<span class="pg-st off">○ Simulasi · tidak dikirim ke luar</span>';
+ const kunci=k=>k.kunciLengkap?'<span class="pg-st on">Lengkap</span>':k.kunciKurang.length?'<span class="pg-st off" title="'+esc(k.kunciKurang.join(', '))+'">Belum: '+esc(k.kunciKurang.join(', '))+'</span>':'<span class="pg-st off">Belum didukung</span>';
+ const aksi=k=>!adm?'':k.mode==='terhubung'?`<button class="s-btn sm" data-kk="${esc(k.kanal)}" data-md="simulasi">Kembali ke simulasi</button>`:k.bisaTerhubung?`<button class="s-btn sm y" data-kk="${esc(k.kanal)}" data-md="terhubung">Hubungkan</button>`:'';
+ return`<div class="s-c" style="margin-bottom:14px"><div class="s-ch"><h3>Kanal terbit · dari server</h3></div><table class="pg-tb"><thead><tr><th>KANAL</th><th>STATUS</th><th>KUNCI AKSES DI VERCEL</th><th></th></tr></thead><tbody>${KK.keluar.map(k=>`<tr><td><b>${esc(k.nama)}</b><p class="pg-note" style="margin:2px 0 0">${esc(k.catatan)}</p></td><td>${st(k)}</td><td>${kunci(k)}</td><td><div class="pg-ac">${aksi(k)}</div></td></tr>`).join('')}</tbody></table>
+ <p class="pg-note">Semua kanal mulai dalam mode simulasi. Untuk memakai akun Anda sendiri, pemilik akun mengisi kunci akses di Vercel → Settings → Environment Variables (jangan lewat chat), lalu Admin Sistem menekan Hubungkan. Konten tetap hanya terbit setelah disetujui manusia.</p></div>
+ <div class="s-c"><div class="s-ch"><h3>Aduan masuk otomatis (webhook)</h3></div><table class="pg-tb"><thead><tr><th>SUMBER</th><th>ALAMAT</th><th>STATUS</th></tr></thead><tbody>${KK.masuk.map(k=>`<tr><td><b>${esc(k.nama)}</b></td><td><code>${esc(location.origin)}/api/masuk/${esc(k.kanal)}</code></td><td>${k.kunciLengkap?'<span class="pg-st on">● Aktif</span>':'<span class="pg-st off">Belum: '+esc(k.kunciKurang.join(', '))+'</span>'}</td></tr>`).join('')}</tbody></table>
+ <p class="pg-note">Aduan yang masuk lewat webhook langsung menjadi tiket di Manajemen Aduan Publik, tercatat atas nama "sistem".</p></div>`}
 const loadSU=async()=>{try{SU=(await api('/api/pengguna')).pengguna;suErr=''}catch(e){SU=[];suErr=String(e.message)}if(tab==='us')render()};
 const tgl=v=>v?new Date(v).toLocaleString('id-ID',{timeZone:'Asia/Jakarta',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'Belum pernah';
 function usSrv(){const me=window.ICCuser;
@@ -4691,7 +4777,8 @@ function ap(){return`<div class="s-c"><div class="s-ch"><h3>Jenjang persetujuan 
  <p class="pg-note">Bila pemberi persetujuan tidak merespons sampai batas waktu, persetujuan otomatis naik ke pengganti. Konten tidak pernah terbit tanpa persetujuan manusia, kecuali info bertemplate yang aturannya sudah disetujui.</p></div>`}
 function kn(){return`<div class="pg-two"><div class="s-c"><div class="s-ch"><h3>Kanal terbit</h3></div><table class="pg-tb"><thead><tr><th>KANAL</th><th>CARA KIRIM</th><th></th></tr></thead><tbody>${KN.map((k,i)=>`<tr><td><b>${esc(k[0])}</b></td><td><span class="pg-st ${KS[k[1]][1]}">${KS[k[1]][0]}</span></td><td><div class="pg-ac"><select data-k="${i}">${Object.entries(KS).map(([v,l])=>`<option value="${v}"${v===k[1]?' selected':''}>${l[0]}</option>`).join('')}</select></div></td></tr>`).join('')}</tbody></table><p class="pg-note">Mode DEMO: terbit disimulasikan. Manual: petugas memposting sendiri lalu menandai sudah terbit.</p></div>
  <div class="s-c"><div class="s-ch"><h3>Sumber data</h3></div><table class="pg-tb"><thead><tr><th>SUMBER</th><th>STATUS</th><th></th></tr></thead><tbody>${SD.map((d,i)=>`<tr><td>${esc(d[0])}</td><td><span class="pg-st ${d[1]?'on':'off'}">${d[1]?'● Tersambung':'○ Belum tersambung'}</span></td><td><div class="pg-ac"><button class="s-btn sm" data-s="${i}">${d[1]?'Putuskan':'Sambungkan'}</button></div></td></tr>`).join('')}</tbody></table><p class="pg-note">Data dari sumber yang belum tersambung tidak dipakai agen untuk validasi.</p></div></div>`}
-function render(){if(!built)bind();$$('#pgTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));const B=$('#pgBody');B.innerHTML=(tab==='us'&&srv()?usSrv:{us,hk,ap,kn,rs}[tab])();
+function render(){if(!built)bind();$$('#pgTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));const B=$('#pgBody');B.innerHTML=(tab==='us'&&srv()?usSrv:tab==='kn'&&srv()?knSrv:{us,hk,ap,kn,rs}[tab])();
+ if(tab==='kn'&&srv()){$$('[data-kk]',B).forEach(x=>x.onclick=async()=>{try{await api('/api/konektor?kanal='+x.dataset.kk,{m:'PATCH',b:{mode:x.dataset.md}});toast(x.dataset.md==='terhubung'?'✓ Kanal terhubung: konten yang disetujui akan dikirim sungguhan':'Kanal kembali ke simulasi','g')}catch(e){}KK=null;render()});return}
  if(tab==='us'&&srv()){
   $('#pgAdd',B)&&($('#pgAdd',B).onclick=()=>{adding=true;render();$('#pgN').focus()});
   $('#pgCancel',B)&&($('#pgCancel',B).onclick=()=>{adding=false;render()});

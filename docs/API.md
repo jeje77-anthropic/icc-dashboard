@@ -82,3 +82,52 @@ Hak per aksi tiket: `balas`/`selesai` → hak balas; `disposisi`/`buka_ulang` �
 
 Data: tabel `pengguna`, `sesi` (hanya hash token), `tiket` (JSONB), `nomor_harian`, `audit` (tidak bisa diubah/dihapus, dikunci trigger), `kabar`, `percobaan_masuk`.
 Kata sandi disimpan sebagai hash scrypt. Tiket dan audit lama dari Redis dipindahkan otomatis sekali saat tabel tiket masih kosong.
+
+## Fase 3–5: konten, konektor, agen AI, analitik
+
+Semua alamat `/api/*` dilayani satu fungsi (`api/index.js`) supaya muat batas 12 fungsi Vercel Hobby. Kode tiap rute ada di `lib/rute/`.
+
+### Konten & persetujuan (Fase 3)
+| Metode | Alamat | Hak | Keterangan |
+|---|---|---|---|
+| GET | `/api/konten?status=menunggu\|selesai` | lihat | Daftar konten. Konten menunggu membawa `batas`, `lewat`, `naikKe`. |
+| POST | `/api/konten` | membuat konten | `{judul, tingkat: KRITIS\|PENTING\|INFO, teks, kanal:[X,IG,WA,...], perKanal?, lampiran?:[idMedia], olehAI?, ajukan?}` → nomor `KT-YYMMDD-0001`. |
+| GET | `/api/konten/{nomor}` | lihat | Satu konten beserta riwayat dan hasil kiriman. |
+| POST | `/api/konten/{nomor}/aksi` | lihat + aturan di bawah | `aksi`: `ajukan`, `ubah {teks}`, `setujui`, `tolak {catatan}`, `revisi {catatan}`, `eskalasi {ke?}`. |
+| POST | `/api/media` | membuat konten | `{nama, jenis: image/png\|jpeg\|webp, data: base64}`, maksimal 2 MB, isi berkas dicek. |
+| GET | `/api/media/{id}` | masuk, atau tautan bertanda tangan | Tautan bertanda tangan berlaku 1 jam (dipakai Instagram saat terbit). |
+
+Aturan persetujuan:
+- KRITIS butuh hak `setujui_kritis` (batas 10 menit, lalu naik ke Supervisor shift); PENTING `setujui_penting` (30 menit → Pimpinan CC); INFO `setujui_rutin` (60 menit → Supervisor / Approver).
+- **Pembuat tidak boleh memutuskan konten buatannya sendiri.** AI tidak pernah menyetujui.
+- `setujui` langsung menerbitkan lewat konektor. Kanal yang belum dihubungkan tercatat `simulasi`.
+
+### Konektor (Fase 4)
+| Metode | Alamat | Hak | Keterangan |
+|---|---|---|---|
+| GET | `/api/konektor` | lihat | Status kanal keluar dan webhook masuk, termasuk nama kunci yang belum diisi. |
+| PATCH | `/api/konektor?kanal=X` | Admin Sistem | `{mode: simulasi\|terhubung}`. `terhubung` ditolak bila kunci belum lengkap. |
+| GET/POST | `/api/masuk/meta` | tanda tangan Meta | Verifikasi langganan (`META_VERIFY_TOKEN`) dan komentar FB/IG serta pesan WhatsApp → tiket (`META_APP_SECRET`). |
+| POST | `/api/masuk/umum` | tanda tangan HMAC | Header `x-icc-signature: sha256=<HMAC-SHA256(body, ICC_WEBHOOK_SECRET)>`, body `{kanal, pelapor, isi, ruas?, kategori?}` → tiket. |
+
+Kunci akses akun Anda diisi di **Vercel → Settings → Environment Variables** (jangan dikirim lewat chat), lalu Admin Sistem menekan **Hubungkan** di Pengaturan → Kanal & sumber data.
+
+| Kanal | Variabel |
+|---|---|
+| X | `X_API_KEY`, `X_API_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_SECRET` (OAuth 1.0a, izin Read and Write) |
+| Facebook Page | `META_PAGE_ID`, `META_PAGE_TOKEN` |
+| Instagram | `IG_USER_ID`, `META_PAGE_TOKEN` (akun Bisnis; wajib gambar) |
+| Threads | `THREADS_USER_ID`, `THREADS_TOKEN` |
+| WhatsApp | `WA_PHONE_ID`, `WA_TOKEN` (untuk membalas pelapor) |
+| Webhook | `ICC_WEBHOOK_SECRET`; Meta: `META_APP_SECRET`, `META_VERIFY_TOKEN` |
+| Versi Graph API | `META_API_VERSION` (bawaan `v23.0`) |
+
+### Agen AI & analitik (Fase 5)
+| Metode | Alamat | Hak | Keterangan |
+|---|---|---|---|
+| POST | `/api/agen/draf` | membalas / input kejadian / disposisi | `{kejadian:{jenis, ruas, km, arah, lajur, jam, selesai, estimasi, saran, korban, pendukung[]}, kanal[], periksa?:{kanal:teks}}` → draf per kanal, hasil verifikasi, catatan penantang. Tidak pernah menerbitkan. |
+| GET | `/api/agen/jejak?n=30` | lihat_audit | Jejak kerja agen (input, hasil, model, durasi). |
+| GET | `/api/agen/status` | lihat | AI aktif atau memakai template. |
+| GET | `/api/analitik?hari=30` | lihat | Aduan (jumlah, selesai, respons pertama, waktu selesai, per kanal/kategori/ruas/unit), konten (status, tingkat, waktu persetujuan), kiriman. |
+
+AI memakai Vercel AI Gateway (`AI_GATEWAY_MODEL`, mis. ID model dari daftar model AI Gateway; autentikasi OIDC Vercel otomatis atau `AI_GATEWAY_API_KEY`). Setiap angka di draf AI harus ada di data kejadian; draf yang gagal diganti draf dashboard/template.
