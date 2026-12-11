@@ -12,8 +12,8 @@ const KANAL=['X','IG','WA'];
 
 /* ---------- antrean persetujuan bersama ---------- */
 let srvBaru=null;
-window.ICCapBaru=async(a,x)=>{if(srvBaru){a.dataset.kt=srvBaru;return}if(!on())return;
- try{const d=await api('/api/konten',{b:{judul:x.title,tingkat:x.tag,teks:x.text,kanal:KANAL,sumber:String(x.meta||'').replace(/<[^>]*>/g,''),olehAI:true}});
+window.ICCapBaru=async(a,x)=>{if(srvBaru){a.dataset.kt=srvBaru;return}const ex=window.ICCapExtra;window.ICCapExtra=null;if(!on())return;
+ try{const d=await api('/api/konten',{b:{judul:x.title,tingkat:x.tag,teks:x.text,kanal:ex&&ex.kanal.length?ex.kanal:KANAL,perKanal:ex?ex.perKanal:undefined,sasaran:ex?ex.sasaran:undefined,sumber:String(x.meta||'').replace(/<[^>]*>/g,''),olehAI:true}});
   a.dataset.kt=d.konten.nomor;tandai(a,d.konten);toast('Tersimpan di server · '+d.konten.nomor+' menunggu persetujuan','b')}
  catch(e){a.classList.add('gone');a.style.display='none'}};
 function tandai(a,k){const fc=$('.fc',a);if(!fc)return;const me=window.ICCuser,mine=k.pembuat&&me&&k.pembuat.id===me.id;

@@ -1,1 +1,27 @@
 up
+Error: connect ECONNREFUSED 127.0.0.1:5499
+    at /home/user/icc-dashboard/node_modules/pg-pool/index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async siapkan (/home/user/icc-dashboard/lib/pg.js:139:3)
+    at async Object.q (/home/user/icc-dashboard/lib/pg.js:128:3)
+    at async Array.setup (/home/user/icc-dashboard/lib/rute/auth.js:16:25)
+    at async /home/user/icc-dashboard/lib/http.js:32:19 {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 5499
+}
+Error: connect ECONNREFUSED 127.0.0.1:5499
+    at /home/user/icc-dashboard/node_modules/pg-pool/index.js:45:11
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async siapkan (/home/user/icc-dashboard/lib/pg.js:139:3)
+    at async Object.q (/home/user/icc-dashboard/lib/pg.js:128:3)
+    at async Array.masuk (/home/user/icc-dashboard/lib/rute/auth.js:36:25)
+    at async /home/user/icc-dashboard/lib/http.js:32:19 {
+  errno: -111,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 5499
+}

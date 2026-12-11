@@ -119,6 +119,7 @@ Kunci akses akun Anda diisi di **Vercel → Settings → Environment Variables**
 | Instagram | `IG_USER_ID`, `META_PAGE_TOKEN` (akun Bisnis; wajib gambar) |
 | Threads | `THREADS_USER_ID`, `THREADS_TOKEN` |
 | WhatsApp | `WA_PHONE_ID`, `WA_TOKEN` (untuk membalas pelapor) |
+| Aplikasi pelanggan (Travoy) | `APP_API_URL`, `APP_API_KEY` (dari tim aplikasi) |
 | Webhook | `ICC_WEBHOOK_SECRET`; Meta: `META_APP_SECRET`, `META_VERIFY_TOKEN` |
 | Versi Graph API | `META_API_VERSION` (bawaan `v23.0`) |
 
@@ -131,3 +132,21 @@ Kunci akses akun Anda diisi di **Vercel → Settings → Environment Variables**
 | GET | `/api/analitik?hari=30` | lihat | Aduan (jumlah, selesai, respons pertama, waktu selesai, per kanal/kategori/ruas/unit), konten (status, tingkat, waktu persetujuan), kiriman. |
 
 AI memakai Vercel AI Gateway (`AI_GATEWAY_MODEL`, mis. ID model dari daftar model AI Gateway; autentikasi OIDC Vercel otomatis atau `AI_GATEWAY_API_KEY`). Setiap angka di draf AI harus ada di data kejadian; draf yang gagal diganti draf dashboard/template.
+
+### Format kiriman ke aplikasi pelanggan (Travoy)
+Usulan kontrak untuk tim aplikasi. Saat konten disetujui dan kanal `APP` terhubung, server mengirim:
+
+```
+POST {APP_API_URL}
+Authorization: Bearer {APP_API_KEY}
+{
+  "id": "KT-261211-0001",
+  "jenis": "info_lalu_lintas",
+  "judul": "Kecelakaan Japek KM 47",
+  "notifikasi": "Rute Anda melewati ... (≤ 160 karakter)",
+  "kartuBeranda": { "judul": "...", "teks": "...", "tampilSampai": "ditutup" },
+  "detail": { "teks": "..." },
+  "sasaran": { "ruas": "Jakarta–Cikampek", "arah": "Cikampek", "kmDari": 32, "kmSampai": 47 }
+}
+```
+Balasan yang diharapkan: `{"id": "<id di aplikasi>"}`. Notifikasi hanya untuk pengguna yang rute atau lokasinya di `sasaran`. Kartu beranda tampil sampai info lalu lintas normal diterbitkan.
