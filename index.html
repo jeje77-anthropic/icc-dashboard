@@ -1253,6 +1253,7 @@ html.lg-lock,html.lg-lock body{overflow:hidden}
 .card.cc-alerts>.cta{margin:0;width:auto;white-space:nowrap;padding-left:22px;padding-right:22px}
 .aibox.cc-ai{margin-top:0}
 @media (max-width:1200px){.card.cc-alerts{grid-template-columns:repeat(2,minmax(0,1fr))}.card.cc-alerts>.cta{grid-column:1/-1}}
+#imap{cursor:grab}
 .lv-lay{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:8}
 .lv-lay.lv-pl{z-index:3}
 .lv-ping{position:absolute;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;will-change:transform;border-radius:50%;background:var(--yellow,#F5C400);box-shadow:0 0 0 2px rgba(255,255,255,.85)}
@@ -1867,7 +1868,7 @@ function apply(){svg.setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${v.h}`);const
  // scale bar: 300km at zoom 1 ~ 82 svg units
  const r=svg.getBoundingClientRect(),u=r.width/v.w;let km=300,px=82*u*(km/300);const opts=[1000,500,300,200,100,50,20,10];for(const o of opts){const p=82*u*o/300;if(p<=130){km=o;px=p;break}}
  document.getElementById('scbar').style.width=px+'px';document.getElementById('sclab').textContent=km+' km';place();}
-function clamp(){v.w=Math.min(W,Math.max(110,v.w));v.h=v.w*H/W;v.x=Math.min(W-v.w,Math.max(0,v.x));v.y=Math.min(H-v.h,Math.max(0,v.y));}
+function clamp(){v.w=Math.min(W*1.25,Math.max(110,v.w));v.h=v.w*H/W;const mx=v.w*.45,my=v.h*.45;v.x=Math.min(W-v.w+mx,Math.max(-mx,v.x));v.y=Math.min(H-v.h+my,Math.max(-my,v.y));}
 function zoomAt(f,cx,cy){const nw=Math.min(W,Math.max(110,v.w*f)),r=nw/v.w;v.x=cx-(cx-v.x)*r;v.y=cy-(cy-v.y)*r;v.w=nw;v.h=nw*H/W;clamp();apply();}
 function animTo(t){const s={...v},t0=performance.now();const step=n=>{const p=Math.min(1,(n-t0)/450),e=1-Math.pow(1-p,3);for(const k in v)v[k]=s[k]+(t[k]-s[k])*e;apply();if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step);}
 function fit(b,pad=2.6){let w=Math.max((b[2]-b[0])*pad,(b[3]-b[1])*pad*W/H,230);w=Math.min(W,w);const h=w*H/W,cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2;const t={x:cx-w/2,y:cy-h/2,w,h};const o={...v};Object.assign(v,t);clamp();const c={...v};Object.assign(v,o);animTo(c);}

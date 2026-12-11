@@ -5,3 +5,4 @@
 .card.cc-alerts>.cta{margin:0;width:auto;white-space:nowrap;padding-left:22px;padding-right:22px}
 .aibox.cc-ai{margin-top:0}
 @media (max-width:1200px){.card.cc-alerts{grid-template-columns:repeat(2,minmax(0,1fr))}.card.cc-alerts>.cta{grid-column:1/-1}}
+#imap{cursor:grab}
