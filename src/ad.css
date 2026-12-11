@@ -111,3 +111,20 @@
 .ad-repb{margin-top:6px}.ad-repf{width:100%;margin-top:6px}.ad-repf label{font-size:12px;color:#9fb3cf}
 .ad-repf textarea{width:100%;margin-top:4px;background:#0a2040;color:inherit;border:1px solid #2a4a78;border-radius:8px;padding:6px 8px;font:inherit;font-size:12.5px}
 .ad-dl>div{flex-wrap:wrap}
+.ad-bk{width:100%;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin-top:6px;border:0!important;padding:0!important}
+.ad-bk figure{margin:0;width:150px;cursor:zoom-in;border-radius:6px;overflow:hidden;border:1px solid #2a4a74;background:#0d1d36}
+.ad-bk figure svg,.ad-bk figure img{display:block;width:100%;height:94px;object-fit:cover}
+.ad-bk figcaption{font-size:10.5px;padding:3px 6px;color:#cfe3ff}
+.ad-vf{width:100%;margin:2px 0 0;font-size:10.5px;color:#7ee2a8}
+.ad-vf b{color:#ffd36b}
+.ad-bk .s-btn{margin-right:6px}
+.ad-dl .ad-uth{display:block;width:100%;margin-top:6px;border:1px solid #1d3a62;border-radius:8px;background:rgba(255,255,255,.02);padding:6px 8px}
+.ad-uth summary{cursor:pointer;font-size:12px;font-weight:600;color:#cfe3ff}
+.ad-dl .ad-uth .ad-um{display:block;border:0;border-left:3px solid #3767d0;padding:5px 8px;margin:6px 0;background:rgba(55,103,208,.08);border-radius:0 6px 6px 0}
+.ad-dl .ad-uth .ad-um.unit{border-left-color:#f5c529;background:rgba(245,197,41,.07)}
+.ad-dl .ad-uth .ad-um.sis{border-left-color:#6b7f9e;background:transparent}
+.ad-um b{font-size:11.5px;margin-right:6px}.ad-um span{font-size:10.5px;color:#8ea4c4}.ad-um p{margin:3px 0 0;font-size:12px;color:#dbe7f7}
+.ad-dl .ad-umf{display:block;width:200px;margin-top:5px;border-radius:6px;overflow:hidden;border:0;padding:0}.ad-umf svg,.ad-umf img{display:block;width:100%;height:125px}
+.ad-zoom{position:fixed;inset:0;z-index:9999;background:rgba(3,10,22,.82);display:flex;align-items:center;justify-content:center;cursor:zoom-out}
+.ad-zoom>div{width:min(720px,92vw)}.ad-zoom svg,.ad-zoom img{width:100%;height:auto;display:block;border-radius:8px}.ad-zoom p{color:#cfe3ff;font-size:13px;text-align:center}
+.icc-light .ad-dl .ad-uth{border-color:#d5deea;background:#fff}.icc-light .ad-um p{color:#1d2b44}.icc-light .ad-uth summary{color:#14305c}
