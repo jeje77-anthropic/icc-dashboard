@@ -1,0 +1,9 @@
+{
+  "name": "icc-dashboard",
+  "private": true,
+  "description": "ICC Corporate Communication Command Center: dashboard statis + backend Vercel Functions",
+  "engines": { "node": "22.x" },
+  "dependencies": {
+    "pg": "^8.13.1"
+  }
+}

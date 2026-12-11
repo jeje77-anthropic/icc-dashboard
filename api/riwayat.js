@@ -2,6 +2,8 @@
 // GET  /api/riwayat[?since=ver]  -> {ok, ver, cv:{id:json}, ad:{id:json}} atau {ok, same:true}
 // POST /api/riwayat {cv:{id:json}, ad:{id:json}} -> {ok, ver}
 // DELETE /api/riwayat -> hapus semua riwayat demo
+const auth = require('../lib/auth');
+const pg = require('../lib/pg');
 const URL_ = process.env.KV_REST_API_URL, TOKEN = process.env.KV_REST_API_TOKEN;
 const ID = /^[A-Z]{2}-[A-Z0-9-]{1,24}$/, MAX = 400000;
 async function redis(cmds) {
@@ -16,6 +18,11 @@ module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (!URL_ || !TOKEN) return res.status(500).json({ ok: false, error: 'database belum tersambung' });
   try {
+    // hanya petugas yang sudah masuk; hapus riwayat demo hanya untuk admin
+    const u = pg.siap() ? await auth.penggunaDari(req) : null;
+    if (pg.siap() && !u) return res.status(401).json({ ok: false, error: 'silakan masuk dulu' });
+    if (req.method !== 'GET' && req.headers.origin && new URL(req.headers.origin).host !== req.headers.host) return res.status(403).json({ ok: false, error: 'asal permintaan tidak diizinkan' });
+    if (req.method === 'DELETE' && u && !auth.punya(u, 'kelola_pengguna')) return res.status(403).json({ ok: false, error: 'hanya Admin Sistem yang bisa menghapus riwayat demo' });
     if (req.method === 'GET') {
       const since = req.query && req.query.since;
       const [ver] = await redis([['GET', 'icc:ver']]);

@@ -2,7 +2,7 @@
 /* Percakapan Medsos: every public reply becomes one case thread; follow-ups attach to it. AI drafts, officer sends. DEMO DATA. */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ICC=window.ICC,OPS='{{OPS}}',HANDLE='{{HANDLE}}',ME='Sari',MAXPUB=3,CLOSEH=48;
+let ME='Sari';const ICC=window.ICC,OPS='{{OPS}}',HANDLE='{{HANDLE}}',MAXPUB=3,CLOSEH=48;
 const audit=(a,d)=>window.PBaudit&&window.PBaudit(a,d);
 const clock=()=>($('.clock b')?.textContent||'14:32').slice(0,5).replace(':','.');
 const ST={lanjut:['Lanjutan masuk','y'],baru:['Baru','b'],tunggu:['Menunggu pengguna','s'],dm:['Di DM','p'],selesai:['Selesai','g']};
@@ -173,6 +173,7 @@ let built=false;
 function bind(){built=true;$('#cBack').onclick=()=>window.ICCshow('dash')}
 window.CVrender=()=>{if(!built)bind();render()};
 window.CVdata=T;
+window.addEventListener('icc-login',e=>{const old=ME;ME=e.detail.nama;T.forEach(t=>{if(t.own===old)t.own=ME});try{if(built)render()}catch(x){}});
 let nx=500;window.CVbump=(n,k)=>{nx=Math.max(nx,n||0);tk=Math.max(tk,k||0)};
 /* reply / close from the complaint ticket (Manajemen Aduan) - same rules as the composer */
 window.CVreply=(id,x)=>{const t=get(id);if(!t)return false;x=String(x||'').trim();

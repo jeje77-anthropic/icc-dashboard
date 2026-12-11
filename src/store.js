@@ -34,14 +34,15 @@ if(T&&O){
  /* status kecil di judul Manajemen Aduan */
  const dot=s=>{const h=document.querySelector('#adList .s-top');if(!h)return;let b=h.querySelector('.db-st');
   if(!b){b=document.createElement('span');b.className='db-st';h.appendChild(b)}
-  b.className='db-st '+s;b.textContent=mode!=='db'?'● Tersimpan di browser ini':s==='err'?'● Database tidak terjangkau · mencoba lagi':'● Tersinkron · semua petugas'};
+  b.className='db-st '+s;b.textContent=s==='wait'?'● Menunggu login':mode!=='db'?'● Tersimpan di browser ini':s==='err'?'● Database tidak terjangkau · mencoba lagi':'● Tersinkron · semua petugas'};
  const start=async()=>{
   if(isWeb){try{snapshot();const r=await fetch('/api/riwayat',{cache:'no-store'});
+    if(r.status===401){dot('wait');window.addEventListener('icc-login',()=>start(),{once:true});return}
     if(r.ok&&/json/.test(r.headers.get('content-type')||'')){const d=await r.json();if(d&&d.ok){mode='db';ver=d.ver;apply(d);refresh();dot('ok');
      setInterval(tick,3000);window.addEventListener('pagehide',()=>{push().catch(()=>{})});return}}}catch(e){}}
   mode='local';loadLocal();refresh();dot('ok');setInterval(saveLocal,1500);window.addEventListener('pagehide',saveLocal)};
  window.ICChistoryMode=()=>mode;
- window.ICChistoryReset=async()=>{if(mode==='db'){try{await fetch('/api/riwayat',{method:'DELETE'})}catch(e){}}
+ window.ICChistoryReset=async()=>{if(mode==='db'){try{const r=await fetch('/api/riwayat',{method:'DELETE'});if(!r.ok){const d=await r.json().catch(()=>({}));window.ICCdenied&&window.ICCdenied(r.status,d.error);return}}catch(e){}}
   localStorage.removeItem(KEY);last='';location.reload()};
  start();
 }}

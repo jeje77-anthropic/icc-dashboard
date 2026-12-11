@@ -1348,6 +1348,16 @@ html.cc-wall-on,html.cc-wall-on body{overflow:hidden}
 .wl-exit small{opacity:.6}
 .card.cc-wall .lv-pop{width:340px;font-size:13.5px}
 .wl-it p,.wl-sum span{color:inherit}
+.usr-out{margin-left:8px;border:1px solid var(--sl,#1d3c66);background:transparent;color:inherit;border-radius:999px;padding:5px 11px;font:inherit;font-size:11.5px;cursor:pointer}
+.usr-out:hover{border-color:#f5c518;color:#f5c518}
+/* tombol disembunyikan sesuai hak peran (server tetap memeriksa) */
+body.no-balas [data-a="send"],body.no-balas [data-a="dm"],body.no-balas #aRpS,body.no-balas #aRpF,body.no-balas #aCl1,body.no-balas #aCl2,body.no-balas #aClS,body.no-balas .ad-rp textarea,
+body.no-balas #cClose,body.no-disposisi #aDisp,body.no-disposisi #aKb,body.no-balas.no-disposisi #aEsc,
+body.no-disposisi.no-laporan-unit [data-rp]{display:none!important}
+body.no-balas .ad-rp label::after{content:" · peran Anda hanya bisa melihat";opacity:.6;font-weight:400}
+.pg-srv td small{display:block;opacity:.65;font-size:11px}
+.pg-srv .pg-in input{min-width:0}
+.pg-pw{display:flex;gap:6px;align-items:center;margin-top:6px}
 
 </style>
 </head>
@@ -1366,16 +1376,16 @@ html.cc-wall-on,html.cc-wall-on body{overflow:hidden}
 <div class="lg-top"><div class="lg-mk">ICC</div></div>
 <h2 class="lg-h">Masuk</h2><p class="lg-sub">Gunakan email kantor untuk membuka Command Center.</p>
 <div class="lg-msg" id="lgMsg"></div>
-<label class="lg-l" for="lgEm">Email</label>
+<div id="lgSetF" hidden><label class="lg-l" for="lgKd">Kode setup</label><div class="lg-f"><svg class="lg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9m-3 3 3 3"/></svg><input id="lgKd" type="password" placeholder="Kode dari pengaturan Vercel"></div><label class="lg-l" for="lgNm">Nama lengkap</label><div class="lg-f"><svg class="lg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><input id="lgNm" type="text" placeholder="Nama Anda"></div></div><label class="lg-l" for="lgEm">Email</label>
 <div class="lg-f"><svg class="lg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><input id="lgEm" type="email" placeholder="nama@perusahaan.co.id"></div>
 <label class="lg-l" for="lgPw">Kata sandi</label>
 <div class="lg-f"><svg class="lg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><input id="lgPw" type="password" placeholder="Kata sandi"><button type="button" class="lg-eye" id="lgEye">Lihat</button></div>
 <div class="lg-row"><label><input type="checkbox" id="lgRem"> Ingat saya</label><a id="lgForgot">Lupa kata sandi?</a></div>
 <button class="lg-go" type="submit" id="lgGo"><i></i>Masuk ke Command Center</button>
 <div class="lg-or">atau</div><button class="lg-sso" type="button" id="lgSso">Masuk dengan SSO kantor</button>
-<p class="lg-note">Mockup DEMO: email dan kata sandi tidak dikirim atau disimpan.<br>Akses hanya untuk pegawai yang berwenang.</p>
+<p class="lg-note" id="lgNote">Mockup DEMO: email dan kata sandi tidak dikirim atau disimpan.<br>Akses hanya untuk pegawai yang berwenang.</p>
 </form></section></div>
-<script>(function(){try{if(sessionStorage.getItem('icc-in')==='1'){document.getElementById('lgv').remove();return}}catch(e){}document.documentElement.classList.add('lg-lock')})();</script>
+<script>(function(){try{if(sessionStorage.getItem('icc-in')==='1'&&!/^https?:$/.test(location.protocol)){document.getElementById('lgv').remove();return}}catch(e){}document.documentElement.classList.add('lg-lock')})();</script>
 
 <header class="top">
   <div class="brand"><div class="mark">IC</div><div><b>ICC DASHBOARD</b><span>Contoh tampilan</span></div></div>
@@ -1807,7 +1817,6 @@ html.cc-wall-on,html.cc-wall-on body{overflow:hidden}
       <h1>Manajemen Aduan Publik</h1>
       <span class="s-demo">DEMO DATA</span>
     </div>
-    <p class="ad-sub">Setiap aduan adalah <b>tiket</b>. Dari tiket Anda bisa <b>membalas langsung di medsos</b>, <b>mendisposisi ke unit / anak usaha</b>, eskalasi, dan menandai selesai. Status ikut <b>Percakapan Medsos</b>, dan semua riwayat tersimpan di dashboard. <span class="ad-rst" id="aRst" title="Hapus riwayat yang tersimpan di browser ini">↺ Hapus riwayat demo</span></p>
     <div class="s-c ad-fl"><div class="ad-chips" id="aCh"></div><span class="ad-sep"></span>
       <select class="s-sel" id="aKat"></select><select class="s-sel" id="aSt"><option value="">Semua status</option><option value="belum">Belum ditangani</option><option value="sedang">Sedang ditangani</option><option value="disp">Didisposisi / eskalasi</option><option value="selesai">Selesai</option></select><select class="s-sel" id="aRu"></select>
       <input class="ad-q" id="aQ" placeholder="⌕ Cari nama akun, isi aduan, nomor kasus…"></div>
@@ -3600,7 +3609,7 @@ window.OPfromMap=k=>window.OPopen(MK[k]||null);
 /* Percakapan Medsos: every public reply becomes one case thread; follow-ups attach to it. AI drafts, officer sends. DEMO DATA. */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ICC=window.ICC,OPS='TCC',HANDLE='@operatortol',ME='Sari',MAXPUB=3,CLOSEH=48;
+let ME='Sari';const ICC=window.ICC,OPS='TCC',HANDLE='@operatortol',MAXPUB=3,CLOSEH=48;
 const audit=(a,d)=>window.PBaudit&&window.PBaudit(a,d);
 const clock=()=>($('.clock b')?.textContent||'14:32').slice(0,5).replace(':','.');
 const ST={lanjut:['Lanjutan masuk','y'],baru:['Baru','b'],tunggu:['Menunggu pengguna','s'],dm:['Di DM','p'],selesai:['Selesai','g']};
@@ -3771,6 +3780,7 @@ let built=false;
 function bind(){built=true;$('#cBack').onclick=()=>window.ICCshow('dash')}
 window.CVrender=()=>{if(!built)bind();render()};
 window.CVdata=T;
+window.addEventListener('icc-login',e=>{const old=ME;ME=e.detail.nama;T.forEach(t=>{if(t.own===old)t.own=ME});try{if(built)render()}catch(x){}});
 let nx=500;window.CVbump=(n,k)=>{nx=Math.max(nx,n||0);tk=Math.max(tk,k||0)};
 /* reply / close from the complaint ticket (Manajemen Aduan) - same rules as the composer */
 window.CVreply=(id,x)=>{const t=get(id);if(!t)return false;x=String(x||'').trim();
@@ -4052,14 +4062,15 @@ if(T&&O){
  /* status kecil di judul Manajemen Aduan */
  const dot=s=>{const h=document.querySelector('#adList .s-top');if(!h)return;let b=h.querySelector('.db-st');
   if(!b){b=document.createElement('span');b.className='db-st';h.appendChild(b)}
-  b.className='db-st '+s;b.textContent=mode!=='db'?'● Tersimpan di browser ini':s==='err'?'● Database tidak terjangkau · mencoba lagi':'● Tersinkron · semua petugas'};
+  b.className='db-st '+s;b.textContent=s==='wait'?'● Menunggu login':mode!=='db'?'● Tersimpan di browser ini':s==='err'?'● Database tidak terjangkau · mencoba lagi':'● Tersinkron · semua petugas'};
  const start=async()=>{
   if(isWeb){try{snapshot();const r=await fetch('/api/riwayat',{cache:'no-store'});
+    if(r.status===401){dot('wait');window.addEventListener('icc-login',()=>start(),{once:true});return}
     if(r.ok&&/json/.test(r.headers.get('content-type')||'')){const d=await r.json();if(d&&d.ok){mode='db';ver=d.ver;apply(d);refresh();dot('ok');
      setInterval(tick,3000);window.addEventListener('pagehide',()=>{push().catch(()=>{})});return}}}catch(e){}}
   mode='local';loadLocal();refresh();dot('ok');setInterval(saveLocal,1500);window.addEventListener('pagehide',saveLocal)};
  window.ICChistoryMode=()=>mode;
- window.ICChistoryReset=async()=>{if(mode==='db'){try{await fetch('/api/riwayat',{method:'DELETE'})}catch(e){}}
+ window.ICChistoryReset=async()=>{if(mode==='db'){try{const r=await fetch('/api/riwayat',{method:'DELETE'});if(!r.ok){const d=await r.json().catch(()=>({}));window.ICCdenied&&window.ICCdenied(r.status,d.error);return}}catch(e){}}
   localStorage.removeItem(KEY);last='';location.reload()};
  start();
 }}
@@ -4068,8 +4079,9 @@ if(T&&O){
 const web=/^https?:$/.test(location.protocol);let on=false;const Q=[];
 const nomorOf=r=>{const t=r.cv||null;if(t&&!t.tick)t.tick='AD-'+String(Date.now()).slice(-6);return (t&&t.tick)||r.tick||r.id};
 const snapOf=r=>({kanal:r.ch,pelapor:r.u,isi:r.first||r.x,kategori:r.kat,ruas:r.ruas,utas:r.cv?r.id:null});
-const send=async j=>{const res=await fetch(j.url,{method:'POST',headers:{'content-type':'application/json','x-petugas':'Sari'},body:JSON.stringify(j.body)});
- if(res.status>=500||res.status===429)throw new Error('server '+res.status);return res.json().catch(()=>({}))};
+const send=async j=>{const res=await fetch(j.url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(j.body)});
+ if(res.status>=500||res.status===429)throw new Error('server '+res.status);const d=await res.json().catch(()=>({}));
+ if(res.status===401||res.status===403||res.status===422)window.ICCdenied&&window.ICCdenied(res.status,d.error);return d};
 const flush=async()=>{while(Q.length){try{await send(Q[0]);Q.shift()}catch(e){return}}};
 const add=(url,body)=>{if(!on)return;Q.push({url,body});flush()};
 window.BEaksi=(r,aksi,data)=>{if(!on||!r)return;const n=nomorOf(r);add('/api/tiket/'+encodeURIComponent(n)+'/aksi',{aksi,...(data||{}),snap:snapOf(r)})};
@@ -4077,7 +4089,23 @@ window.BEbaru=t=>{if(!on||!t)return;add('/api/tiket',{nomor:t.tick,kanal:t.pf,pe
 window.BEthread=(t,aksi,data)=>{if(!on||!t)return;if(!t.tick)t.tick='AD-'+String(Date.now()).slice(-6);
  add('/api/tiket/'+encodeURIComponent(t.tick)+'/aksi',{aksi,...(data||{}),snap:{kanal:t.pf,pelapor:t.u,isi:t.msgs[0].x,kategori:t.kat||'Lainnya',ruas:t.ruas||'—',utas:t.id}})};
 window.BEaktif=()=>on;
-if(web)fetch('/api/status',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{on=!!(d&&d.ok);if(on)setInterval(flush,5000)}).catch(()=>{});
+if(web)fetch('/api/status',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{on=!!(d&&d.ok)&&!!window.ICCuser;if(d&&d.ok&&!on)window.addEventListener('icc-login',()=>{on=true;setInterval(flush,5000)},{once:true});if(on)setInterval(flush,5000)}).catch(()=>{});
+}
+{/* Sesi login (hanya di Vercel, bila server aktif): nama & peran di kepala halaman, tombol Keluar,
+   tombol disembunyikan sesuai hak peran, dan pesan bila server menolak aksi. Server tetap yang memutuskan. */
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=(m,c)=>window.ICC&&window.ICC.toast&&window.ICC.toast(m,c);
+window.addEventListener('icc-login',e=>{const u=e.detail;if(!u)return;window.ICCuser=u;const b=document.body;
+ b.classList.add('icc-auth');
+ ['balas','disposisi','kelola_pengguna','input_kejadian','laporan_unit','lihat_audit'].forEach(h=>b.classList.toggle('no-'+h.replace('_','-'),!u.hak.includes(h)));
+ /* profil di pojok kanan atas jadi milik akun yang masuk */
+ const c=document.querySelector('header .usr');if(c){const ini=u.nama.split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase();
+  c.id='usrChip';c.innerHTML=`<div class="av">${esc(ini)}</div><div><b>${esc(u.nama)}</b><span>${esc(u.peran)}${u.unit?' · '+esc(u.unit):''}</span></div><button type="button" class="usr-out" id="usrOut">Keluar</button>`;
+  c.querySelector('#usrOut').onclick=async()=>{try{await fetch('/api/auth/keluar',{method:'POST'})}catch(x){}try{sessionStorage.removeItem('icc-in')}catch(x){}location.reload()}}
+});
+/* dipanggil be.js / pg.js saat server menolak */
+window.ICCdenied=(st,msg)=>{if(st===401){toast('Sesi Anda berakhir. Silakan masuk lagi.','r');setTimeout(()=>location.reload(),1800);return}
+ toast('⛔ '+esc(msg||('Ditolak server ('+st+')')),'r')};
 }
 
 {
@@ -4651,6 +4679,19 @@ const KN=[['X','api'],['Instagram','api'],['Facebook','api'],['Threads','demo'],
 const SD=[['Data operasional TCC (lalu lintas, kejadian)',1],['CCTV ruas tol',1],['Laporan petugas patroli',1],['Call center',1],['Media online (pemantauan berita)',1],['Sensor kecepatan',0]];
 const KS={api:['Terhubung API','on'],demo:['Mode DEMO','demo'],manual:['Manual','off']};
 let tab='us',built=false,adding=false;
+/* ---- Pengguna dari server (bila sudah masuk lewat login Vercel) ---- */
+let SU=null,suErr='',pwOpen=0;const srv=()=>!!window.ICCuser;
+const api=async(url,o)=>{const r=await fetch(url,o?{method:o.m,headers:{'content-type':'application/json'},body:JSON.stringify(o.b)}:{cache:'no-store'});const d=await r.json().catch(()=>({}));if(!r.ok||!d.ok){window.ICCdenied?window.ICCdenied(r.status,d.error):toast(d.error||'Gagal','r');throw new Error(d.error||r.status)}return d};
+const loadSU=async()=>{try{SU=(await api('/api/pengguna')).pengguna;suErr=''}catch(e){SU=[];suErr=String(e.message)}if(tab==='us')render()};
+const tgl=v=>v?new Date(v).toLocaleString('id-ID',{timeZone:'Asia/Jakarta',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'Belum pernah';
+function usSrv(){const me=window.ICCuser;
+ if(!me.hak.includes('kelola_pengguna'))return`<div class="s-c"><div class="s-ch"><h3>Pengguna</h3></div><p class="pg-note">Anda masuk sebagai <b>${esc(me.nama)}</b> (${esc(me.peran)}). Daftar dan pengelolaan pengguna hanya untuk Admin Sistem.</p></div>`;
+ if(SU===null){loadSU();return`<div class="s-c"><div class="s-ch"><h3>Pengguna</h3></div><p class="pg-note">Memuat pengguna dari server…</p></div>`}
+ return`<div class="s-c pg-srv"><div class="s-ch"><h3>Pengguna (${SU.length})</h3></div>
+ ${adding?`<div class="pg-in"><input id="pgN" placeholder="Nama"><input id="pgE" type="email" placeholder="Email kantor"><input id="pgU" placeholder="Unit (wajib untuk peran Unit)"><select id="pgR">${ROLES.map(r=>`<option>${r}</option>`).join('')}</select><input id="pgP" type="password" placeholder="Kata sandi awal (min. 10)" autocomplete="new-password"><button class="s-btn sm y" id="pgSave">Simpan</button><button class="s-btn sm" id="pgCancel">Batal</button></div>`:`<div class="pg-in"><button class="s-btn sm y" id="pgAdd">+ Tambah pengguna</button></div>`}
+ ${suErr?`<p class="pg-note">Gagal memuat: ${esc(suErr)}</p>`:''}
+ <table class="pg-tb"><thead><tr><th>NAMA</th><th>UNIT</th><th>PERAN</th><th>MASUK TERAKHIR</th><th>STATUS</th><th></th></tr></thead><tbody>${SU.map(x=>`<tr><td><b>${esc(x.nama)}</b><small>${esc(x.email)}</small></td><td>${esc(x.unit||'—')}</td><td><select data-sr="${x.id}"${x.aktif?'':' disabled'}>${ROLES.map(r=>`<option${r===x.peran?' selected':''}>${r}</option>`).join('')}</select></td><td>${tgl(x.masuk_akhir)}</td><td><span class="pg-st ${x.aktif?'on':'off'}">${x.aktif?'● Aktif':'○ Nonaktif'}</span></td><td><div class="pg-ac"><button class="s-btn sm" data-so="${x.id}">${x.aktif?'Nonaktifkan':'Aktifkan'}</button><button class="s-btn sm" data-sp="${x.id}">Reset sandi</button></div>${pwOpen===x.id?`<div class="pg-pw"><input id="pgPw" type="password" placeholder="Sandi baru (min. 10)" autocomplete="new-password"><button class="s-btn sm y" id="pgPwS">Simpan</button></div>`:''}</td></tr>`).join('')}</tbody></table>
+ <p class="pg-note">Data ini tersimpan di server. Ganti peran, nonaktifkan atau reset sandi langsung mengeluarkan sesi orang itu. Sampaikan kata sandi awal langsung ke orangnya, jangan lewat grup. Semua perubahan tercatat di audit.</p></div>`}
 function us(){return`<div class="s-c"><div class="s-ch"><h3>Pengguna</h3></div>
  ${adding?`<div class="pg-in"><input id="pgN" placeholder="Nama"><input id="pgU" placeholder="Unit"><select id="pgR">${ROLES.map((r,i)=>`<option value="${i}">${r}</option>`).join('')}</select><select id="pgS"><option>Pagi</option><option>Siang</option><option>Malam</option><option>Kantor</option></select><button class="s-btn sm y" id="pgSave">Simpan</button><button class="s-btn sm" id="pgCancel">Batal</button></div>`:`<div class="pg-in"><button class="s-btn sm y" id="pgAdd">+ Tambah pengguna</button></div>`}
  <table class="pg-tb"><thead><tr><th>NAMA</th><th>UNIT</th><th>PERAN</th><th>SHIFT</th><th>STATUS</th><th></th></tr></thead><tbody>${U.map((x,i)=>`<tr><td><b>${esc(x.n)}</b></td><td>${esc(x.u)}</td><td><select data-r="${i}"${x.on?'':' disabled'}>${ROLES.map((r,j)=>`<option value="${j}"${j===x.r?' selected':''}>${r}</option>`).join('')}</select></td><td>${esc(x.sh)}</td><td><span class="pg-st ${x.on?'on':'off'}">${x.on?'● Aktif':'○ Nonaktif'}</span></td><td><div class="pg-ac"><button class="s-btn sm" data-o="${i}">${x.on?'Nonaktifkan':'Aktifkan'}</button></div></td></tr>`).join('')}</tbody></table>
@@ -4661,7 +4702,17 @@ function ap(){return`<div class="s-c"><div class="s-ch"><h3>Jenjang persetujuan 
  <p class="pg-note">Bila pemberi persetujuan tidak merespons sampai batas waktu, persetujuan otomatis naik ke pengganti. Konten tidak pernah terbit tanpa persetujuan manusia, kecuali info bertemplate yang aturannya sudah disetujui.</p></div>`}
 function kn(){return`<div class="pg-two"><div class="s-c"><div class="s-ch"><h3>Kanal terbit</h3></div><table class="pg-tb"><thead><tr><th>KANAL</th><th>CARA KIRIM</th><th></th></tr></thead><tbody>${KN.map((k,i)=>`<tr><td><b>${esc(k[0])}</b></td><td><span class="pg-st ${KS[k[1]][1]}">${KS[k[1]][0]}</span></td><td><div class="pg-ac"><select data-k="${i}">${Object.entries(KS).map(([v,l])=>`<option value="${v}"${v===k[1]?' selected':''}>${l[0]}</option>`).join('')}</select></div></td></tr>`).join('')}</tbody></table><p class="pg-note">Mode DEMO: terbit disimulasikan. Manual: petugas memposting sendiri lalu menandai sudah terbit.</p></div>
  <div class="s-c"><div class="s-ch"><h3>Sumber data</h3></div><table class="pg-tb"><thead><tr><th>SUMBER</th><th>STATUS</th><th></th></tr></thead><tbody>${SD.map((d,i)=>`<tr><td>${esc(d[0])}</td><td><span class="pg-st ${d[1]?'on':'off'}">${d[1]?'● Tersambung':'○ Belum tersambung'}</span></td><td><div class="pg-ac"><button class="s-btn sm" data-s="${i}">${d[1]?'Putuskan':'Sambungkan'}</button></div></td></tr>`).join('')}</tbody></table><p class="pg-note">Data dari sumber yang belum tersambung tidak dipakai agen untuk validasi.</p></div></div>`}
-function render(){if(!built)bind();$$('#pgTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));const B=$('#pgBody');B.innerHTML={us,hk,ap,kn,rs}[tab]();
+function render(){if(!built)bind();$$('#pgTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));const B=$('#pgBody');B.innerHTML=(tab==='us'&&srv()?usSrv:{us,hk,ap,kn,rs}[tab])();
+ if(tab==='us'&&srv()){
+  $('#pgAdd',B)&&($('#pgAdd',B).onclick=()=>{adding=true;render();$('#pgN').focus()});
+  $('#pgCancel',B)&&($('#pgCancel',B).onclick=()=>{adding=false;render()});
+  $('#pgSave',B)&&($('#pgSave',B).onclick=async()=>{const b={nama:$('#pgN').value.trim(),email:$('#pgE').value.trim(),unit:$('#pgU').value.trim(),peran:$('#pgR').value,sandi:$('#pgP').value};
+   try{await api('/api/pengguna',{m:'POST',b});adding=false;toast('✓ '+esc(b.nama)+' ditambahkan sebagai '+esc(b.peran),'g');SU=null;render()}catch(e){}});
+  $$('[data-sr]',B).forEach(x=>x.onchange=async()=>{try{await api('/api/pengguna/'+x.dataset.sr,{m:'PATCH',b:{peran:x.value}});toast('Peran diubah → '+esc(x.value),'b')}catch(e){}SU=null;render()});
+  $$('[data-so]',B).forEach(x=>x.onclick=async()=>{const u=SU.find(v=>v.id===+x.dataset.so);try{await api('/api/pengguna/'+u.id,{m:'PATCH',b:{aktif:!u.aktif}});toast(esc(u.nama)+(u.aktif?' dinonaktifkan':' diaktifkan'),'b')}catch(e){}SU=null;render()});
+  $$('[data-sp]',B).forEach(x=>x.onclick=()=>{pwOpen=pwOpen===+x.dataset.sp?0:+x.dataset.sp;render();$('#pgPw')&&$('#pgPw').focus()});
+  $('#pgPwS',B)&&($('#pgPwS',B).onclick=async()=>{try{await api('/api/pengguna/'+pwOpen,{m:'PATCH',b:{sandi:$('#pgPw').value}});toast('✓ Kata sandi direset. Sampaikan langsung ke orangnya.','g');pwOpen=0;render()}catch(e){}});
+  return}
  $('#pgAdd',B)&&($('#pgAdd',B).onclick=()=>{adding=true;render();$('#pgN').focus()});
  $('#pgCancel',B)&&($('#pgCancel',B).onclick=()=>{adding=false;render()});
  $('#pgSave',B)&&($('#pgSave',B).onclick=()=>{const n=$('#pgN').value.trim();if(!n){toast('Isi nama pengguna','y');return}const x={n,u:$('#pgU').value.trim()||'—',r:+$('#pgR').value,sh:$('#pgS').value,on:1};U.unshift(x);adding=false;audit('Pengguna ditambahkan',x.n+' · '+ROLES[x.r]);toast('✓ '+x.n+' ditambahkan sebagai '+ROLES[x.r],'g');render()});
@@ -4933,11 +4984,34 @@ $l('lgEye').onclick=()=>{const p=$l('lgPw'),s=p.type==='password';p.type=s?'text
 $l('lgForgot').onclick=()=>msg('Hubungi Admin Sistem untuk mengatur ulang kata sandi (DEMO).',1);
 $l('lgSso').onclick=()=>msg('SSO kantor belum tersambung (DEMO). Silakan masuk dengan email.',1);
 ['lgEm','lgPw'].forEach(i=>$l(i).addEventListener('input',()=>$l(i).classList.remove('lg-bad')));
-$l('lgForm').onsubmit=e=>{e.preventDefault();const em=$l('lgEm').value.trim(),pw=$l('lgPw').value;
- msg('');const b=$l('lgGo');b.classList.add('lg-wait');b.innerHTML='<i></i>Memeriksa akses…';
- setTimeout(()=>{if($l('lgRem').checked){try{sessionStorage.setItem('icc-in','1')}catch(e){}}
-  $l('lgEm').value='';$l('lgPw').value='';V.classList.add('lg-out');document.documentElement.classList.remove('lg-lock');
-  setTimeout(()=>V.remove(),480);window.ICC&&window.ICC.toast&&window.ICC.toast('Selamat datang di Command Center','g')},650)};
+const enter=(u)=>{$l('lgEm').value='';$l('lgPw').value='';$l('lgKd').value='';V.classList.add('lg-out');document.documentElement.classList.remove('lg-lock');
+  setTimeout(()=>V.remove(),480);if(u){window.ICCuser=u;window.dispatchEvent(new CustomEvent('icc-login',{detail:u}))}
+  window.ICC&&window.ICC.toast&&window.ICC.toast(u?'Selamat datang, '+u.nama.replace(/[<>&]/g,'')+' · '+u.peran:'Selamat datang di Command Center','g')};
+ const busy=(on,t)=>{const b=$l('lgGo');b.classList.toggle('lg-wait',on);b.innerHTML='<i></i>'+t};
+ /* Di Vercel: login sungguhan lewat server (/api/auth). Di file lokal atau claude.ai: tetap langsung masuk (DEMO). */
+ let SRV=null;const label=()=>SRV&&SRV.perluSetup?'Buat akun & masuk':'Masuk ke Command Center';
+ const modeServer=d=>{SRV=d;$l('lgSetF').hidden=!d.perluSetup;$l('lgRem').closest('.lg-row').style.display='none';$l('lgSso').style.display='none';$l('lgSso').previousElementSibling.style.display='none';
+  document.querySelector('#lgv .lg-h').textContent=d.perluSetup?'Buat akun Admin pertama':'Masuk';
+  document.querySelector('#lgv .lg-sub').textContent=d.perluSetup?'Belum ada pengguna. Isi kode setup yang Anda simpan di Vercel untuk membuat akun Admin Sistem pertama.':'Masuk dengan email dan kata sandi yang dibuat oleh Admin Sistem.';
+  $l('lgNote').innerHTML=d.perluSetup?'Kata sandi minimal 10 karakter. Kode setup hanya dipakai sekali.':'Lupa kata sandi? Minta Admin Sistem mengatur ulang lewat Pengaturan → Pengguna.';
+  $l('lgForgot').onclick=()=>msg('Minta Admin Sistem mengatur ulang kata sandi Anda di Pengaturan → Pengguna.',1);busy(false,label());
+  if(d.pengguna)enter(d.pengguna);else setTimeout(()=>{try{(d.perluSetup?$l('lgKd'):$l('lgEm')).focus()}catch(e){}},50)};
+ if(/^https?:$/.test(location.protocol)){busy(true,'Menyambung ke server…');
+  fetch('/api/auth/status',{cache:'no-store'}).then(r=>r.ok&&/json/.test(r.headers.get('content-type')||'')?r.json():null).then(d=>{if(d&&d.ok)modeServer(d);else throw 0})
+  .catch(()=>{busy(false,'Masuk ke Command Center');try{if(sessionStorage.getItem('icc-in')==='1')enter()}catch(e){}})}
+ $l('lgForm').onsubmit=async e=>{e.preventDefault();const em=$l('lgEm').value.trim(),pw=$l('lgPw').value;msg('');
+  if(SRV){const set=SRV.perluSetup,body=set?{kode:$l('lgKd').value,nama:$l('lgNm').value.trim(),email:em,sandi:pw}:{email:em,sandi:pw};
+   if(!em||!pw||(set&&(!body.kode||!body.nama))){msg('Lengkapi semua kolom dulu.');return}
+   busy(true,'Memeriksa akses…');
+   try{const r=await fetch(set?'/api/auth/setup':'/api/auth/masuk',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+    const d=await r.json().catch(()=>({}));
+    if(r.ok&&d.ok){enter(d.pengguna);return}
+    if(r.status===409&&set){SRV.perluSetup=false;modeServer(SRV)}
+    msg(d.error?d.error.charAt(0).toUpperCase()+d.error.slice(1)+'.':'Gagal masuk ('+r.status+').');$l('lgPw').value='';$l('lgPw').classList.add('lg-bad')}
+   catch(err){msg('Server tidak terjangkau. Coba lagi sebentar.')}
+   busy(false,label());return}
+  busy(true,'Memeriksa akses…');
+  setTimeout(()=>{if($l('lgRem').checked){try{sessionStorage.setItem('icc-in','1')}catch(e){}}enter()},650)};
  setTimeout(()=>{try{$l('lgEm').focus()}catch(e){}},50)}}
 
 {const h=Object.keys(window.ICCV).find(k=>location.hash==='#'+window.ICCV[k][1]);if(h)window.ICCshow(h)}

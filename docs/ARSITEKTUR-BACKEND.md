@@ -123,7 +123,7 @@ Kunci API disimpan sebagai environment variable di Vercel, tidak pernah di kode 
 | Fase | Isi | Status |
 |---|---|---|
 | 1 | Tiket aduan, disposisi, laporan unit, kabar, lacak, audit tiket, referensi ruas & anak usaha, sinkron antarpetugas | ✅ selesai |
-| 2 | Login SSO, peran & hak akses, pindah data utama ke Postgres, audit untuk semua aksi | berikutnya |
+| 2 | Login email + kata sandi, peran & hak akses di server, data tiket di Postgres, audit dengan nama petugas | ✅ selesai (SSO kantor menyusul bila akses Entra ID tersedia) |
 | 3 | Multichannel Publishing + Review & Approval (workflow), Blob untuk poster, portal unit | |
 | 4 | Konektor: TCC, medsos, WhatsApp, call center, media; Percakapan Medsos penuh | perlu akses API & persetujuan perusahaan |
 | 5 | Agen AI di backend (AI Gateway), Communication Analytics dari data nyata | |
