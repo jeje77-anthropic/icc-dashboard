@@ -4320,13 +4320,11 @@ window.AGrender=()=>{if(!built)bind();flow();panel()};
 const AG_IDS=['pg','kq','kl','ps','kn','vf','pn','mn','tb','ev'];
 const SRC={s1:'TCC',s2:'Medsos',s3:'Media',s4:'Call center'};
 /* orbit: radius, kecepatan (rad/detik), kemiringan, simpul, fase awal, ukuran, warna */
-const ORB={
- pg:[175,.15,.20,.3,0.0,15,'#5fb3ff'],kq:[175,.15,.20,.3,2.1,13,'#56c7e8'],kl:[175,.15,.20,.3,4.2,13,'#5fd0c6'],
- ps:[275,.10,-.26,1.2,0.6,16,'#8fa8ff'],kn:[275,.10,-.26,1.2,2.2,14,'#7aa2f7'],vf:[275,.10,-.26,1.2,3.8,15,'#9fc3ff'],pn:[275,.10,-.26,1.2,5.3,14,'#b49cff'],
- mn:[375,.07,.14,2.4,0.9,19,'#f5c518'],tb:[375,.07,.14,2.4,3.0,15,'#4fd1a5'],ev:[375,.07,.14,2.4,5.0,15,'#6fb7ff'],
- pub:[470,.045,-.1,.7,1.8,21,'#9cc7ff']};
-const RINGS=[[175,.20,.3],[275,-.26,1.2],[375,.14,2.4],[470,-.1,.7]];
-const MOON={s1:[58,.7,.5,0],s2:[58,.7,-.4,1.6],s3:[58,.7,.9,3.1],s4:[58,.7,-.8,4.7]};
+/* susunan teratur: jari-jari orbit naik 100 satuan, planet di tiap orbit berjarak sudut sama, semua sebidang */
+const ORB={},RINGS=[];
+[[150,['pg','kq','kl'],0],[250,['ps','kn','vf','pn'],Math.PI/4],[350,['mn','tb','ev'],Math.PI/3],[450,['pub'],Math.PI*.85]].forEach(([r,L,off],k)=>{RINGS.push([r,0,0]);
+ L.forEach((id,i)=>ORB[id]=[r,.05,0,0,off+i*2*Math.PI/L.length,id==='pub'?20:id==='mn'?17:15,'#6fe3ff'])});
+const MOON={s1:[50,.5,0,0],s2:[50,.5,0,Math.PI/2],s3:[50,.5,0,Math.PI],s4:[50,.5,0,Math.PI*1.5]};
 const NE=[['s1','pg'],['s2','pg'],['s3','pg'],['s4','pg'],['pg','kq'],['kq','kl'],['kl','ps'],['ps','kn'],['kn','vf'],['vf','pn'],['pn','mn'],['mn','tb'],['tb','pub'],['pub','ev']];
 const NF=[['vf','ps'],['ev','ps'],['ev','pg']];
 const MSG={'pg>kq':['6 laporan baru KM 47, tolong cek','Data sensor Cipularang masuk','Aduan WA baru, ada nomor kartu'],
@@ -4350,6 +4348,7 @@ let CXo=0,CV=null,CX=null,GW=0,GH=0,DPR=1,netBuilt=false,lastT=0,T0=0,SIM=0,last
 let yaw=.6,pitch=.62,zoom=1,drag=null,idleUntil=0,HOV=null,SELN=null;
 let PK=[],BB=[],TLOG=[],TALK=new Set(),ACT=new Set();const P3={},PS={};
 const STARS=[...Array(420)].map(()=>{const u=Math.random()*2-1,t=Math.random()*Math.PI*2,r=Math.sqrt(1-u*u);return[r*Math.cos(t)*1900,u*1900,r*Math.sin(t)*1900,Math.random()*1.3+.3,Math.random()*6]});
+const SKY=[...Array(520)].map(()=>{const big=Math.random()<.06;return[Math.random(),Math.random(),big?1.3+Math.random()*.9:.45+Math.random()*.75,Math.random()*7,.6+Math.random()*2.4,big,Math.random()<.18?'#ffe9b0':Math.random()<.3?'#b9dcff':'#ffffff']});
 const DUST=[...Array(160)].map(()=>{const a=Math.random()*Math.PI*2,r=120+Math.random()*420;return[a,r,(Math.random()-.5)*60,Math.random()*.6+.2]});
 const nodeOff=id=>AG_IDS.includes(id)&&id!=='mn'&&(STOP||PAUSE.has(id));
 /* ---- 3D ---- */
@@ -4388,7 +4387,11 @@ function hexA(h,a){const n=parseInt(h.slice(1),16);return`rgba(${n>>16},${n>>8&2
 function curve(a,b,col,w,alpha){const c=CX;c.beginPath();for(let i=0;i<=26;i++){const q=proj(bz(a,b,i/26));i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])}c.strokeStyle=hexA(col,alpha);c.lineWidth=w;c.stroke()}
 function draw(now){const c=CX,T=now/1000;c.setTransform(DPR,0,0,DPR,0,0);
  const bg=c.createRadialGradient(CXo,GH*.5,10,CXo,GH*.5,Math.max(GW,GH)*.8);bg.addColorStop(0,'#071a33');bg.addColorStop(.6,'#030b18');bg.addColorStop(1,'#01040a');c.fillStyle=bg;c.fillRect(0,0,GW,GH);
- /* bintang redup */
+ /* langit berbintang yang berkelip (bergeser pelan mengikuti putaran) */
+ c.globalCompositeOperation='lighter';const ox=((yaw*60)%GW+GW)%GW,oy=(pitch-.6)*40;
+ SKY.forEach(t=>{const x=(t[0]*GW+ox)%GW,y=((t[1]*GH+oy)%GH+GH)%GH,k=.5+.5*Math.sin(T*t[4]+t[3]),al=t[5]?.35+.65*k*k:.15+.7*k*k*k;c.globalAlpha=al;c.fillStyle=t[6];
+  if(t[5]){c.beginPath();c.arc(x,y,t[2],0,7);c.fill();const L=t[2]*(3+4*k);c.globalAlpha=al*.55;c.fillRect(x-L,y-.35,L*2,.7);c.fillRect(x-.35,y-L,.7,L*2)}else c.fillRect(x,y,t[2],t[2])});
+ c.globalAlpha=1;c.globalCompositeOperation='source-over';
  c.fillStyle='#9fc7ff';STARS.forEach(s=>{const q=proj(s);if(q[3]<-900)return;c.globalAlpha=(.25+.25*Math.sin(T*1.1+s[4]))*.8;c.fillRect(q[0],q[1],s[3]*.8,s[3]*.8)});c.globalAlpha=1;
  /* bidang grid holografik di bawah sistem */
  c.lineWidth=1;for(let i=-6;i<=6;i++){for(const ax of [0,1]){c.beginPath();for(let j=0;j<=24;j++){const v=-600+j*50,u=i*100,p=ax?[u,-150,v]:[v,-150,u],q=proj(p);j?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])}
@@ -4459,7 +4462,7 @@ function build(){CV=$('#gNet');if(!CV)return;CX=CV.getContext('2d');netBuilt=tru
  CV.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.6,Math.min(1.9,zoom*Math.exp(-e.deltaY*.0012)));idleUntil=performance.now()+5000},{passive:false})}
 function loop(now){requestAnimationFrame(loop);if(!$('#agv')||$('#agv').hidden||!CV)return;
  if(CV.width<10||Math.abs(CV.clientWidth-GW)>2)size();const dt=Math.min(.05,(now-(lastT||now))/1000);lastT=now;
- if(!drag&&now>idleUntil)yaw+=dt*.05;{const pn=$('#gPanel'),tgt=pn&&!pn.hidden?(GW-410)/2:GW*.5;CXo=CXo?CXo+(tgt-CXo)*Math.min(1,dt*5):tgt}
+ if(!drag&&now>idleUntil)yaw+=dt*.02;{const pn=$('#gPanel'),tgt=pn&&!pn.hidden?(GW-410)/2:GW*.5;CXo=CXo?CXo+(tgt-CXo)*Math.min(1,dt*5):tgt}
  if(!STOP)SIM+=dt;place(SIM);
  if(!STOP&&mode!=='sc'&&now-lastSpawn>1000){lastSpawn=now;newData()}
  if(mode==='sc'&&RUN&&now-lastSpawn>650&&AG_IDS.includes(RUN)){lastSpawn=now;PK.push({route:['orc',RUN],i:0,t:0,kind:'o',wait:0})}
