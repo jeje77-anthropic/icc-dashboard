@@ -126,7 +126,7 @@ function act(t,a,i){
  const d=i!=null?t.dr[i]:null;
  if(a==='take'){t.own=ME;audit('Utas diambil',t.id+' oleh '+ME);ICC.toast('Utas #'+t.id+' sekarang dipegang '+ME);return render()}
  if(a==='dm'){d.x=(d.dmset?d.x:'Halo Kak, supaya bisa kami bantu lebih lanjut, boleh kita lanjutkan lewat DM ya? Mohon tidak membagikan data pribadi di kolom komentar 🙏');d.dmset=1;return render()}
- if(a==='esc'){t.esc2=1;t.escTo=t.escTo||'Pimpinan CC';lg(t,'Dinaikkan ke '+t.escTo+' oleh '+ME,'p');audit('Utas dinaikkan ke atasan',t.id);ICC.toast('Utas #'+t.id+' dinaikkan ke atasan untuk diputuskan','b');return render()}
+ if(a==='esc'){t.esc2=1;t.escTo=t.escTo||'Pimpinan CC';window.BEthread&&BEthread(t,'eskalasi',{ke:t.escTo});lg(t,'Dinaikkan ke '+t.escTo+' oleh '+ME,'p');audit('Utas dinaikkan ke atasan',t.id);ICC.toast('Utas #'+t.id+' dinaikkan ke atasan untuk diputuskan','b');return render()}
  if(a==='send'){
   if(t.own&&t.own!==ME)return;
   const x=d.x.trim();if(!x)return ICC.toast('Balasan masih kosong','o');
@@ -137,7 +137,7 @@ function act(t,a,i){
   if(d.dmset){t.st='dm';t.tick=t.tick||ticket();lg(t,'Pindah ke DM · tiket '+t.tick+' dibuat','y');audit('Pindah ke DM',t.id+' · tiket '+t.tick);ICC.toast('Diajak pindah ke DM · tiket '+t.tick+' dibuat di Manajemen Aduan')}
   else if(d.tk){t.tick=t.tick||ticket();ICC.toast('Balasan terkirim · tiket '+t.tick+' diteruskan ke unit terkait')}
   else ICC.toast('Balasan terkirim ke '+esc(d.to));
-  audit('Balasan dikirim',t.id+' → '+d.to);
+  audit('Balasan dikirim',t.id+' → '+d.to);window.BEthread&&BEthread(t,'balas',{teks:x});
   t.dr.splice(i,1);
   if(!t.dr.length){if(t.st!=='dm'){t.st='tunggu';t.wait=0}t.ask=[];t.sum+=' Balasan terakhir sudah dikirim '+clock()+'.'}
   return render()}
@@ -148,7 +148,7 @@ function act(t,a,i){
   if(miss.length)return ICC.toast('Lengkapi dulu: '+miss.join(', '),'o');
   t.own=t.own||ME;t.msgs.forEach(m=>m.nw=0);
   if($('[name="msg"]',f).checked)t.msgs.push({w:'us',t:clock(),by:ME,x:'Terima kasih Kak, semoga perjalanannya lancar. Jika ada yang ingin ditanyakan lagi, silakan hubungi kami kembali ya 🙏'});
-  t.st='selesai';t.closeType=ty;t.kat=v('kat');t.ruas=v('ruas');t.hasil=v('hasil');t.sentEnd=v('sent');t.dr=[];t.ask=[];t.sla=null;closing=null;
+  t.st='selesai';t.closeType=ty;window.BEthread&&BEthread(t,'selesai',{cara:'tuntas'});t.kat=v('kat');t.ruas=v('ruas');t.hasil=v('hasil');t.sentEnd=v('sent');t.dr=[];t.ask=[];t.sla=null;closing=null;
   lg(t,'Ditandai selesai oleh '+ME+' · '+CT[ty][0].toLowerCase()+' · '+t.hasil,'g');audit('Utas ditutup',t.id+' · '+CT[ty][0]);ICC.toast('Utas #'+t.id+' selesai · status di Manajemen Aduan ikut berubah');tab='selesai';return render()}
  if(a==='sim'){const x=t.sim;t.sim=null;const re=t.st==='selesai';t.msgs.push({w:'u',u:t.u,t:clock(),x,nw:1});t.st='lanjut';t.sla=15;t.own=t.own||ME;
   t.ask=[{h:'Pertanyaan lanjutan',tg:[[re?'Utas dibuka kembali':'Lanjutan','y']],p:'AI membaca riwayat utas sebelum menyarankan jawaban. Fakta lalu lintas diambil dari data '+OPS+'.',a:'Periksa saran balasan, lalu kirim'}];
@@ -205,7 +205,7 @@ window.CVnew=o=>{const neg=o.sent==='neg';
   ask:[{h:o.type==='Pertanyaan'?'Pertanyaan baru':'Keluhan baru',tg:[[o.kat,'b'],[o.ruas,'b']],p:'AI hanya memakai fakta yang sudah terverifikasi data '+OPS+'.',a:neg?'Balas dengan empati, ajak ke DM bila butuh data pribadi':'Jawab singkat dengan info terkini ruas'}],
   dr:[{to:o.u,x:neg?'Halo Kak, mohon maaf atas ketidaknyamanannya. Laporan Kakak di '+o.ruas+' sudah kami teruskan ke petugas di lapangan. Kami kabari lagi di sini ya 🙏':'Halo Kak, terima kasih pertanyaannya. Kami cek dulu info terkini di '+o.ruas+' dan segera kami kabari di sini ya 🙏'}],
   tick:ticket(),log:[{t:clock(),x:'Masuk dari live aduan Command Center',k:'b'}]};t.log.push({t:clock(),x:'Tiket '+t.tick+' dibuat otomatis di Manajemen Aduan',k:'b'});
- T.unshift(t);audit('Aduan baru masuk',t.id+' · '+o.pf+' · '+o.ruas);window.CVrefresh&&window.CVrefresh();return t};
+ T.unshift(t);window.BEbaru&&BEbaru(t);audit('Aduan baru masuk',t.id+' · '+o.pf+' · '+o.ruas);window.CVrefresh&&window.CVrefresh();return t};
 window.CVopen=id=>{if(get(id)){cur=id;tab=get(id).st}window.ICCshow('cv')};
 /* menu item, next to Manajemen Aduan */
 {const ad=[...document.querySelectorAll('.nv')].find(n=>n.textContent.includes('Manajemen Aduan'));

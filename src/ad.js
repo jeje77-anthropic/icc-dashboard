@@ -103,7 +103,7 @@ function timeline(r){const s=stat(r),L=[];
   L.push({t:'nanti',x:r.cv?'Selesai saat dicentang di Percakapan Medsos':'Selesai saat ditutup oleh '+(r.by||'petugas kanal'),off:1})}
  return L.map(l=>`<div class="d ${l.now?'now':''} ${l.off?'off':''}"><i class="${l.k||''}"></i><b>${esc(l.t)}</b><span>${esc(l.x)}</span></div>`).join('')}
 const unS=s=>String(s||'').replace(/^(Anak usaha|Regional|Pengelola ruas|Kantor pusat) · /,'');
-const tkOf=r=>r.tick||r.id;
+const tkOf=r=>{if(r.cv&&!r.cv.tick)r.cv.tick='AD-'+String(Date.now()).slice(-6);return (r.cv&&r.cv.tick)||r.tick||r.id};
 const gr=r=>r.cv?['Halo Kak','Kakak','di sini']:['Selamat siang Bapak/Ibu','Bapak/Ibu','lewat '+CH[r.ch][0]];
 const dispMsg=(r,to)=>{const g=gr(r);return`${g[0]}, aduan ${g[1]} sudah kami catat dengan nomor ${tkOf(r)} dan kami teruskan ke ${unS(to)} untuk ditangani. Kami kabari lagi ${g[2]} setelah ada hasil penanganan 🙏`};
 const repDef=r=>`Penanganan aduan ${r.kat} di ${r.ruas} sudah selesai dilakukan petugas di lapangan.`;
@@ -154,11 +154,11 @@ function det(){
  $$('.ad-nv [data-n]',el).forEach(b=>b.onclick=()=>{const n=pos[i+ +b.dataset.n];if(n)openDet(n.id,false,true)});
  $('#aToCv')?.addEventListener('click',()=>window.CVopen&&window.CVopen(r.id));
  const rx=$('#aRpX'),rn=$('#aRpN'),cnt=()=>{if(rx&&rn)rn.textContent=r.ch==='X'?rx.value.length+'/280':''};if(rx){rx.oninput=cnt;cnt()}
- $('#aRpF')?.addEventListener('click',()=>{const x=rx.value.trim();if(!x)return ICC.toast('Kabar penyelesaian masih kosong','o');if(window.CVnotify(r.id,x,'Kabar penyelesaian')&&window.CVcloseQ(r.id,'tiket')){ICC.toast('Kabar penyelesaian terkirim · tiket '+esc(tkOf(r))+' selesai','g');det()}});
- $('#aClS')?.addEventListener('click',()=>{const x=$('#aClX').value.trim();if(!x)return ICC.toast('Kabar penyelesaian masih kosong','o');notify(r,x,'Kabar penyelesaian');r.o.st='selesai';r.o.ct='tiket';r.log.push({t:clock(),x:'Ditandai selesai · lewat tiket unit',k:'g'});audit('Tiket selesai',r.id);ICC.toast('Kabar penyelesaian terkirim · tiket '+esc(tkOf(r))+' selesai','g');window.ADmini&&window.ADmini();det()});
- $('#aRpS')?.addEventListener('click',()=>{if(window.CVreply&&window.CVreply(r.id,rx.value))det()});
- $('#aCl1')?.addEventListener('click',()=>{if(window.CVcloseQ&&window.CVcloseQ(r.id,'tuntas')){ICC.toast('Tiket '+esc(r.tick||r.id)+' ditandai selesai','g');det()}});
- $('#aCl2')?.addEventListener('click',()=>{if(window.CVcloseQ&&window.CVcloseQ(r.id,'tiket')){r.disp.forEach(d=>d.st='selesai');ICC.toast('Tiket '+esc(r.tick||r.id)+' ditandai selesai · lewat tiket unit','g');det()}});
+ $('#aRpF')?.addEventListener('click',()=>{const x=rx.value.trim();if(!x)return ICC.toast('Kabar penyelesaian masih kosong','o');if(window.CVnotify(r.id,x,'Kabar penyelesaian')&&window.CVcloseQ(r.id,'tiket')){window.BEaksi&&BEaksi(r,'selesai',{cara:'tiket',teks:x});ICC.toast('Kabar penyelesaian terkirim · tiket '+esc(tkOf(r))+' selesai','g');det()}});
+ $('#aClS')?.addEventListener('click',()=>{const x=$('#aClX').value.trim();if(!x)return ICC.toast('Kabar penyelesaian masih kosong','o');notify(r,x,'Kabar penyelesaian');window.BEaksi&&BEaksi(r,'selesai',{cara:'tiket',teks:x});r.o.st='selesai';r.o.ct='tiket';r.log.push({t:clock(),x:'Ditandai selesai · lewat tiket unit',k:'g'});audit('Tiket selesai',r.id);ICC.toast('Kabar penyelesaian terkirim · tiket '+esc(tkOf(r))+' selesai','g');window.ADmini&&window.ADmini();det()});
+ $('#aRpS')?.addEventListener('click',()=>{const x=rx.value.trim();if(window.CVreply&&window.CVreply(r.id,x)){window.BEaksi&&BEaksi(r,'balas',{teks:x});det()}});
+ $('#aCl1')?.addEventListener('click',()=>{if(window.CVcloseQ&&window.CVcloseQ(r.id,'tuntas')){window.BEaksi&&BEaksi(r,'selesai',{cara:'tuntas'});ICC.toast('Tiket '+esc(r.tick||r.id)+' ditandai selesai','g');det()}});
+ $('#aCl2')?.addEventListener('click',()=>{if(window.CVcloseQ&&window.CVcloseQ(r.id,'tiket')){r.disp.filter(d=>d.st!=='selesai').forEach(d=>{window.BEaksi&&BEaksi(r,'laporan_unit',{ke:d.to,laporan:'Ditutup petugas setelah unit menyelesaikan penanganan.'});d.st='selesai'});window.BEaksi&&BEaksi(r,'selesai',{cara:'tiket'});ICC.toast('Tiket '+esc(r.tick||r.id)+' ditandai selesai · lewat tiket unit','g');det()}});
  $('#aToPb')?.addEventListener('click',()=>{if(!window.PBopen)return;const km=((r.ruas||'').match(/KM\s*[\d+]+/i)||[''])[0];window.PBopen({tpl:/maaf|antre|saldo|transaksi/i.test(r.kat||'')?'maaf':'lalin',h:r.x,r:r.ruas,km,from:'Aduan '+r.id,ch:['x']});window.PBaudit&&PBaudit('Draf info dari aduan',r.id+' · ke Multichannel')});
  $('#aRem')?.addEventListener('click',()=>{const u=r.disp.filter(d=>d.st!=='selesai').map(d=>d.to);r.log.push({t:clock(),x:'Pengingat dikirim ke '+u.join(', '),k:'y'});audit('Pengingat disposisi',r.id);ICC.toast('Pengingat dikirim ke '+esc(u.join(', ')),'b');det()});
  $$('#aSf em').forEach(e=>e.onclick=()=>$$('#aSf em').forEach(x=>x.classList.toggle('on',x===e)));
@@ -166,11 +166,11 @@ function det(){
  $('#aDisp')?.addEventListener('click',()=>{const to=$('#aTo').value,sf=$('#aSf .on').textContent,bt=$('#aBt').value;
   if(r.disp.some(d=>d.to===to&&d.st!=='selesai'))return ICC.toast('Aduan ini sudah didisposisi ke '+esc(to),'o');
   r.disp.push({to,st:'belum',batas:'batas '+bt});r.log.push({t:clock(),x:'Didisposisi ke '+to+' · '+sf.toLowerCase()+' · batas '+bt,k:'p'});
-  if(r.cv)r.cv.disp=r.disp;audit('Disposisi',r.id+' → '+to);const kb=$('#aKb')&&$('#aKb').checked;if(kb)notify(r,dispMsg(r,to),'Kabar disposisi');ICC.toast('Disposisi terkirim ke '+esc(to)+(kb?' · pelapor sudah dikabari':''));window.CVrefresh&&window.CVrefresh();det()});
+  if(r.cv)r.cv.disp=r.disp;audit('Disposisi',r.id+' → '+to);const kb=$('#aKb')&&$('#aKb').checked;if(kb)notify(r,dispMsg(r,to),'Kabar disposisi');window.BEaksi&&BEaksi(r,'disposisi',{ke:to,sifat:sf,batas:bt,catatan:($('#aNt')||{}).value||'',kabari:!!kb,teks:kb?dispMsg(r,to):undefined});ICC.toast('Disposisi terkirim ke '+esc(to)+(kb?' · pelapor sudah dikabari':''));window.CVrefresh&&window.CVrefresh();det()});
  const kpv=()=>{const p=$('#aKbPv');if(p)p.textContent=$('#aKb').checked?'“'+dispMsg(r,$('#aTo').value)+'”':''};$('#aTo')?.addEventListener('change',kpv);$('#aKb')?.addEventListener('change',kpv);kpv();
  $$('[data-rp]').forEach(b=>b.onclick=()=>{repOpen=+b.dataset.rp;det()});$('#aRepC')?.addEventListener('click',()=>{repOpen=-1;det()});
- $('#aRepS')?.addEventListener('click',()=>{const d=r.disp[+$('#aRepS').dataset.j],x=$('#aRepX').value.trim();if(!x)return ICC.toast('Isi laporan unit dulu','o');d.st='selesai';d.rep=x;d.repAt=clock();r.log.push({t:clock(),x:'Laporan penyelesaian dari '+d.to+': '+x,k:'g'});if(r.cv)r.cv.disp=r.disp;audit('Laporan unit',r.id+' ← '+d.to);repOpen=-1;ICC.toast('Laporan unit tersimpan · draf balasan penyelesaian sudah disiapkan','g');window.CVrefresh&&window.CVrefresh();det()});
- $('#aEsc')?.addEventListener('click',()=>{const lv=$('#aLv .on').textContent;const tgt=r.cv||r.o;tgt.escTo=lv;r.escTo=lv;r.log.push({t:clock(),x:'Dieskalasi ke '+lv+' oleh '+ME,k:'p'});
+ $('#aRepS')?.addEventListener('click',()=>{const d=r.disp[+$('#aRepS').dataset.j],x=$('#aRepX').value.trim();if(!x)return ICC.toast('Isi laporan unit dulu','o');d.st='selesai';d.rep=x;d.repAt=clock();window.BEaksi&&BEaksi(r,'laporan_unit',{ke:d.to,laporan:x});r.log.push({t:clock(),x:'Laporan penyelesaian dari '+d.to+': '+x,k:'g'});if(r.cv)r.cv.disp=r.disp;audit('Laporan unit',r.id+' ← '+d.to);repOpen=-1;ICC.toast('Laporan unit tersimpan · draf balasan penyelesaian sudah disiapkan','g');window.CVrefresh&&window.CVrefresh();det()});
+ $('#aEsc')?.addEventListener('click',()=>{const lv=$('#aLv .on').textContent;const tgt=r.cv||r.o;tgt.escTo=lv;r.escTo=lv;window.BEaksi&&BEaksi(r,'eskalasi',{ke:lv});r.log.push({t:clock(),x:'Dieskalasi ke '+lv+' oleh '+ME,k:'p'});
   if(r.cv)r.cv.log=r.log;audit('Eskalasi',r.id+' → '+lv);ICC.toast('Aduan #'+esc(r.id)+' dieskalasi ke '+esc(lv),'b');window.CVrefresh&&window.CVrefresh();det()});
 }
 function showList(){curId=null;$('#adDet').hidden=true;$('#adList').hidden=false;list()}

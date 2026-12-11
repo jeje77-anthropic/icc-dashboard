@@ -14,3 +14,6 @@ Deploy: import this repository in Vercel (no build step; static files).
 ## Alamat
 - `/` dan `/internal`: dashboard dengan nama asli ruas dan anak perusahaan
 - `/umum`: versi tanpa nama perusahaan
+
+## Backend
+API tiket aduan ada di `api/` dan `lib/` (Vercel Functions + Upstash Redis). Dokumentasi: [docs/API.md](docs/API.md)
