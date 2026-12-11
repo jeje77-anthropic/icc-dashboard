@@ -128,7 +128,7 @@ const SocialDataService={
 
 /* ---------- state ---------- */
 const F={days:7,pl:new Set(Object.keys(PL)),s:'',cat:'',q:''};
-let tab='ov',role='analis',rows=[],sortK='ts',sortA=false,limit=40,selIssue=null,ingOn=true,trendGran='d',rptType='harian';
+let tab='ov',role='analis',rows=[],sortK='ts',sortA=false,limit=40,ovPg=0,ovSig='',selIssue=null,ingOn=true,trendGran='d',rptType='harian';
 const ROLE={analis:'Analis Corp Comm',spv:'Supervisor',viewer:'Viewer'};
 const can=a=>role==='viewer'?false:a==='approve'?role==='spv':true;
 function hm(){const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
@@ -241,7 +241,7 @@ function renderOv(r){const el=$('#p-ov');const prev=SocialDataService.query({...
  $$('.s-kp',el).forEach(k=>k.onclick=()=>{const t=k.dataset.k;if(t==='iss')$('#sTabs span[data-t="tr"]').click();else if(t==='eng'){sortK='eng';sortA=false;renderTable()}else if(['Mention','Komentar','DM'].includes(t)){renderTable(t);$('#ovT').scrollIntoView({behavior:'smooth',block:'center'})}else renderTable()});
  renderTable()}
 let typF='',trendMode='p',bF=null;const hideS=new Set();
-let ngG='all',ngS='open',ngT=null,ngLim=6;
+let ngG='all',ngS='open',ngT=null,ngLim=6,ngPg=0,ngSig='';
 /* ---------- trend drill-down ---------- */
 function openBucket(i,B,gran){const f=c=>B.at(c)===i;const L=rows.filter(f);const lab=gran==='h'?'Hari ini '+B.lab[i]+'–'+String((+B.lab[i].slice(0,2)+1)%24).padStart(2,'0')+':00':B.lab[i]+'/2026';
  const q=cnt(L,'s'),pc=Object.entries(cnt(L,'p')).sort((a,b)=>b[1]-a[1]),tc=Object.entries(cnt(L,'cat')).sort((a,b)=>b[1]-a[1]),is=Object.entries(cnt(L.filter(c=>c.issue),'issue')).sort((a,b)=>b[1]-a[1]);
@@ -269,10 +269,11 @@ function renderNeg(r){const N=r.filter(c=>c.s==='neg').sort((a,b)=>b.ts-a.ts);co
  $('#ngT').innerHTML=ngT?`<span class="s-chip">${esc(ngT)} <b id="ngTX">×</b></span>`:'';if($('#ngTX'))$('#ngTX').onclick=()=>{ngT=null;renderNeg(rows)};
  $$('#ngG span').forEach(s=>s.onclick=()=>{ngG=s.dataset.k;ngT=null;ngLim=6;renderNeg(rows)});$$('#ngS span').forEach(s=>s.onclick=()=>{ngS=s.dataset.k;renderNeg(rows)});
  const ago=ts=>{const m=Math.max(1,Math.round((NOW-ts)/6e4));return m<60?m+' mnt lalu':m<1440?Math.round(m/60)+' jam lalu':Math.round(m/1440)+' hari lalu'};
+ if(ngSig!==ngG+'|'+ngS+'|'+ngT){ngSig=ngG+'|'+ngS+'|'+ngT;ngPg=0}ngPg=Math.min(ngPg,Math.max(0,Math.ceil(L.length/ngLim)-1));
  const dis=can('act')?'':'disabled';
- $('#ngL').innerHTML=L.slice(0,ngLim).map(c=>{const t=tgt(c),st=nst(c);return `<div class="s-ng ${c.fresh?'fresh':''}" data-id="${c.id}"><div class="h">${ico(c.p)}<span class="s-tg ${t[0]}">${t[0]==='ruas'?'🛣':'🏢'} ${t[2]}: ${esc(t[1])}</span>${c.fresh?'<span class="s-new">BARU</span>':''}<span class="mt2">${c.u} · ${ago(c.ts)} · intensitas ${'●'.repeat(c.inten)}${'○'.repeat(3-c.inten)} · ${fmt(c.eng)} engagement</span><em style="color:${NST[st]||'#FFC928'}">${st}</em></div>
+ $('#ngL').innerHTML=L.slice(ngPg*ngLim,ngPg*ngLim+ngLim).map(c=>{const t=tgt(c),st=nst(c);return `<div class="s-ng ${c.fresh?'fresh':''}" data-id="${c.id}"><div class="h">${ico(c.p)}<span class="s-tg ${t[0]}">${t[0]==='ruas'?'🛣':'🏢'} ${t[2]}: ${esc(t[1])}</span>${c.fresh?'<span class="s-new">BARU</span>':''}<span class="mt2">${c.u} · ${ago(c.ts)} · intensitas ${'●'.repeat(c.inten)}${'○'.repeat(3-c.inten)} · ${fmt(c.eng)} engagement</span><em style="color:${NST[st]||'#FFC928'}">${st}</em></div>
   <p>“${esc(c.text)}”</p><div class="ft"><span class="why">✦ ${esc(c.why)}</span><span class="acts"><button class="s-btn sm y" data-a="cv" ${dis}>💬 Tangani di Percakapan Medsos →</button><button class="s-btn sm" data-a="esc" ${dis}>⤴ Eskalasi</button></span></div></div>`}).join('')||'<p class="s-empty">✓ Tidak ada sentimen negatif yang perlu ditindaklanjuti untuk filter ini</p>';
- $('#ngMore').innerHTML=L.length>ngLim?`<button class="s-btn sm" id="ngM">Tampilkan lagi (${L.length-ngLim} tersisa)</button>`:'';if($('#ngM'))$('#ngM').onclick=()=>{ngLim+=6;renderNeg(rows)};
+ $('#ngMore').innerHTML=pgr(L.length,ngPg,ngLim);$$('#ngMore [data-pg]').forEach(x=>x.onclick=()=>{ngPg=+x.dataset.pg;renderNeg(rows)});
  $$('#ngL .s-ng').forEach(el=>{const c=DATA.find(x=>x.id===el.dataset.id);el.querySelector('p').onclick=()=>openConv(c);$$('button',el).forEach(b=>b.onclick=()=>negAct(c,b.dataset.a))});
  const grp=a=>Object.entries(a.reduce((m,c)=>(m[tgt(c)[1]]=(m[tgt(c)[1]]||0)+1,m),{})).sort((x,y)=>y[1]-x[1]);
  const open=a=>a.filter(isOpen).length;
@@ -287,11 +288,14 @@ function negAct(c,a){const t=tgt(c);const done=(st,msg,col)=>{c.nst=st;c.fresh=f
   $('#ngGo').onclick=()=>{const u=$('#ngU').value;ICC.closeModal();done('Diteruskan ke '+u.split(' (')[0],'⤴ Diteruskan ke '+u,'y')}}
  else if(a==='esc'){window.PBaudit&&window.PBaudit('Eskalasi','Social Listening · '+c.id+' ('+t[1]+') → Pimpinan CC');if(!can('approve'))done('Eskalasi menunggu Supervisor','Eskalasi butuh persetujuan Supervisor, permintaan dikirim','y');else done('Dieskalasi ke pimpinan','⤴ Dieskalasi ke Kepala Divisi Corp Comm','y')}
  else done('Selesai','✓ Ditandai selesai','b')}
+/* lembar bernomor untuk daftar panjang (10 baris tabel, 6 kartu umpan) */
+const OVPER=10;const pgr=(n,pg,per)=>{const P=Math.ceil(n/per);if(P<2)return'';const b=(p,l,on,dis)=>`<button type="button" class="${on?'on':''}" data-pg="${p}" ${dis?'disabled':''}>${l}</button>`;const A=[...new Set([0,P-1,pg-1,pg,pg+1].filter(x=>x>=0&&x<P))].sort((a,b)=>a-b);let h=b(pg-1,'‹',0,pg===0),last=-1;for(const p of A){if(p-last>1)h+='<i>…</i>';h+=b(p,p+1,p===pg);last=p}return`<div class="pgr">${h}${b(pg+1,'›',0,pg>=P-1)}<span>${pg*per+1}–${Math.min(n,(pg+1)*per)} dari ${n.toLocaleString('id-ID')}</span></div>`};
 function renderTable(t){if(t!==undefined)typF=t==='all'?'':t;let L=rows.filter(c=>(!typF||c.typ===typF)&&(!bF||bF.f(c)));const k=sortK;L=[...L].sort((a,b)=>{const va=a[k]??-1,vb=b[k]??-1;return (va>vb?1:va<vb?-1:0)*(sortA?1:-1)});
+ const sg=[typF,bF&&bF.label,sortK,sortA].join('|');if(sg!==ovSig){ovSig=sg;ovPg=0}ovPg=Math.min(ovPg,Math.max(0,Math.ceil(L.length/OVPER)-1));
  const cols=[['ts','Waktu'],['p','Platform'],['text','Percakapan'],['cat','Kategori'],['s','Sentimen'],['conf','Keyakinan AI'],['eng','Engagement']];
- $('#ovT').innerHTML=`<tr>${cols.map(([c,l])=>`<th data-k="${c}" class="${sortK===c?'on'+(sortA?' asc':''):''}">${l}</th>`).join('')}</tr>`+L.slice(0,limit).map(c=>`<tr class="ck" data-id="${c.id}"><td style="white-space:nowrap;color:#8fa6c4">${new Date(c.ts).toLocaleDateString('id-ID',{day:'numeric',month:'short'})} ${new Date(c.ts).toTimeString().slice(0,5)}</td><td>${ico(c.p)} <span style="font-size:11px;color:#8fa6c4">${c.typ}</span></td><td><div class="s-txt">${esc(c.text)}</div><span style="font-size:11px;color:#8fa6c4">${c.u}</span>${c.flag?`<span class="s-flag h">${c.flag==='sarkas'?'kemungkinan sarkas':'ambigu'} · perlu review</span>`:''}${c.ver==='u'?'<span class="s-flag u">klaim belum terverifikasi</span>':''}${c.hist.length?'<span class="s-flag v">dikoreksi manusia</span>':''}</td><td style="font-size:11.5px;color:#c7d5e8">${CAT[c.cat]}</td><td>${sent(c.s)}</td><td>${conf(c.conf)}</td><td style="text-align:right;font-weight:700">${fmt(c.eng)}</td></tr>`).join('')+(L.length?'':'<tr><td colspan="7" class="s-empty">Tidak ada percakapan untuk filter ini</td></tr>');
+ $('#ovT').innerHTML=`<tr>${cols.map(([c,l])=>`<th data-k="${c}" class="${sortK===c?'on'+(sortA?' asc':''):''}">${l}</th>`).join('')}</tr>`+L.slice(ovPg*OVPER,ovPg*OVPER+OVPER).map(c=>`<tr class="ck" data-id="${c.id}"><td style="white-space:nowrap;color:#8fa6c4">${new Date(c.ts).toLocaleDateString('id-ID',{day:'numeric',month:'short'})} ${new Date(c.ts).toTimeString().slice(0,5)}</td><td>${ico(c.p)} <span style="font-size:11px;color:#8fa6c4">${c.typ}</span></td><td><div class="s-txt">${esc(c.text)}</div><span style="font-size:11px;color:#8fa6c4">${c.u}</span>${c.flag?`<span class="s-flag h">${c.flag==='sarkas'?'kemungkinan sarkas':'ambigu'} · perlu review</span>`:''}${c.ver==='u'?'<span class="s-flag u">klaim belum terverifikasi</span>':''}${c.hist.length?'<span class="s-flag v">dikoreksi manusia</span>':''}</td><td style="font-size:11.5px;color:#c7d5e8">${CAT[c.cat]}</td><td>${sent(c.s)}</td><td>${conf(c.conf)}</td><td style="text-align:right;font-weight:700">${fmt(c.eng)}</td></tr>`).join('')+(L.length?'':'<tr><td colspan="7" class="s-empty">Tidak ada percakapan untuk filter ini</td></tr>');
  $('#ovCnt').innerHTML=`${fmt(L.length)} percakapan${typF?' · '+typF:''}${bF?` · <span class="s-chip">🕒 ${bF.label} <b id="bfX">×</b></span>`:''} · klik baris untuk detail &amp; koreksi`;if($('#bfX'))$('#bfX').onclick=()=>{bF=null;renderOv(rows)};
- $('#ovMore').innerHTML=L.length>limit?`<button class="s-btn sm" id="ovM">Tampilkan 40 lagi (${fmt(L.length-limit)} tersisa)</button>`:'';if($('#ovM'))$('#ovM').onclick=()=>{limit+=40;renderTable()};
+ $('#ovMore').innerHTML=pgr(L.length,ovPg,OVPER);$$('#ovMore [data-pg]').forEach(x=>x.onclick=()=>{ovPg=+x.dataset.pg;renderTable();$('#ovT').scrollIntoView({behavior:'smooth',block:'nearest'})});
  $$('#ovT th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(sortK===k)sortA=!sortA;else{sortK=k;sortA=false}renderTable()});
  $$('#ovT tr.ck').forEach(tr=>tr.onclick=()=>openConv(DATA.find(c=>c.id===tr.dataset.id)))}
 
@@ -457,7 +461,7 @@ let ni=0;setInterval(()=>{if(!ingOn||$('#slv').hidden)return;const n=NEW[ni++%NE
 const T0=Date.now();
 
 /* ---------- render ---------- */
-function render(keep){rows=SocialDataService.query(F);if(!keep)limit=40;renderSteps(rows);$('#sAlertN').textContent=issueStats(rows).filter(i=>i.risk==='HIGH'||i.risk==='CRITICAL').length;
+function render(keep){rows=SocialDataService.query(F);if(!keep){limit=40;ovPg=0}renderSteps(rows);$('#sAlertN').textContent=issueStats(rows).filter(i=>i.risk==='HIGH'||i.risk==='CRITICAL').length;
  ({ov:()=>renderOv(rows),se:()=>renderSe(rows),ch:()=>renderCh(rows),tr:()=>renderTr(rows),rp:()=>renderRp()})[tab]()}
 window.SLrender=()=>render();
 window.SLH={hbars,stack,donut,sbar,W};

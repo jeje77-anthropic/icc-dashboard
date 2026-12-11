@@ -71,20 +71,25 @@ const chIc=c=>`<span class="ad-ch"><i style="background:${CH[c][1]}">${CH[c][2]}
 function trow(r){const s=stat(r);return`<div class="ad-tr" data-id="${r.id}"><span class="tm">${esc(r.jam)}</span>${chIc(r.ch)}<span class="u"><b>${esc(r.u)}</b><span>${esc(r.hist||'')}</span></span><span class="x">${esc(r.x)}${r.note?`<em>${esc(r.note)}</em>`:''}</span><span class="kr"><span class="ap s">${esc(r.kat)}</span><span>${esc(r.ruas)}</span></span><span class="sc"><span class="ap ${s.c}">${s.lab}</span><em>${esc(s.sub)}</em></span>${waktu(r,s)}<span class="go">Detail ›</span></div>`}
 const HEAD='<div class="ad-tr h"><span>JAM</span><span>KANAL</span><span>PENGIRIM</span><span>ISI ADUAN</span><span>KATEGORI · RUAS</span><span>STATUS · PENANGANAN</span><span>WAKTU</span><span></span></div>';
 const urg=r=>{const s=stat(r);return(r.over?0:s.k==='belum'?1:r.sla!=null?2:s.k==='disp'?3:4)*10000+(r.sla??0)*10-hm(r.jam)/1000};
+/* lembar per kelompok (6 aduan) supaya daftar tidak terlalu panjang */
+const PER=6,PG={};let pgSig='';
+const pgr=(n,pg,per)=>{const P=Math.ceil(n/per);if(P<2)return'';const b=(p,l,on,dis)=>`<button type="button" class="${on?'on':''}" data-pg="${p}" ${dis?'disabled':''}>${l}</button>`;const A=[...new Set([0,P-1,pg-1,pg,pg+1].filter(x=>x>=0&&x<P))].sort((a,b)=>a-b);let h=b(pg-1,'‹',0,pg===0),last=-1;for(const p of A){if(p-last>1)h+='<i>…</i>';h+=b(p,p+1,p===pg);last=p}return`<div class="pgr">${h}${b(pg+1,'›',0,pg>=P-1)}<span>${pg*per+1}–${Math.min(n,(pg+1)*per)} dari ${n.toLocaleString('id-ID')}</span></div>`};
+function lembar(k,L){const P=Math.ceil(L.length/PER),p=Math.min(PG[k]||0,Math.max(0,P-1));PG[k]=p;return L.slice(p*PER,p*PER+PER).map(trow).join('')+(P>1?`<div data-pk="${k}">${pgr(L.length,p,PER)}</div>`:'')}
 let ORDERED=[];
 function list(){
  window.ADmini&&window.ADmini();
- const rows=all(),act=F.ch||F.kat||F.st||F.ru||F.q;ORDERED=[];
+ const rows=all(),act=F.ch||F.kat||F.st||F.ru||F.q;ORDERED=[];if(JSON.stringify(F)!==pgSig){pgSig=JSON.stringify(F);for(const k in PG)delete PG[k]}
  $('#aDays').innerHTML=DAYS.map((d,i)=>{const R=rows.filter(r=>r.day===i&&pass(r));if(act&&!R.length)return'';
   const op=R.filter(r=>stat(r).g==='op').sort((a,b)=>urg(a)-urg(b)),dn=R.filter(r=>stat(r).g==='dn').sort((a,b)=>hm(b.jam)-hm(a.jam));
   const open=OPEN.has(i)||act;op.concat(dn).forEach(r=>ORDERED.push({id:r.id,day:i,g:stat(r).g}));
   const cnt=k=>op.filter(r=>stat(r).k===k).length,top=(()=>{const m={};R.forEach(r=>m[r.kat]=(m[r.kat]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,2).map(e=>`<b>${esc(e[0])} (${e[1]})</b>`).join(' · ')})();
   const ctc={};dn.forEach(r=>{const k=CT[r.ct]||'tuntas';ctc[k]=(ctc[k]||0)+1});
   return`<div class="ad-dsep ${i?'':'now'}"><span>${d[1]}</span></div><div class="ad-day"><div class="ad-dh" data-day="${i}"><span class="dt">${d[0]}</span><span class="ap b">${R.length} aduan</span>${open?(top?`<span class="nt">Terbanyak: ${top}</span>`:''):`<span class="ad-hb r">⏳ Belum selesai<b>${op.length}</b></span><span class="ad-hb g">✅ Sudah selesai<b>${dn.length}</b></span>`}<span class="tg">${open?'▾ Tutup':'▸ Buka'}</span></div>
-  ${open?`<div class="ad-grp ad-op"><div class="ad-gh"><b>⏳ Belum selesai</b>${cnt('belum')?`<span class="ap r">${cnt('belum')} belum ditangani</span>`:''}${cnt('sedang')?`<span class="ap y">${cnt('sedang')} sedang ditangani</span>`:''}${cnt('disp')?`<span class="ap p">${cnt('disp')} didisposisi / eskalasi</span>`:''}<span class="gc">${op.length} aduan · urut dari yang paling mendesak</span></div>${op.length?HEAD+op.map(trow).join(''):'<p class="ad-emp">Tidak ada aduan yang belum selesai.</p>'}</div>
-  <div class="ad-grp ad-dn"><div class="ad-gh"><b>✅ Sudah selesai</b>${Object.entries(ctc).map(([k,n])=>`<span class="ap ${k==='tuntas'?'g':k==='lewat tiket'?'p':'s'}">${n} ${k}</span>`).join('')}<span class="gc">${dn.length} aduan</span></div>${dn.length?HEAD+dn.map(trow).join(''):'<p class="ad-emp">Belum ada aduan yang selesai.</p>'}</div>`:''}</div>`}).join('')||'<p class="ad-emp">Tidak ada aduan yang cocok dengan filter.</p>';
+  ${open?`<div class="ad-grp ad-op"><div class="ad-gh"><b>⏳ Belum selesai</b>${cnt('belum')?`<span class="ap r">${cnt('belum')} belum ditangani</span>`:''}${cnt('sedang')?`<span class="ap y">${cnt('sedang')} sedang ditangani</span>`:''}${cnt('disp')?`<span class="ap p">${cnt('disp')} didisposisi / eskalasi</span>`:''}<span class="gc">${op.length} aduan · urut dari yang paling mendesak</span></div>${op.length?HEAD+lembar(i+':op',op):'<p class="ad-emp">Tidak ada aduan yang belum selesai.</p>'}</div>
+  <div class="ad-grp ad-dn"><div class="ad-gh"><b>✅ Sudah selesai</b>${Object.entries(ctc).map(([k,n])=>`<span class="ap ${k==='tuntas'?'g':k==='lewat tiket'?'p':'s'}">${n} ${k}</span>`).join('')}<span class="gc">${dn.length} aduan</span></div>${dn.length?HEAD+lembar(i+':dn',dn):'<p class="ad-emp">Belum ada aduan yang selesai.</p>'}</div>`:''}</div>`}).join('')||'<p class="ad-emp">Tidak ada aduan yang cocok dengan filter.</p>';
  $$('#aDays .ad-dh').forEach(h=>h.onclick=()=>{const i=+h.dataset.day;OPEN.has(i)?OPEN.delete(i):OPEN.add(i);list()});
  $$('#aDays .ad-tr:not(.h)').forEach(e=>e.onclick=()=>openDet(e.dataset.id,true));
+ $$('#aDays [data-pk]').forEach(w=>$$('[data-pg]',w).forEach(x=>x.onclick=()=>{PG[w.dataset.pk]=+x.dataset.pg;list();const g=$(`#aDays [data-pk="${w.dataset.pk}"]`);g&&g.closest('.ad-grp').scrollIntoView({behavior:'smooth',block:'nearest'})}));
 }
 function filters(){
  $('#aCh').innerHTML=[['','Semua kanal'],...Object.entries(CH).map(([k,v])=>[k,v[0]])].map(([k,v])=>`<span class="ad-chip ${F.ch===k?'on':''}" data-c="${k}">${v}</span>`).join('');

@@ -35,7 +35,10 @@ body{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;background:var(-
 .usr b{font-size:13.5px;display:block} .usr span{font-size:11px;color:#b9c9e0}
 /* layout */
 .wrap{display:flex}
-.side{width:262px;flex-shrink:0;padding:18px 12px;display:flex;flex-direction:column;gap:3px;background:linear-gradient(180deg,#081a36,#06152b);border-right:1px solid var(--line);min-height:1240px}
+.side{width:262px;flex-shrink:0;padding:18px 12px;display:flex;flex-direction:column;gap:3px;background:linear-gradient(180deg,#081a36,#06152b);border-right:1px solid var(--line);min-height:calc(100vh - 68px)}
+/* penomoran lembar (halaman) untuk daftar panjang */
+.pgr{display:flex;align-items:center;gap:4px;justify-content:flex-end;padding:10px 4px 2px;flex-wrap:wrap}.pgr button{min-width:30px;height:28px;padding:0 8px;border-radius:7px;border:1px solid #1f3d66;background:#0f2a52;color:#cfe3ff;font:inherit;font-size:12px;font-weight:700;cursor:pointer}.pgr button:hover:not(:disabled){border-color:#3b6db0}.pgr button.on{background:#FFC928;border-color:#FFC928;color:#0b1a30}.pgr button:disabled{opacity:.35;cursor:default}.pgr i{font-style:normal;color:#8fa6c4;padding:0 2px}.pgr span{margin-left:10px;font-size:11.5px;color:#8fa6c4}.icc-light .pgr button{background:#fff;border-color:#d5deea;color:#1b2b44}.icc-light .pgr button.on{background:#FFC928;border-color:#FFC928;color:#0b1a30}
+
 .nv{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:9px;color:#d3def0;font-size:13.5px}
 .nv .ic{width:22px;height:22px;border:1.6px solid #8fb0d8;border-radius:6px;display:grid;place-items:center;font-size:11px;color:#b9cde8;flex-shrink:0}
 .nv.on{background:linear-gradient(90deg,#f6c21c,#f0b400);color:#0b2244;font-weight:700}
