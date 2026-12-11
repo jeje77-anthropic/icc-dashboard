@@ -1,9 +1,22 @@
-// PATCH /api/pengguna/123 {nama?, unit?, peran?, aktif?, sandi?} -> ubah pengguna. Admin aktif terakhir tidak bisa dinonaktifkan atau diturunkan.
-const pg = require('../../lib/pg');
-const { body, handler, Gagal } = require('../../lib/http');
-const auth = require('../../lib/auth');
-const { cekPengguna } = require('../../lib/pengguna');
-module.exports = handler(['PATCH'], async (req, res, ctx) => {
+// GET /api/pengguna (daftar), POST /api/pengguna (tambah), PATCH /api/pengguna?id=123 (ubah). Hanya Admin Sistem (hak kelola_pengguna).
+// Admin aktif terakhir tidak bisa dinonaktifkan atau diturunkan. Ganti peran, nonaktif atau reset sandi mengeluarkan sesi orang itu.
+const pg = require('../lib/pg');
+const auth = require('../lib/auth');
+const { body, handler, Gagal } = require('../lib/http');
+const { cekPengguna } = require('../lib/pengguna');
+async function daftarTambah(req, res, ctx) {
+  if (req.method === 'GET') {
+    const { rows } = await pg.q('SELECT id, email, nama, unit, peran, aktif, dibuat, masuk_akhir FROM pengguna ORDER BY aktif DESC, nama');
+    return { pengguna: rows.map(r => ({ ...r, id: Number(r.id) })) };
+  }
+  const b = body(req), d = cekPengguna(b, true);
+  try {
+    const { rows } = await pg.q('INSERT INTO pengguna (email,nama,unit,peran,sandi) VALUES ($1,$2,$3,$4,$5) RETURNING id', [d.email, d.nama, d.unit, d.peran, auth.hashSandi(b.sandi)]);
+    await ctx.audit('pengguna.tambah', d.email, d.peran + (d.unit ? ' · ' + d.unit : ''));
+    return { id: Number(rows[0].id), __status: 201 };
+  } catch (e) { if (e.code === '23505') throw new Gagal(409, 'email sudah terdaftar'); throw e; }
+}
+async function ubah(req, res, ctx) {
   const id = Number(req.query.id); if (!Number.isInteger(id) || id < 1) throw new Gagal(400, 'id tidak valid');
   const b = body(req); delete b.email;
   const d = cekPengguna(b, false);
@@ -29,4 +42,5 @@ module.exports = handler(['PATCH'], async (req, res, ctx) => {
     return { berubah: true };
   } catch (e) { await c.query('ROLLBACK').catch(() => {}); throw e; }
   finally { c.release(); }
-}, { hak: 'kelola_pengguna' });
+}
+module.exports = handler(['GET', 'POST', 'PATCH'], (req, res, ctx) => req.method === 'PATCH' ? ubah(req, res, ctx) : daftarTambah(req, res, ctx), { hak: 'kelola_pengguna' });

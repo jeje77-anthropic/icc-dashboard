@@ -4708,10 +4708,10 @@ function render(){if(!built)bind();$$('#pgTabs button').forEach(b=>b.classList.t
   $('#pgCancel',B)&&($('#pgCancel',B).onclick=()=>{adding=false;render()});
   $('#pgSave',B)&&($('#pgSave',B).onclick=async()=>{const b={nama:$('#pgN').value.trim(),email:$('#pgE').value.trim(),unit:$('#pgU').value.trim(),peran:$('#pgR').value,sandi:$('#pgP').value};
    try{await api('/api/pengguna',{m:'POST',b});adding=false;toast('✓ '+esc(b.nama)+' ditambahkan sebagai '+esc(b.peran),'g');SU=null;render()}catch(e){}});
-  $$('[data-sr]',B).forEach(x=>x.onchange=async()=>{try{await api('/api/pengguna/'+x.dataset.sr,{m:'PATCH',b:{peran:x.value}});toast('Peran diubah → '+esc(x.value),'b')}catch(e){}SU=null;render()});
-  $$('[data-so]',B).forEach(x=>x.onclick=async()=>{const u=SU.find(v=>v.id===+x.dataset.so);try{await api('/api/pengguna/'+u.id,{m:'PATCH',b:{aktif:!u.aktif}});toast(esc(u.nama)+(u.aktif?' dinonaktifkan':' diaktifkan'),'b')}catch(e){}SU=null;render()});
+  $$('[data-sr]',B).forEach(x=>x.onchange=async()=>{try{await api('/api/pengguna?id='+x.dataset.sr,{m:'PATCH',b:{peran:x.value}});toast('Peran diubah → '+esc(x.value),'b')}catch(e){}SU=null;render()});
+  $$('[data-so]',B).forEach(x=>x.onclick=async()=>{const u=SU.find(v=>v.id===+x.dataset.so);try{await api('/api/pengguna?id='+u.id,{m:'PATCH',b:{aktif:!u.aktif}});toast(esc(u.nama)+(u.aktif?' dinonaktifkan':' diaktifkan'),'b')}catch(e){}SU=null;render()});
   $$('[data-sp]',B).forEach(x=>x.onclick=()=>{pwOpen=pwOpen===+x.dataset.sp?0:+x.dataset.sp;render();$('#pgPw')&&$('#pgPw').focus()});
-  $('#pgPwS',B)&&($('#pgPwS',B).onclick=async()=>{try{await api('/api/pengguna/'+pwOpen,{m:'PATCH',b:{sandi:$('#pgPw').value}});toast('✓ Kata sandi direset. Sampaikan langsung ke orangnya.','g');pwOpen=0;render()}catch(e){}});
+  $('#pgPwS',B)&&($('#pgPwS',B).onclick=async()=>{try{await api('/api/pengguna?id='+pwOpen,{m:'PATCH',b:{sandi:$('#pgPw').value}});toast('✓ Kata sandi direset. Sampaikan langsung ke orangnya.','g');pwOpen=0;render()}catch(e){}});
   return}
  $('#pgAdd',B)&&($('#pgAdd',B).onclick=()=>{adding=true;render();$('#pgN').focus()});
  $('#pgCancel',B)&&($('#pgCancel',B).onclick=()=>{adding=false;render()});
