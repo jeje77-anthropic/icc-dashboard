@@ -106,3 +106,5 @@
 .o-main>*{min-width:0}
 .o-btn{white-space:nowrap}
 .o-main.ruas .o-lg{max-width:62%;gap:8px}
+/* tinggi kolom pas satu layar (sebelumnya lebih 4px sehingga muncul scroll kecil) */
+.o-side,.o-pan{max-height:calc(100vh - 254px)}.o-mapw{height:calc(100vh - 254px)}

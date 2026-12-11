@@ -37,7 +37,10 @@ body{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;background:var(-
 .usr b{font-size:13.5px;display:block} .usr span{font-size:11px;color:#b9c9e0}
 /* layout */
 .wrap{display:flex}
-.side{width:262px;flex-shrink:0;padding:18px 12px;display:flex;flex-direction:column;gap:3px;background:linear-gradient(180deg,#081a36,#06152b);border-right:1px solid var(--line);min-height:1240px}
+.side{width:262px;flex-shrink:0;padding:18px 12px;display:flex;flex-direction:column;gap:3px;background:linear-gradient(180deg,#081a36,#06152b);border-right:1px solid var(--line);min-height:calc(100vh - 68px)}
+/* penomoran lembar (halaman) untuk daftar panjang */
+.pgr{display:flex;align-items:center;gap:4px;justify-content:flex-end;padding:10px 4px 2px;flex-wrap:wrap}.pgr button{min-width:30px;height:28px;padding:0 8px;border-radius:7px;border:1px solid #1f3d66;background:#0f2a52;color:#cfe3ff;font:inherit;font-size:12px;font-weight:700;cursor:pointer}.pgr button:hover:not(:disabled){border-color:#3b6db0}.pgr button.on{background:#FFC928;border-color:#FFC928;color:#0b1a30}.pgr button:disabled{opacity:.35;cursor:default}.pgr i{font-style:normal;color:#8fa6c4;padding:0 2px}.pgr span{margin-left:10px;font-size:11.5px;color:#8fa6c4}.icc-light .pgr button{background:#fff;border-color:#d5deea;color:#1b2b44}.icc-light .pgr button.on{background:#FFC928;border-color:#FFC928;color:#0b1a30}
+
 .nv{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:9px;color:#d3def0;font-size:13.5px}
 .nv .ic{width:22px;height:22px;border:1.6px solid #8fb0d8;border-radius:6px;display:grid;place-items:center;font-size:11px;color:#b9cde8;flex-shrink:0}
 .nv.on{background:linear-gradient(90deg,#f6c21c,#f0b400);color:#0b2244;font-weight:700}
@@ -798,6 +801,8 @@ details.st-more{margin-top:8px}details.st-more summary{cursor:pointer;font-size:
 .o-main>*{min-width:0}
 .o-btn{white-space:nowrap}
 .o-main.ruas .o-lg{max-width:62%;gap:8px}
+/* tinggi kolom pas satu layar (sebelumnya lebih 4px sehingga muncul scroll kecil) */
+.o-side,.o-pan{max-height:calc(100vh - 254px)}.o-mapw{height:calc(100vh - 254px)}
 /* ===== Percakapan Medsos (utas kasus) ===== */
 .c-lead{font-size:12.5px;color:var(--sm)}
 .c-g{display:grid;grid-template-columns:320px minmax(0,1fr) 400px;gap:14px;align-items:start}
@@ -807,6 +812,8 @@ details.st-more{margin-top:8px}details.st-more summary{cursor:pointer;font-size:
 .c-tabs span.on{background:var(--sy);color:#06162D;border-color:var(--sy);font-weight:700}
 .c-tabs em{font-style:normal;opacity:.75;margin-left:3px}
 .c-list{max-height:calc(100vh - 230px);overflow:auto;margin:0 -4px;padding:0 4px}
+/* tiga kolom sama tinggi mengikuti layar; isi tiap kolom bergulir sendiri sehingga tepi bawahnya rata */
+.c-g{align-items:stretch;height:calc(100vh - 150px);min-height:560px}.c-g>*{min-height:0;max-height:100%;overflow-y:auto;overscroll-behavior:contain}.c-side{position:static;display:flex;flex-direction:column}.c-side .c-list{max-height:none;flex:1;min-height:0}
 .c-th{border:1px solid var(--sl);border-radius:10px;padding:9px 10px;margin-bottom:7px;background:#0a2040;cursor:pointer}
 .c-th:hover{border-color:#3f6ba3}.c-th.on{border-color:var(--sy);background:#12305a}
 .c-th .r1{display:flex;gap:6px;align-items:center;font-size:11px;color:var(--sm)}
@@ -1045,6 +1052,8 @@ details.st-more{margin-top:8px}details.st-more summary{cursor:pointer;font-size:
 .rv-it:last-child{border-bottom:1px solid rgba(120,170,230,.18)}
 .rv-it:hover{border-color:rgba(120,170,230,.32)}
 .icc-light .rv-it{border-color:#d5deea;background:#fff}
+/* kolom tiap kartu memakai lebar tetap supaya label, judul, hasil cek, dan tombol sejajar antar kartu */
+.rv-g{grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:stretch}.rv-it{grid-template-columns:96px minmax(0,1fr) 220px 250px}.rv-it .ac{justify-content:flex-end}.rv-g>div:first-child{display:flex;flex-direction:column}.rv-g>div:first-child>.s-c:last-child{flex:1}
 .agv .s-top{display:flex;align-items:center;gap:12px}
 .ga-tr{margin-left:auto;display:flex;gap:8px}
 .ga-stop{background:#4a1820;border-color:#7a2a35;color:#ffb3ba}.ga-stop.on{background:#0d3b2c;border-color:#1f6b4d;color:#27D89A}
@@ -2417,7 +2426,7 @@ const SocialDataService={
 
 /* ---------- state ---------- */
 const F={days:7,pl:new Set(Object.keys(PL)),s:'',cat:'',q:''};
-let tab='ov',role='analis',rows=[],sortK='ts',sortA=false,limit=40,selIssue=null,ingOn=true,trendGran='d',rptType='harian';
+let tab='ov',role='analis',rows=[],sortK='ts',sortA=false,limit=40,ovPg=0,ovSig='',selIssue=null,ingOn=true,trendGran='d',rptType='harian';
 const ROLE={analis:'Analis Corp Comm',spv:'Supervisor',viewer:'Viewer'};
 const can=a=>role==='viewer'?false:a==='approve'?role==='spv':true;
 function hm(){const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
@@ -2530,7 +2539,7 @@ function renderOv(r){const el=$('#p-ov');const prev=SocialDataService.query({...
  $$('.s-kp',el).forEach(k=>k.onclick=()=>{const t=k.dataset.k;if(t==='iss')$('#sTabs span[data-t="tr"]').click();else if(t==='eng'){sortK='eng';sortA=false;renderTable()}else if(['Mention','Komentar','DM'].includes(t)){renderTable(t);$('#ovT').scrollIntoView({behavior:'smooth',block:'center'})}else renderTable()});
  renderTable()}
 let typF='',trendMode='p',bF=null;const hideS=new Set();
-let ngG='all',ngS='open',ngT=null,ngLim=6;
+let ngG='all',ngS='open',ngT=null,ngLim=6,ngPg=0,ngSig='';
 /* ---------- trend drill-down ---------- */
 function openBucket(i,B,gran){const f=c=>B.at(c)===i;const L=rows.filter(f);const lab=gran==='h'?'Hari ini '+B.lab[i]+'–'+String((+B.lab[i].slice(0,2)+1)%24).padStart(2,'0')+':00':B.lab[i]+'/2026';
  const q=cnt(L,'s'),pc=Object.entries(cnt(L,'p')).sort((a,b)=>b[1]-a[1]),tc=Object.entries(cnt(L,'cat')).sort((a,b)=>b[1]-a[1]),is=Object.entries(cnt(L.filter(c=>c.issue),'issue')).sort((a,b)=>b[1]-a[1]);
@@ -2558,10 +2567,11 @@ function renderNeg(r){const N=r.filter(c=>c.s==='neg').sort((a,b)=>b.ts-a.ts);co
  $('#ngT').innerHTML=ngT?`<span class="s-chip">${esc(ngT)} <b id="ngTX">×</b></span>`:'';if($('#ngTX'))$('#ngTX').onclick=()=>{ngT=null;renderNeg(rows)};
  $$('#ngG span').forEach(s=>s.onclick=()=>{ngG=s.dataset.k;ngT=null;ngLim=6;renderNeg(rows)});$$('#ngS span').forEach(s=>s.onclick=()=>{ngS=s.dataset.k;renderNeg(rows)});
  const ago=ts=>{const m=Math.max(1,Math.round((NOW-ts)/6e4));return m<60?m+' mnt lalu':m<1440?Math.round(m/60)+' jam lalu':Math.round(m/1440)+' hari lalu'};
+ if(ngSig!==ngG+'|'+ngS+'|'+ngT){ngSig=ngG+'|'+ngS+'|'+ngT;ngPg=0}ngPg=Math.min(ngPg,Math.max(0,Math.ceil(L.length/ngLim)-1));
  const dis=can('act')?'':'disabled';
- $('#ngL').innerHTML=L.slice(0,ngLim).map(c=>{const t=tgt(c),st=nst(c);return `<div class="s-ng ${c.fresh?'fresh':''}" data-id="${c.id}"><div class="h">${ico(c.p)}<span class="s-tg ${t[0]}">${t[0]==='ruas'?'🛣':'🏢'} ${t[2]}: ${esc(t[1])}</span>${c.fresh?'<span class="s-new">BARU</span>':''}<span class="mt2">${c.u} · ${ago(c.ts)} · intensitas ${'●'.repeat(c.inten)}${'○'.repeat(3-c.inten)} · ${fmt(c.eng)} engagement</span><em style="color:${NST[st]||'#FFC928'}">${st}</em></div>
+ $('#ngL').innerHTML=L.slice(ngPg*ngLim,ngPg*ngLim+ngLim).map(c=>{const t=tgt(c),st=nst(c);return `<div class="s-ng ${c.fresh?'fresh':''}" data-id="${c.id}"><div class="h">${ico(c.p)}<span class="s-tg ${t[0]}">${t[0]==='ruas'?'🛣':'🏢'} ${t[2]}: ${esc(t[1])}</span>${c.fresh?'<span class="s-new">BARU</span>':''}<span class="mt2">${c.u} · ${ago(c.ts)} · intensitas ${'●'.repeat(c.inten)}${'○'.repeat(3-c.inten)} · ${fmt(c.eng)} engagement</span><em style="color:${NST[st]||'#FFC928'}">${st}</em></div>
   <p>“${esc(c.text)}”</p><div class="ft"><span class="why">✦ ${esc(c.why)}</span><span class="acts"><button class="s-btn sm y" data-a="cv" ${dis}>💬 Tangani di Percakapan Medsos →</button><button class="s-btn sm" data-a="esc" ${dis}>⤴ Eskalasi</button></span></div></div>`}).join('')||'<p class="s-empty">✓ Tidak ada sentimen negatif yang perlu ditindaklanjuti untuk filter ini</p>';
- $('#ngMore').innerHTML=L.length>ngLim?`<button class="s-btn sm" id="ngM">Tampilkan lagi (${L.length-ngLim} tersisa)</button>`:'';if($('#ngM'))$('#ngM').onclick=()=>{ngLim+=6;renderNeg(rows)};
+ $('#ngMore').innerHTML=pgr(L.length,ngPg,ngLim);$$('#ngMore [data-pg]').forEach(x=>x.onclick=()=>{ngPg=+x.dataset.pg;renderNeg(rows)});
  $$('#ngL .s-ng').forEach(el=>{const c=DATA.find(x=>x.id===el.dataset.id);el.querySelector('p').onclick=()=>openConv(c);$$('button',el).forEach(b=>b.onclick=()=>negAct(c,b.dataset.a))});
  const grp=a=>Object.entries(a.reduce((m,c)=>(m[tgt(c)[1]]=(m[tgt(c)[1]]||0)+1,m),{})).sort((x,y)=>y[1]-x[1]);
  const open=a=>a.filter(isOpen).length;
@@ -2576,11 +2586,14 @@ function negAct(c,a){const t=tgt(c);const done=(st,msg,col)=>{c.nst=st;c.fresh=f
   $('#ngGo').onclick=()=>{const u=$('#ngU').value;ICC.closeModal();done('Diteruskan ke '+u.split(' (')[0],'⤴ Diteruskan ke '+u,'y')}}
  else if(a==='esc'){window.PBaudit&&window.PBaudit('Eskalasi','Social Listening · '+c.id+' ('+t[1]+') → Pimpinan CC');if(!can('approve'))done('Eskalasi menunggu Supervisor','Eskalasi butuh persetujuan Supervisor, permintaan dikirim','y');else done('Dieskalasi ke pimpinan','⤴ Dieskalasi ke Kepala Divisi Corp Comm','y')}
  else done('Selesai','✓ Ditandai selesai','b')}
+/* lembar bernomor untuk daftar panjang (10 baris tabel, 6 kartu umpan) */
+const OVPER=10;const pgr=(n,pg,per)=>{const P=Math.ceil(n/per);if(P<2)return'';const b=(p,l,on,dis)=>`<button type="button" class="${on?'on':''}" data-pg="${p}" ${dis?'disabled':''}>${l}</button>`;const A=[...new Set([0,P-1,pg-1,pg,pg+1].filter(x=>x>=0&&x<P))].sort((a,b)=>a-b);let h=b(pg-1,'‹',0,pg===0),last=-1;for(const p of A){if(p-last>1)h+='<i>…</i>';h+=b(p,p+1,p===pg);last=p}return`<div class="pgr">${h}${b(pg+1,'›',0,pg>=P-1)}<span>${pg*per+1}–${Math.min(n,(pg+1)*per)} dari ${n.toLocaleString('id-ID')}</span></div>`};
 function renderTable(t){if(t!==undefined)typF=t==='all'?'':t;let L=rows.filter(c=>(!typF||c.typ===typF)&&(!bF||bF.f(c)));const k=sortK;L=[...L].sort((a,b)=>{const va=a[k]??-1,vb=b[k]??-1;return (va>vb?1:va<vb?-1:0)*(sortA?1:-1)});
+ const sg=[typF,bF&&bF.label,sortK,sortA].join('|');if(sg!==ovSig){ovSig=sg;ovPg=0}ovPg=Math.min(ovPg,Math.max(0,Math.ceil(L.length/OVPER)-1));
  const cols=[['ts','Waktu'],['p','Platform'],['text','Percakapan'],['cat','Kategori'],['s','Sentimen'],['conf','Keyakinan AI'],['eng','Engagement']];
- $('#ovT').innerHTML=`<tr>${cols.map(([c,l])=>`<th data-k="${c}" class="${sortK===c?'on'+(sortA?' asc':''):''}">${l}</th>`).join('')}</tr>`+L.slice(0,limit).map(c=>`<tr class="ck" data-id="${c.id}"><td style="white-space:nowrap;color:#8fa6c4">${new Date(c.ts).toLocaleDateString('id-ID',{day:'numeric',month:'short'})} ${new Date(c.ts).toTimeString().slice(0,5)}</td><td>${ico(c.p)} <span style="font-size:11px;color:#8fa6c4">${c.typ}</span></td><td><div class="s-txt">${esc(c.text)}</div><span style="font-size:11px;color:#8fa6c4">${c.u}</span>${c.flag?`<span class="s-flag h">${c.flag==='sarkas'?'kemungkinan sarkas':'ambigu'} · perlu review</span>`:''}${c.ver==='u'?'<span class="s-flag u">klaim belum terverifikasi</span>':''}${c.hist.length?'<span class="s-flag v">dikoreksi manusia</span>':''}</td><td style="font-size:11.5px;color:#c7d5e8">${CAT[c.cat]}</td><td>${sent(c.s)}</td><td>${conf(c.conf)}</td><td style="text-align:right;font-weight:700">${fmt(c.eng)}</td></tr>`).join('')+(L.length?'':'<tr><td colspan="7" class="s-empty">Tidak ada percakapan untuk filter ini</td></tr>');
+ $('#ovT').innerHTML=`<tr>${cols.map(([c,l])=>`<th data-k="${c}" class="${sortK===c?'on'+(sortA?' asc':''):''}">${l}</th>`).join('')}</tr>`+L.slice(ovPg*OVPER,ovPg*OVPER+OVPER).map(c=>`<tr class="ck" data-id="${c.id}"><td style="white-space:nowrap;color:#8fa6c4">${new Date(c.ts).toLocaleDateString('id-ID',{day:'numeric',month:'short'})} ${new Date(c.ts).toTimeString().slice(0,5)}</td><td>${ico(c.p)} <span style="font-size:11px;color:#8fa6c4">${c.typ}</span></td><td><div class="s-txt">${esc(c.text)}</div><span style="font-size:11px;color:#8fa6c4">${c.u}</span>${c.flag?`<span class="s-flag h">${c.flag==='sarkas'?'kemungkinan sarkas':'ambigu'} · perlu review</span>`:''}${c.ver==='u'?'<span class="s-flag u">klaim belum terverifikasi</span>':''}${c.hist.length?'<span class="s-flag v">dikoreksi manusia</span>':''}</td><td style="font-size:11.5px;color:#c7d5e8">${CAT[c.cat]}</td><td>${sent(c.s)}</td><td>${conf(c.conf)}</td><td style="text-align:right;font-weight:700">${fmt(c.eng)}</td></tr>`).join('')+(L.length?'':'<tr><td colspan="7" class="s-empty">Tidak ada percakapan untuk filter ini</td></tr>');
  $('#ovCnt').innerHTML=`${fmt(L.length)} percakapan${typF?' · '+typF:''}${bF?` · <span class="s-chip">🕒 ${bF.label} <b id="bfX">×</b></span>`:''} · klik baris untuk detail &amp; koreksi`;if($('#bfX'))$('#bfX').onclick=()=>{bF=null;renderOv(rows)};
- $('#ovMore').innerHTML=L.length>limit?`<button class="s-btn sm" id="ovM">Tampilkan 40 lagi (${fmt(L.length-limit)} tersisa)</button>`:'';if($('#ovM'))$('#ovM').onclick=()=>{limit+=40;renderTable()};
+ $('#ovMore').innerHTML=pgr(L.length,ovPg,OVPER);$$('#ovMore [data-pg]').forEach(x=>x.onclick=()=>{ovPg=+x.dataset.pg;renderTable();$('#ovT').scrollIntoView({behavior:'smooth',block:'nearest'})});
  $$('#ovT th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(sortK===k)sortA=!sortA;else{sortK=k;sortA=false}renderTable()});
  $$('#ovT tr.ck').forEach(tr=>tr.onclick=()=>openConv(DATA.find(c=>c.id===tr.dataset.id)))}
 
@@ -2746,7 +2759,7 @@ let ni=0;setInterval(()=>{if(!ingOn||$('#slv').hidden)return;const n=NEW[ni++%NE
 const T0=Date.now();
 
 /* ---------- render ---------- */
-function render(keep){rows=SocialDataService.query(F);if(!keep)limit=40;renderSteps(rows);$('#sAlertN').textContent=issueStats(rows).filter(i=>i.risk==='HIGH'||i.risk==='CRITICAL').length;
+function render(keep){rows=SocialDataService.query(F);if(!keep){limit=40;ovPg=0}renderSteps(rows);$('#sAlertN').textContent=issueStats(rows).filter(i=>i.risk==='HIGH'||i.risk==='CRITICAL').length;
  ({ov:()=>renderOv(rows),se:()=>renderSe(rows),ch:()=>renderCh(rows),tr:()=>renderTr(rows),rp:()=>renderRp()})[tab]()}
 window.SLrender=()=>render();
 window.SLH={hbars,stack,donut,sbar,W};
@@ -3979,20 +3992,25 @@ const chIc=c=>`<span class="ad-ch"><i style="background:${CH[c][1]}">${CH[c][2]}
 function trow(r){const s=stat(r);return`<div class="ad-tr" data-id="${r.id}"><span class="tm">${esc(r.jam)}</span>${chIc(r.ch)}<span class="u"><b>${esc(r.u)}</b><span>${esc(r.hist||'')}</span></span><span class="x">${esc(r.x)}${r.note?`<em>${esc(r.note)}</em>`:''}</span><span class="kr"><span class="ap s">${esc(r.kat)}</span><span>${esc(r.ruas)}</span></span><span class="sc"><span class="ap ${s.c}">${s.lab}</span><em>${esc(s.sub)}</em></span>${waktu(r,s)}<span class="go">Detail ›</span></div>`}
 const HEAD='<div class="ad-tr h"><span>JAM</span><span>KANAL</span><span>PENGIRIM</span><span>ISI ADUAN</span><span>KATEGORI · RUAS</span><span>STATUS · PENANGANAN</span><span>WAKTU</span><span></span></div>';
 const urg=r=>{const s=stat(r);return(r.over?0:s.k==='belum'?1:r.sla!=null?2:s.k==='disp'?3:4)*10000+(r.sla??0)*10-hm(r.jam)/1000};
+/* lembar per kelompok (6 aduan) supaya daftar tidak terlalu panjang */
+const PER=6,PG={};let pgSig='';
+const pgr=(n,pg,per)=>{const P=Math.ceil(n/per);if(P<2)return'';const b=(p,l,on,dis)=>`<button type="button" class="${on?'on':''}" data-pg="${p}" ${dis?'disabled':''}>${l}</button>`;const A=[...new Set([0,P-1,pg-1,pg,pg+1].filter(x=>x>=0&&x<P))].sort((a,b)=>a-b);let h=b(pg-1,'‹',0,pg===0),last=-1;for(const p of A){if(p-last>1)h+='<i>…</i>';h+=b(p,p+1,p===pg);last=p}return`<div class="pgr">${h}${b(pg+1,'›',0,pg>=P-1)}<span>${pg*per+1}–${Math.min(n,(pg+1)*per)} dari ${n.toLocaleString('id-ID')}</span></div>`};
+function lembar(k,L){const P=Math.ceil(L.length/PER),p=Math.min(PG[k]||0,Math.max(0,P-1));PG[k]=p;return L.slice(p*PER,p*PER+PER).map(trow).join('')+(P>1?`<div data-pk="${k}">${pgr(L.length,p,PER)}</div>`:'')}
 let ORDERED=[];
 function list(){
  window.ADmini&&window.ADmini();
- const rows=all(),act=F.ch||F.kat||F.st||F.ru||F.q;ORDERED=[];
+ const rows=all(),act=F.ch||F.kat||F.st||F.ru||F.q;ORDERED=[];if(JSON.stringify(F)!==pgSig){pgSig=JSON.stringify(F);for(const k in PG)delete PG[k]}
  $('#aDays').innerHTML=DAYS.map((d,i)=>{const R=rows.filter(r=>r.day===i&&pass(r));if(act&&!R.length)return'';
   const op=R.filter(r=>stat(r).g==='op').sort((a,b)=>urg(a)-urg(b)),dn=R.filter(r=>stat(r).g==='dn').sort((a,b)=>hm(b.jam)-hm(a.jam));
   const open=OPEN.has(i)||act;op.concat(dn).forEach(r=>ORDERED.push({id:r.id,day:i,g:stat(r).g}));
   const cnt=k=>op.filter(r=>stat(r).k===k).length,top=(()=>{const m={};R.forEach(r=>m[r.kat]=(m[r.kat]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,2).map(e=>`<b>${esc(e[0])} (${e[1]})</b>`).join(' · ')})();
   const ctc={};dn.forEach(r=>{const k=CT[r.ct]||'tuntas';ctc[k]=(ctc[k]||0)+1});
   return`<div class="ad-dsep ${i?'':'now'}"><span>${d[1]}</span></div><div class="ad-day"><div class="ad-dh" data-day="${i}"><span class="dt">${d[0]}</span><span class="ap b">${R.length} aduan</span>${open?(top?`<span class="nt">Terbanyak: ${top}</span>`:''):`<span class="ad-hb r">⏳ Belum selesai<b>${op.length}</b></span><span class="ad-hb g">✅ Sudah selesai<b>${dn.length}</b></span>`}<span class="tg">${open?'▾ Tutup':'▸ Buka'}</span></div>
-  ${open?`<div class="ad-grp ad-op"><div class="ad-gh"><b>⏳ Belum selesai</b>${cnt('belum')?`<span class="ap r">${cnt('belum')} belum ditangani</span>`:''}${cnt('sedang')?`<span class="ap y">${cnt('sedang')} sedang ditangani</span>`:''}${cnt('disp')?`<span class="ap p">${cnt('disp')} didisposisi / eskalasi</span>`:''}<span class="gc">${op.length} aduan · urut dari yang paling mendesak</span></div>${op.length?HEAD+op.map(trow).join(''):'<p class="ad-emp">Tidak ada aduan yang belum selesai.</p>'}</div>
-  <div class="ad-grp ad-dn"><div class="ad-gh"><b>✅ Sudah selesai</b>${Object.entries(ctc).map(([k,n])=>`<span class="ap ${k==='tuntas'?'g':k==='lewat tiket'?'p':'s'}">${n} ${k}</span>`).join('')}<span class="gc">${dn.length} aduan</span></div>${dn.length?HEAD+dn.map(trow).join(''):'<p class="ad-emp">Belum ada aduan yang selesai.</p>'}</div>`:''}</div>`}).join('')||'<p class="ad-emp">Tidak ada aduan yang cocok dengan filter.</p>';
+  ${open?`<div class="ad-grp ad-op"><div class="ad-gh"><b>⏳ Belum selesai</b>${cnt('belum')?`<span class="ap r">${cnt('belum')} belum ditangani</span>`:''}${cnt('sedang')?`<span class="ap y">${cnt('sedang')} sedang ditangani</span>`:''}${cnt('disp')?`<span class="ap p">${cnt('disp')} didisposisi / eskalasi</span>`:''}<span class="gc">${op.length} aduan · urut dari yang paling mendesak</span></div>${op.length?HEAD+lembar(i+':op',op):'<p class="ad-emp">Tidak ada aduan yang belum selesai.</p>'}</div>
+  <div class="ad-grp ad-dn"><div class="ad-gh"><b>✅ Sudah selesai</b>${Object.entries(ctc).map(([k,n])=>`<span class="ap ${k==='tuntas'?'g':k==='lewat tiket'?'p':'s'}">${n} ${k}</span>`).join('')}<span class="gc">${dn.length} aduan</span></div>${dn.length?HEAD+lembar(i+':dn',dn):'<p class="ad-emp">Belum ada aduan yang selesai.</p>'}</div>`:''}</div>`}).join('')||'<p class="ad-emp">Tidak ada aduan yang cocok dengan filter.</p>';
  $$('#aDays .ad-dh').forEach(h=>h.onclick=()=>{const i=+h.dataset.day;OPEN.has(i)?OPEN.delete(i):OPEN.add(i);list()});
  $$('#aDays .ad-tr:not(.h)').forEach(e=>e.onclick=()=>openDet(e.dataset.id,true));
+ $$('#aDays [data-pk]').forEach(w=>$$('[data-pg]',w).forEach(x=>x.onclick=()=>{PG[w.dataset.pk]=+x.dataset.pg;list();const g=$(`#aDays [data-pk="${w.dataset.pk}"]`);g&&g.closest('.ad-grp').scrollIntoView({behavior:'smooth',block:'nearest'})}));
 }
 function filters(){
  $('#aCh').innerHTML=[['','Semua kanal'],...Object.entries(CH).map(([k,v])=>[k,v[0]])].map(([k,v])=>`<span class="ad-chip ${F.ch===k?'on':''}" data-c="${k}">${v}</span>`).join('');

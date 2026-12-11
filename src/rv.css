@@ -37,3 +37,5 @@
 .rv-it:last-child{border-bottom:1px solid rgba(120,170,230,.18)}
 .rv-it:hover{border-color:rgba(120,170,230,.32)}
 .icc-light .rv-it{border-color:#d5deea;background:#fff}
+/* kolom tiap kartu memakai lebar tetap supaya label, judul, hasil cek, dan tombol sejajar antar kartu */
+.rv-g{grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:stretch}.rv-it{grid-template-columns:96px minmax(0,1fr) 220px 250px}.rv-it .ac{justify-content:flex-end}.rv-g>div:first-child{display:flex;flex-direction:column}.rv-g>div:first-child>.s-c:last-child{flex:1}

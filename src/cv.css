@@ -7,6 +7,8 @@
 .c-tabs span.on{background:var(--sy);color:#06162D;border-color:var(--sy);font-weight:700}
 .c-tabs em{font-style:normal;opacity:.75;margin-left:3px}
 .c-list{max-height:calc(100vh - 230px);overflow:auto;margin:0 -4px;padding:0 4px}
+/* tiga kolom sama tinggi mengikuti layar; isi tiap kolom bergulir sendiri sehingga tepi bawahnya rata */
+.c-g{align-items:stretch;height:calc(100vh - 150px);min-height:560px}.c-g>*{min-height:0;max-height:100%;overflow-y:auto;overscroll-behavior:contain}.c-side{position:static;display:flex;flex-direction:column}.c-side .c-list{max-height:none;flex:1;min-height:0}
 .c-th{border:1px solid var(--sl);border-radius:10px;padding:9px 10px;margin-bottom:7px;background:#0a2040;cursor:pointer}
 .c-th:hover{border-color:#3f6ba3}.c-th.on{border-color:var(--sy);background:#12305a}
 .c-th .r1{display:flex;gap:6px;align-items:center;font-size:11px;color:var(--sm)}
