@@ -8,3 +8,8 @@ body.no-balas .ad-rp label::after{content:" · peran Anda hanya bisa melihat";op
 .pg-srv td small{display:block;opacity:.65;font-size:11px}
 .pg-srv .pg-in input{min-width:0}
 .pg-pw{display:flex;gap:6px;align-items:center;margin-top:6px}
+/* logo media sosial di lencana kanal */
+.has-ik{display:inline-flex!important;align-items:center;justify-content:center}
+.has-ik .sik{width:62%;height:62%;min-width:10px;min-height:10px}
+.sik{display:inline-block;vertical-align:-2px}
+.sik.cpi{width:11px;height:11px;margin-right:4px;vertical-align:-1px}
