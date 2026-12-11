@@ -1252,8 +1252,9 @@ html.lg-lock,html.lg-lock body{overflow:hidden}
 .card.cc-alerts>.cta{margin:0;width:auto;white-space:nowrap;padding-left:22px;padding-right:22px}
 .aibox.cc-ai{margin-top:0}
 @media (max-width:1200px){.card.cc-alerts{grid-template-columns:repeat(2,minmax(0,1fr))}.card.cc-alerts>.cta{grid-column:1/-1}}
-.lv-lay{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:6}
-.lv-ping{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--yellow,#F5C400);box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+.lv-lay{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:8}
+.lv-lay.lv-pl{z-index:3}
+.lv-ping{position:absolute;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;will-change:transform;border-radius:50%;background:var(--yellow,#F5C400);box-shadow:0 0 0 2px rgba(255,255,255,.85)}
 .lv-ping.r{background:#ef4444}.lv-ping.g{background:#22c55e}
 .lv-ping:after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid currentColor;color:inherit;animation:lvping 1.6s ease-out infinite}
 .lv-ping.r:after{border-color:#ef4444}.lv-ping.g:after{border-color:#22c55e}.lv-ping.y:after{border-color:#F5C400}
@@ -4616,7 +4617,7 @@ const POOL=[
  {pf:'IG',u:'@lala.demo',rd:'balsam',f:.5,ruas:'Balikpapan–Samarinda',kat:'Fasilitas rest area',type:'Pertanyaan',sent:'neu',x:'Di tol Balsam sudah ada SPBU belum ya di rest area-nya?'},
  {pf:'FB',u:'Dewi (demo)',rd:'medan',f:.4,ruas:'Belmera · GT Tanjung Mulia',kat:'Antrean gerbang',type:'Apresiasi',sent:'pos',x:'Gerbang Tanjung Mulia sekarang cepat, tidak antre lagi. Mantap!'}];
 let i=0,on=true,timer=null,n=0;const MAX=60;
-const lay=document.createElement('div');lay.className='lv-lay';box.appendChild(lay);
+const lay=document.createElement('div');lay.className='lv-lay';box.appendChild(lay);const play=document.createElement('div');play.className='lv-lay lv-pl';box.appendChild(play);
 /* toggle chip in the map header */
 const head=box.closest('.card')&&box.closest('.card').querySelector('.ch .r');
 const chip=document.createElement('button');chip.className='lv-chip on';chip.type='button';chip.title='Aduan baru dari medsos muncul di peta';
@@ -4624,9 +4625,14 @@ chip.innerHTML='<i></i>Live aduan';if(head)head.prepend(chip);
 chip.onclick=()=>{on=!on;chip.classList.toggle('on',on);chip.lastChild.textContent=on?'Live aduan':'Live aduan (jeda)';if(on)plan(2500);else clearTimeout(timer)};
 const pt=o=>{const p=svg.querySelector('.rd[data-k="'+o.rd+'"] path.vis');if(!p)return null;const L=p.getTotalLength(),q=p.getPointAtLength(L*o.f),m=p.getScreenCTM(),b=box.getBoundingClientRect();
  if(!m)return null;const P=svg.createSVGPoint();P.x=q.x;P.y=q.y;const s=P.matrixTransform(m);return{x:s.x-b.left,y:s.y-b.top,w:b.width,h:b.height}};
-const live=[];const place=()=>{live.forEach(c=>{const p=pt(c.o);if(!p)return;c.ping.style.left=p.x+'px';c.ping.style.top=p.y+'px';
- const right=p.x>p.w*.6;c.el.classList.toggle('lv-l',right);c.el.style.left=(right?p.x-14:p.x+14)+'px';const eh=c.el.offsetHeight||140,up=p.y>p.h*.45;c.el.style.top=Math.max(8,Math.min(p.h-eh-8,up?p.y-eh-12:p.y+12))+'px';
- const out=p.x<0||p.y<0||p.x>p.w||p.y>p.h;c.el.style.visibility=c.ping.style.visibility=out?'hidden':''});if(live.length)requestAnimationFrame(place)};
+const live=[],PG=[];let loop=false;
+const place=()=>{const b=box.getBoundingClientRect();
+ PG.forEach(g=>{const p=pt(g.o);if(!p)return;g.ping.style.transform='translate('+p.x+'px,'+p.y+'px)';g.ping.style.visibility=(p.x<0||p.y<0||p.x>p.w||p.y>p.h)?'hidden':''});
+ live.forEach(c=>{const p=pt(c.o);if(!p)return;const right=p.x>p.w*.6;c.el.classList.toggle('lv-l',right);c.el.style.left=(right?p.x-14:p.x+14)+'px';
+  const eh=c.el.offsetHeight||140,up=p.y>p.h*.45;c.el.style.top=Math.max(8,Math.min(p.h-eh-8,up?p.y-eh-12:p.y+12))+'px';
+  c.el.style.visibility=(p.x<0||p.y<0||p.x>p.w||p.y>p.h)?'hidden':''});
+ if(live.length||PG.length)requestAnimationFrame(place);else loop=false};
+const run=()=>{if(!loop){loop=true;requestAnimationFrame(place)}};
 const feed=o=>{const f=document.querySelector('.fcard .feed');if(!f)return;const d=document.createElement('div');d.className='fi lv-new';d.style.cursor='pointer';
  const c=CH[o.pf]||CH.X;d.innerHTML=`<div class="chi" style="background:${c[1]}">${c[0]}</div><div style="flex:1"><div class="h"><b>${esc(o.u)}</b><span>· baru saja</span><span class="lab ${LAB[o.type]}">${o.type}</span></div><p>${esc(o.x)}</p><div class="ai"><span class="aib">✦ AI</span>${esc(o.ruas)} · ${o.t?'utas <b>#'+o.t.id+'</b> dibuat':'tidak perlu tindak lanjut'}</div></div>`;
  d.onclick=()=>o.t?window.CVopen(o.t.id):window.ICC.toast('Apresiasi · tidak perlu tindak lanjut','g');f.prepend(d);setTimeout(()=>d.classList.remove('lv-new'),2500);
@@ -4641,8 +4647,8 @@ const pop=()=>{if(!on)return;if(n>=MAX){on=false;chip.classList.remove('on');chi
  el.innerHTML=`<div class="lv-h"><span class="lv-ch" style="background:${c[1]}">${c[0]}</span><b>${esc(o.u)}</b><span class="lab ${LAB[o.type]}">${o.type}</span><button class="lv-x" title="Tutup">×</button></div>
  <div class="lv-r">📍 ${esc(o.ruas)} · ${esc(o.kat)}</div><p>${esc(o.x)}</p>
  <div class="lv-b">${o.t?`<button data-a="cv">Balas di Percakapan Medsos</button><button data-a="ad">Lihat di Aduan</button>`:'<span>Apresiasi · tidak perlu tindak lanjut</span>'}</div>`;
- lay.append(ping,el);const rec={o,el,ping};live.push(rec);if(live.length===1)requestAnimationFrame(place);
- const kill=()=>{el.classList.add('lv-out');setTimeout(()=>{el.remove();const k=live.indexOf(rec);if(k>-1)live.splice(k,1)},400);setTimeout(()=>ping.remove(),20000)};
+ play.append(ping);lay.append(el);const rec={o,el},g={o,ping};live.push(rec);PG.push(g);if(PG.length>6){const x=PG.shift();x.ping.remove()}run();
+ const kill=()=>{el.classList.add('lv-out');setTimeout(()=>{el.remove();const k=live.indexOf(rec);if(k>-1)live.splice(k,1)},400);setTimeout(()=>{ping.remove();const j=PG.indexOf(g);if(j>-1)PG.splice(j,1)},20000)};
  let tm=setTimeout(kill,9000);el.onmouseenter=()=>clearTimeout(tm);el.onmouseleave=()=>{tm=setTimeout(kill,3000)};
  el.querySelector('.lv-x').onclick=kill;
  el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{kill();b.dataset.a==='cv'?window.CVopen(o.t.id):window.ADopen(o.t.id)});
