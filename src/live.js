@@ -38,7 +38,7 @@ const feed=o=>{const f=document.querySelector('.fcard .feed');if(!f)return;const
 const pop=()=>{if(!on)return;if(n>=MAX){on=false;chip.classList.remove('on');chip.lastChild.textContent='Live aduan (selesai demo)';return}
  const base=POOL[i%POOL.length];i++;n++;const o=Object.assign({},base);if(i>POOL.length)o.u=o.u.replace('demo','demo'+Math.ceil(i/POOL.length));
  const isA=o.type!=='Apresiasi';if(isA&&window.CVnew)o.t=window.CVnew(o);
- feed(o);
+ feed(o);try{document.dispatchEvent(new CustomEvent('lv:new',{detail:o}))}catch(e){}
  const p=pt(o);if(!p){plan();return}
  const ping=document.createElement('div');ping.className='lv-ping '+(o.sent==='neg'?'r':o.sent==='pos'?'g':'y');
  const el=document.createElement('div');el.className='lv-pop';const c=CH[o.pf]||CH.X;
