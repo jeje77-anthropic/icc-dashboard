@@ -27,7 +27,7 @@ Tahap dihitung server dari isi tiket:
 | POST | `/api/tiket` | Buat tiket. Body: `kanal` (X, IG, FB, TT, TH, YT, WA, CC, APP), `pelapor`, `isi`, `kategori`, `ruas`, `utas?`, `nomor?`. Nomor dibuat server (`AD-YYMMDD-0001`) bila kosong |
 | GET | `/api/tiket/{nomor}` | Detail tiket: pesan, disposisi, riwayat, saran disposisi |
 | POST | `/api/tiket/{nomor}/aksi` | Aksi pada tiket (lihat di bawah) |
-| GET | `/api/lacak?nomor=` | Status tiket untuk pelapor, tanpa catatan internal |
+| GET | `/api/lacak?nomor=&kode=` | Status tiket untuk pelapor, tanpa catatan internal. Wajib `kode` = 6 karakter `kodeLacak` dari detail tiket (diberikan petugas ke pelapor) |
 | GET | `/api/referensi` | Ruas resmi, ruas konstruksi, anak usaha pendukung, aturan disposisi |
 | GET | `/api/referensi?ruas=&kategori=` | Saran tujuan disposisi |
 | GET | `/api/audit?n=100` | Jejak aksi (siapa, apa, kapan) |

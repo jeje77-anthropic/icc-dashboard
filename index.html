@@ -3784,7 +3784,11 @@ function list(){
  $$('#cTabs span').forEach(s=>s.onclick=()=>{tab=s.dataset.t;const f=sortL(T.filter(t=>t.st===tab))[0];if(f)cur=f.id;render()});
  $$('#cList .c-th').forEach(e=>e.onclick=()=>{cur=e.dataset.id;render()});
 }
-const PRIV=/\b\d{9,}\b|\b[A-Z]{1,2}\s?\d{1,4}\s?[A-Z]{1,3}\b|@\w+\.(com|co\.id)/;
+/* data pribadi di pesan publik: nomor panjang/NIK, nomor HP (boleh bertanda strip/spasi/+62), email, plat nomor.
+ Plat hanya bila kode wilayahnya kode plat Indonesia, supaya "KM 12 B" atau "GT 3" tidak dianggap plat. */
+const PLAT_WIL=new Set('A AA AB AD AE AG B BA BB BD BE BG BH BK BL BM BN BP D DA DB DC DD DE DG DH DK DL DM DN DR DS DT E EA EB ED F G H K KB KH KT KU L M N P PA PB R S T W Z'.split(' '));
+const PRIV={test:x=>{x=String(x||'');if(/\b\d{9,}\b/.test(x)||/(?:\+62|\b62|\b0)[\s.-]?8\d(?:[\s.-]?\d){6,11}\b/.test(x)||/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/.test(x))return true;
+ for(const m of x.matchAll(/\b([A-Z]{1,2})\s?\d{1,4}\s?[A-Z]{1,3}\b/g))if(PLAT_WIL.has(m[1]))return true;return false}};
 function mid(){
  const t=get(cur),el=$('#cMid');if(!t){el.innerHTML='';return}
  const mine=!t.own||t.own===ME,full=t.pub>=MAXPUB;
@@ -5171,10 +5175,20 @@ const enter=(u)=>{$l('lgEm').value='';$l('lgPw').value='';$l('lgKd').value='';V.
   $l('lgNote').innerHTML=d.perluSetup?'Kata sandi minimal 10 karakter. Kode setup hanya dipakai sekali.':'Lupa kata sandi? Minta Admin Sistem mengatur ulang lewat Pengaturan → Pengguna.';
   $l('lgForgot').onclick=()=>msg('Minta Admin Sistem mengatur ulang kata sandi Anda di Pengaturan → Pengguna.',1);busy(false,label());
   if(!d.pengguna&&d.langsung){V.querySelectorAll('#lgForm .lg-l,#lgForm .lg-f').forEach(x=>x.style.display='none');$l('lgSetF').hidden=true;document.querySelector('#lgv .lg-h').textContent='Masuk';document.querySelector('#lgv .lg-sub').textContent='Klik tombol di bawah untuk masuk ke Command Center.';$l('lgNote').innerHTML='';busy(false,'Masuk ke Command Center');}if(d.pengguna)enter(d.pengguna);else if(!d.langsung)setTimeout(()=>{try{(d.perluSetup?$l('lgKd'):$l('lgEm')).focus()}catch(e){}},50)};
- if(/^https?:$/.test(location.protocol)){busy(true,'Menyambung ke server…');
-  fetch('/api/auth/status',{cache:'no-store'}).then(r=>r.ok&&/json/.test(r.headers.get('content-type')||'')?r.json():null).then(d=>{if(d&&d.ok)modeServer(d);else throw 0})
-  .catch(()=>{busy(false,'Masuk ke Command Center');try{if(sessionStorage.getItem('icc-in')==='1')enter()}catch(e){}})}
+ /* Mode DEMO hanya bila memang tidak ada backend (halaman statis tanpa /api) atau backend belum dipasangi database (demo:true).
+    Bila backend ada tetapi error/tidak terjangkau, login DIKUNCI dan dicoba lagi otomatis: jangan pernah jatuh ke DEMO. */
+ let KUNCI=false,ulang=null;
+ const demo=()=>{KUNCI=false;busy(false,'Masuk ke Command Center');try{if(sessionStorage.getItem('icc-in')==='1')enter()}catch(e){}};
+ const cekServer=n=>{clearTimeout(ulang);busy(true,'Menyambung ke server…');
+  fetch('/api/auth/status',{cache:'no-store'}).then(async r=>{const js=/json/.test(r.headers.get('content-type')||''),d=js?await r.json().catch(()=>null):null;
+   if(d&&d.ok){KUNCI=false;msg('');modeServer(d);return}
+   if(!js||(d&&d.demo)){demo();return}
+   throw 0})
+  .catch(()=>{KUNCI=true;busy(false,'Coba sambungkan lagi');msg('Server belum bisa dihubungi, login dikunci sampai server siap. Mencoba lagi otomatis…');
+   if(n<6)ulang=setTimeout(()=>cekServer(n+1),Math.min(2000*2**n,30000))})};
+ if(/^https?:$/.test(location.protocol))cekServer(0);
  $l('lgForm').onsubmit=async e=>{e.preventDefault();const em=$l('lgEm').value.trim(),pw=$l('lgPw').value;msg('');
+  if(KUNCI){cekServer(0);return}
   if(SRV&&SRV.langsung){busy(true,'Masuk…');try{const r=await fetch('/api/auth/langsung',{method:'POST',headers:{'content-type':'application/json'},body:'{}'});const d=await r.json().catch(()=>({}));if(r.ok&&d.ok){enter(d.pengguna);return}msg(d.error?d.error.charAt(0).toUpperCase()+d.error.slice(1)+'.':'Gagal masuk ('+r.status+').')}catch(err){msg('Server tidak terjangkau. Coba lagi sebentar.')}busy(false,'Masuk ke Command Center');return}
   if(SRV){const set=SRV.perluSetup,body=set?{kode:$l('lgKd').value,nama:$l('lgNm').value.trim(),email:em,sandi:pw}:{email:em,sandi:pw};
    if(!em||!pw||(set&&(!body.kode||!body.nama))){msg('Lengkapi semua kolom dulu.');return}
