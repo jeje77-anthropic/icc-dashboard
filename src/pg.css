@@ -26,3 +26,4 @@
 .pg-lv{font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:5px;background:rgba(120,150,190,.18);color:#9fb7d6}
 .pg-lv.k{background:rgba(229,83,75,.16);color:#ff8f88}.pg-lv.p{background:rgba(242,183,5,.16);color:#f2c94c}
 .pg-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.pg-subs{columns:3;column-gap:24px;margin:4px 0 8px;padding-left:18px;font-size:12.5px;line-height:1.75}

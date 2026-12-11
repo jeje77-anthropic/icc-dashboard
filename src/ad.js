@@ -100,7 +100,7 @@ function timeline(r){const s=stat(r),L=[];
 function det(){
  const r=find(curId),el=$('#adDet');if(!r)return showList();
  const s=stat(r),pos=ORDERED.filter(o=>{const x=ORDERED.find(z=>z.id===curId);return x&&o.day===x.day&&o.g===x.g}),i=pos.findIndex(o=>o.id===curId);
- const sugg=AIU[r.kat]||UNITS[0],done=s.g==='dn';
+ const PGR=window.JMPENGELOLA&&window.JMPENGELOLA(r.ruas),UL=PGR?[PGR,...UNITS]:UNITS,ROADK=/jalan|lalu lintas|gerbang|derek|penerangan|kerusakan/i,sugg=(PGR&&ROADK.test(r.kat))?PGR:(AIU[r.kat]||UNITS[0]),done=s.g==='dn';
  el.innerHTML=`<div class="ad-dtop"><span class="ad-bk" id="aDBack">← Kembali ke laporan</span><span class="ad-cr">Manajemen Aduan Publik › ${DAYS[r.day][0]} › ${done?'Sudah selesai':'Belum selesai'}</span><span class="s-demo">DEMO DATA</span>
  <span class="ad-nv"><span data-n="-1" class="${i>0?'':'off'}">‹ Aduan sebelumnya</span><span>${i+1} dari ${pos.length}</span><span data-n="1" class="${i<pos.length-1?'':'off'}">Aduan berikutnya ›</span></span></div>
  <div class="ad-dg"><div class="s-c">
@@ -113,7 +113,7 @@ function det(){
  </div><div>
   <div class="ad-box"><h4>↳ Disposisi ke unit / anak usaha</h4>
    ${r.disp.length?`<div class="ad-dl">${r.disp.map(d=>`<div><span class="ap ${d.st==='selesai'?'g':'p'}">${d.st==='selesai'?'Sudah ditanggapi':'Menunggu'}</span>${esc(d.to)}<em style="color:${d.late?'#ff8a95':'#9fb3cf'}">${esc(d.late||d.batas||'')}</em></div>`).join('')}</div>`:''}
-   ${done?'<p class="ad-why" style="margin-top:6px">Aduan sudah selesai. Disposisi baru tidak diperlukan.</p>':`<div class="ad-ff" style="margin-top:${r.disp.length?10:0}px"><label>Tujuan<select id="aTo">${UNITS.map(u=>`<option ${u===sugg?'selected':''}>${esc(u)}</option>`).join('')}</select></label><label>Sifat<span class="ad-seg" id="aSf"><em>Biasa</em><em class="on">Segera</em><em>Sangat segera</em></span></label>
+   ${done?'<p class="ad-why" style="margin-top:6px">Aduan sudah selesai. Disposisi baru tidak diperlukan.</p>':`<div class="ad-ff" style="margin-top:${r.disp.length?10:0}px"><label>Tujuan<select id="aTo">${UL.map(u=>`<option ${u===sugg?'selected':''}>${esc(u)}</option>`).join('')}</select></label><label>Sifat<span class="ad-seg" id="aSf"><em>Biasa</em><em class="on">Segera</em><em>Sangat segera</em></span></label>
    <label>Batas tanggapan<select id="aBt"><option>3 jam</option><option selected>1 × 24 jam</option><option>2 × 24 jam</option><option>3 × 24 jam</option></select></label><label>Tembusan<select id="aTb"><option>—</option><option selected>Pimpinan CC</option><option>Corporate Secretary</option></select></label></div>
    <label class="ad-full">Catatan untuk unit<textarea id="aNt">Mohon ditindaklanjuti: ${esc(r.kat.toLowerCase())} di ${esc(r.ruas)}. Kronologi${r.tick?' dan tiket':''} terlampir.</textarea></label>
    <div class="ad-ai">✦ Saran AI: kategori <b>${esc(r.kat)}</b> biasanya ditangani <b>${esc(sugg)}</b>.</div>

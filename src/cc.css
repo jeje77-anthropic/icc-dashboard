@@ -6,3 +6,6 @@
 .aibox.cc-ai{margin-top:0}
 @media (max-width:1200px){.card.cc-alerts{grid-template-columns:repeat(2,minmax(0,1fr))}.card.cc-alerts>.cta{grid-column:1/-1}}
 #imap{cursor:grab}
+.jm-pg{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:8px 0 2px;font-size:11.5px;align-items:baseline}
+.jm-pg span{color:var(--sm,#8fa6c4)}.jm-pg b{font-weight:600}
+#popc .jm-pg b,#popc .jm-pg span{font-size:11.5px;line-height:1.35;display:block;margin:0;padding:0;background:none}#popc .jm-pg b{font-weight:600}

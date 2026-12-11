@@ -1196,6 +1196,7 @@ details.st-more{margin-top:8px}details.st-more summary{cursor:pointer;font-size:
 .pg-lv{font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:5px;background:rgba(120,150,190,.18);color:#9fb7d6}
 .pg-lv.k{background:rgba(229,83,75,.16);color:#ff8f88}.pg-lv.p{background:rgba(242,183,5,.16);color:#f2c94c}
 .pg-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.pg-subs{columns:3;column-gap:24px;margin:4px 0 8px;padding-left:18px;font-size:12.5px;line-height:1.75}
 #lgv{color-scheme:light;position:fixed;inset:0;z-index:99999;display:grid;grid-template-columns:1.15fr 1fr;overflow:hidden;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(110% 100% at 0% 0%,#1D5FD1 0%,#0B3D91 45%,#062A66 100%);color:#0F1F3D;transition:opacity .45s ease,transform .45s ease}
 #lgv.lg-out{opacity:0;transform:scale(1.02);pointer-events:none}
 #lgv *{box-sizing:border-box}
@@ -1254,6 +1255,9 @@ html.lg-lock,html.lg-lock body{overflow:hidden}
 .aibox.cc-ai{margin-top:0}
 @media (max-width:1200px){.card.cc-alerts{grid-template-columns:repeat(2,minmax(0,1fr))}.card.cc-alerts>.cta{grid-column:1/-1}}
 #imap{cursor:grab}
+.jm-pg{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:8px 0 2px;font-size:11.5px;align-items:baseline}
+.jm-pg span{color:var(--sm,#8fa6c4)}.jm-pg b{font-weight:600}
+#popc .jm-pg b,#popc .jm-pg span{font-size:11.5px;line-height:1.35;display:block;margin:0;padding:0;background:none}#popc .jm-pg b{font-weight:600}
 .lv-lay{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:8}
 .lv-lay.lv-pl{z-index:3}
 .lv-ping{position:absolute;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;will-change:transform;border-radius:50%;background:var(--yellow,#F5C400);box-shadow:0 0 0 2px rgba(255,255,255,.85)}
@@ -3862,7 +3866,7 @@ function timeline(r){const s=stat(r),L=[];
 function det(){
  const r=find(curId),el=$('#adDet');if(!r)return showList();
  const s=stat(r),pos=ORDERED.filter(o=>{const x=ORDERED.find(z=>z.id===curId);return x&&o.day===x.day&&o.g===x.g}),i=pos.findIndex(o=>o.id===curId);
- const sugg=AIU[r.kat]||UNITS[0],done=s.g==='dn';
+ const PGR=window.JMPENGELOLA&&window.JMPENGELOLA(r.ruas),UL=PGR?[PGR,...UNITS]:UNITS,ROADK=/jalan|lalu lintas|gerbang|derek|penerangan|kerusakan/i,sugg=(PGR&&ROADK.test(r.kat))?PGR:(AIU[r.kat]||UNITS[0]),done=s.g==='dn';
  el.innerHTML=`<div class="ad-dtop"><span class="ad-bk" id="aDBack">← Kembali ke laporan</span><span class="ad-cr">Manajemen Aduan Publik › ${DAYS[r.day][0]} › ${done?'Sudah selesai':'Belum selesai'}</span><span class="s-demo">DEMO DATA</span>
  <span class="ad-nv"><span data-n="-1" class="${i>0?'':'off'}">‹ Aduan sebelumnya</span><span>${i+1} dari ${pos.length}</span><span data-n="1" class="${i<pos.length-1?'':'off'}">Aduan berikutnya ›</span></span></div>
  <div class="ad-dg"><div class="s-c">
@@ -3875,7 +3879,7 @@ function det(){
  </div><div>
   <div class="ad-box"><h4>↳ Disposisi ke unit / anak usaha</h4>
    ${r.disp.length?`<div class="ad-dl">${r.disp.map(d=>`<div><span class="ap ${d.st==='selesai'?'g':'p'}">${d.st==='selesai'?'Sudah ditanggapi':'Menunggu'}</span>${esc(d.to)}<em style="color:${d.late?'#ff8a95':'#9fb3cf'}">${esc(d.late||d.batas||'')}</em></div>`).join('')}</div>`:''}
-   ${done?'<p class="ad-why" style="margin-top:6px">Aduan sudah selesai. Disposisi baru tidak diperlukan.</p>':`<div class="ad-ff" style="margin-top:${r.disp.length?10:0}px"><label>Tujuan<select id="aTo">${UNITS.map(u=>`<option ${u===sugg?'selected':''}>${esc(u)}</option>`).join('')}</select></label><label>Sifat<span class="ad-seg" id="aSf"><em>Biasa</em><em class="on">Segera</em><em>Sangat segera</em></span></label>
+   ${done?'<p class="ad-why" style="margin-top:6px">Aduan sudah selesai. Disposisi baru tidak diperlukan.</p>':`<div class="ad-ff" style="margin-top:${r.disp.length?10:0}px"><label>Tujuan<select id="aTo">${UL.map(u=>`<option ${u===sugg?'selected':''}>${esc(u)}</option>`).join('')}</select></label><label>Sifat<span class="ad-seg" id="aSf"><em>Biasa</em><em class="on">Segera</em><em>Sangat segera</em></span></label>
    <label>Batas tanggapan<select id="aBt"><option>3 jam</option><option selected>1 × 24 jam</option><option>2 × 24 jam</option><option>3 × 24 jam</option></select></label><label>Tembusan<select id="aTb"><option>—</option><option selected>Pimpinan CC</option><option>Corporate Secretary</option></select></label></div>
    <label class="ad-full">Catatan untuk unit<textarea id="aNt">Mohon ditindaklanjuti: ${esc(r.kat.toLowerCase())} di ${esc(r.ruas)}. Kronologi${r.tick?' dan tiket':''} terlampir.</textarea></label>
    <div class="ad-ai">✦ Saran AI: kategori <b>${esc(r.kat)}</b> biasanya ditangani <b>${esc(sugg)}</b>.</div>
@@ -4511,7 +4515,7 @@ function ap(){return`<div class="s-c"><div class="s-ch"><h3>Jenjang persetujuan 
  <p class="pg-note">Bila pemberi persetujuan tidak merespons sampai batas waktu, persetujuan otomatis naik ke pengganti. Konten tidak pernah terbit tanpa persetujuan manusia, kecuali info bertemplate yang aturannya sudah disetujui.</p></div>`}
 function kn(){return`<div class="pg-two"><div class="s-c"><div class="s-ch"><h3>Kanal terbit</h3></div><table class="pg-tb"><thead><tr><th>KANAL</th><th>CARA KIRIM</th><th></th></tr></thead><tbody>${KN.map((k,i)=>`<tr><td><b>${esc(k[0])}</b></td><td><span class="pg-st ${KS[k[1]][1]}">${KS[k[1]][0]}</span></td><td><div class="pg-ac"><select data-k="${i}">${Object.entries(KS).map(([v,l])=>`<option value="${v}"${v===k[1]?' selected':''}>${l[0]}</option>`).join('')}</select></div></td></tr>`).join('')}</tbody></table><p class="pg-note">Mode DEMO: terbit disimulasikan. Manual: petugas memposting sendiri lalu menandai sudah terbit.</p></div>
  <div class="s-c"><div class="s-ch"><h3>Sumber data</h3></div><table class="pg-tb"><thead><tr><th>SUMBER</th><th>STATUS</th><th></th></tr></thead><tbody>${SD.map((d,i)=>`<tr><td>${esc(d[0])}</td><td><span class="pg-st ${d[1]?'on':'off'}">${d[1]?'● Tersambung':'○ Belum tersambung'}</span></td><td><div class="pg-ac"><button class="s-btn sm" data-s="${i}">${d[1]?'Putuskan':'Sambungkan'}</button></div></td></tr>`).join('')}</tbody></table><p class="pg-note">Data dari sumber yang belum tersambung tidak dipakai agen untuk validasi.</p></div></div>`}
-function render(){if(!built)bind();$$('#pgTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));const B=$('#pgBody');B.innerHTML={us,hk,ap,kn}[tab]();
+function render(){if(!built)bind();$$('#pgTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));const B=$('#pgBody');B.innerHTML={us,hk,ap,kn,rs}[tab]();
  $('#pgAdd',B)&&($('#pgAdd',B).onclick=()=>{adding=true;render();$('#pgN').focus()});
  $('#pgCancel',B)&&($('#pgCancel',B).onclick=()=>{adding=false;render()});
  $('#pgSave',B)&&($('#pgSave',B).onclick=()=>{const n=$('#pgN').value.trim();if(!n){toast('Isi nama pengguna','y');return}const x={n,u:$('#pgU').value.trim()||'—',r:+$('#pgR').value,sh:$('#pgS').value,on:1};U.unshift(x);adding=false;audit('Pengguna ditambahkan',x.n+' · '+ROLES[x.r]);toast('✓ '+x.n+' ditambahkan sebagai '+ROLES[x.r],'g');render()});
@@ -4521,7 +4525,16 @@ function render(){if(!built)bind();$$('#pgTabs button').forEach(b=>b.classList.t
  $$('[data-a]',B).forEach(s=>s.onchange=()=>{const a=AP[+s.dataset.a],f=s.dataset.f;a[f]=f==='t'?+s.value:s.value;audit('Jenjang persetujuan diubah',a.n+' · '+(f==='by'?'disetujui oleh '+a.by:f==='bk'?'pengganti '+a.bk:'batas '+a.t+' menit'));toast('✓ Jenjang '+a.n+' diperbarui','g')});
  $$('[data-k]',B).forEach(s=>s.onchange=()=>{const k=KN[+s.dataset.k];k[1]=s.value;audit('Cara kirim kanal diubah',k[0]+' → '+KS[k[1]][0]);render()});
  $$('[data-s]',B).forEach(b=>b.onclick=()=>{const d=SD[+b.dataset.s];d[1]=d[1]?0:1;audit(d[1]?'Sumber data disambungkan':'Sumber data diputus',d[0]);render()})}
-function bind(){built=true;$('#pgBack').onclick=()=>window.ICCshow('dash');$$('#pgTabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;adding=false;render()})}
+function rs(){const D=window.JMDATA;if(!D)return'';const e=x=>String(x).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+ const grp=g=>D.ops.filter(o=>o.g===g);const tb=(rows,km)=>`<table class="pg-tb"><thead><tr><th>Ruas</th><th>Pengelola</th>${km?'<th style="text-align:right">Panjang</th>':''}</tr></thead><tbody>${rows.map(o=>`<tr><td>${e(o.n)}</td><td>${e(o.p)}</td>${km?`<td style="text-align:right">${o.km?e(o.km.replace('.',','))+' km':'—'}</td>`:''}</tr>`).join('')}</tbody></table>`;
+ const subs=[...new Set([...D.ops,...D.kon].map(o=>o.p).filter(p=>/^PT /.test(p)&&!/Persero/.test(p)))].sort();
+ return `<div class="s-c" style="margin-bottom:14px"><div class="s-ch"><h3>Ruas beroperasi · ${e(D.gn.Metropolitan)}</h3></div>${tb(grp('Metropolitan'),1)}</div>
+ <div class="s-c" style="margin-bottom:14px"><div class="s-ch"><h3>Ruas beroperasi · ${e(D.gn.Transjawa)}</h3></div>${tb(grp('Transjawa'),1)}</div>
+ <div class="s-c" style="margin-bottom:14px"><div class="s-ch"><h3>Ruas beroperasi · ${e(D.gn.Nusantara)}</h3></div>${tb(grp('Nusantara'),1)}</div>
+ <div class="s-c" style="margin-bottom:14px"><div class="s-ch"><h3>Ruas dalam tahap konstruksi</h3></div>${tb(D.kon,0)}</div>
+ <div class="s-c" style="margin-bottom:14px"><div class="s-ch"><h3>Anak perusahaan & badan usaha pengelola ruas (${subs.length})</h3></div><ul class="pg-subs">${subs.map(p=>`<li>${e(p)}</li>`).join('')}</ul>
+ <p class="pg-note">Sumber: ${e(D.src)}. Panjang "—" berarti tidak disebutkan di situs. Pengelola ruas otomatis muncul di pilihan disposisi Manajemen Aduan dan di kotak info ruas pada peta.</p></div>`}
+function bind(){built=true;if(window.JMDATA&&!document.querySelector('#pgTabs [data-t="rs"]')){const b=document.createElement('button');b.dataset.t='rs';b.textContent='Ruas & anak usaha';document.getElementById('pgTabs').appendChild(b)}$('#pgBack').onclick=()=>window.ICCshow('dash');$$('#pgTabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;adding=false;render()})}
 window.PGrender=render;
 }
 {
@@ -4706,6 +4719,37 @@ document.getElementById('wlExit').onclick=exit;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&on())exit()});
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&on())exit()});
 window.WLenter=enter;window.WLexit=exit;}}
+
+/* Internal build only: official ruas and operator data (window.JMDATA is injected by the internal build) */
+{const D=window.JMDATA;if(D){
+ const by=n=>(D.ops.find(o=>o.n===n)||{}).p;
+ /* map keys -> operator lines */
+ const MAP={merak:[['Jakarta–Tangerang',by('Tol Jakarta - Tangerang')],['Tangerang–Merak','PT Marga Mandala Sakti']],
+  jakci:[['Jakarta–Cikampek',by('Tol Jakarta - Cikampek')]],jago:[['Jagorawi',by('Tol Jagorawi')]],jorr:[['JORR',by('Tol JORR E')]],
+  cipu:[['Cipularang & Padaleunyi',by('Tol Cipularang')]],palik:[['Palimanan–Kanci',by('Tol Palimanan - Kanci')]],
+  pant:[['Batang–Semarang',by('Tol Batang-Semarang')]],smgsolo:[['Semarang–Solo',by('Tol Semarang - Solo')]],
+  solong:[['Solo–Ngawi',by('Tol Solo - Ngawi')]],ngsby:[['Ngawi–Kertosono',by('Tol Ngawi - Kertosono')],['Surabaya–Mojokerto',by('Tol Surabaya - Mojokerto')]],
+  sbyprob:[['Surabaya–Gempol',by('Tol Surabaya - Gempol')],['Gempol–Pasuruan',by('Tol Gempol - Pasuruan')]],
+  mlg:[['Gempol–Pandaan',by('Tol Gempol - Pandaan')],['Pandaan–Malang',by('Tol Pandaan - Malang')]],
+  bali:[['Nusa Dua–Ngurah Rai–Benoa',by('Tol Nusa Dua-Ngurah Rai-Benoa')]],medan:[['Belmera',by('Tol Belawan-Medan-Tj. Morawa (Belmera)')]],
+  kual:[['Medan–Kualanamu–Tebing Tinggi',by('Tol Medan - Kualanamu - Tebing Tinggi')]],balsam:[['Balikpapan–Samarinda',by('Tol Balikpapan - Samarinda')]],
+  manbit:[['Manado–Bitung',by('Tol Manado - Bitung')]]};
+ /* complaint ruas label prefix -> operator */
+ const PFX=[['Japek',by('Tol Jakarta - Cikampek')],['Jagorawi',by('Tol Jagorawi')],['JORR',by('Tol JORR E')],['Cipularang',by('Tol Cipularang')],
+  ['Palikanci',by('Tol Palimanan - Kanci')],['Batang–Semarang',by('Tol Batang-Semarang')],['Semarang–Solo',by('Tol Semarang - Solo')],
+  ['Ngawi–Kertosono',by('Tol Ngawi - Kertosono')],['Belmera',by('Tol Belawan-Medan-Tj. Morawa (Belmera)')],
+  ['Balikpapan–Samarinda',by('Tol Balikpapan - Samarinda')],['Tangerang–Merak','PT Marga Mandala Sakti']];
+ window.JMPENGELOLA=r=>{r=r||'';const h=PFX.find(([k])=>r.startsWith(k));return h&&h[1]?'Pengelola ruas · '+h[1]:null};
+ window.JMMAP=MAP;const RDN={"merak": "Jakarta–Tangerang–Merak", "jakci": "Jakarta–Cikampek", "jago": "Jagorawi", "jorr": "JORR arah Pondok Indah", "cipu": "Cipularang–Padaleunyi", "cipali": "Cikopo–Palimanan", "palik": "Palimanan–Kanci", "pant": "Kanci–Pejagan–Batang–Semarang", "smgsolo": "Semarang–Solo", "solong": "Solo–Ngawi", "ngsby": "Ngawi–Kertosono–Surabaya", "sbyprob": "Surabaya–Gempol–Probolinggo", "mlg": "Pandaan–Malang", "bali": "Bali Mandara", "medan": "Belawan–Medan–Tebing Tinggi", "kual": "Medan–Kualanamu", "balsam": "Balikpapan–Samarinda", "manbit": "Manado–Bitung", "mks": "Makassar"};
+ /* add operator lines to the ruas popup on the map */
+ const pc=document.getElementById('popc');
+ if(pc){const add=()=>{if(pc.querySelector('.jm-pg'))return;const t=(pc.querySelector('b')||{}).textContent||'';
+   const k=Object.keys(RDN).find(x=>RDN[x]===t.replace(/^Tol /,''));
+   const L=k&&MAP[k];const d=document.createElement('div');d.className='jm-pg';
+   d.innerHTML=L?L.map(([s,p])=>`<span>${s}</span><b>${p||'—'}</b>`).join(''):'<span>Pengelola</span><b>'+D.nf+'</b>';
+   const m=pc.querySelector('.m');m?m.after(d):pc.appendChild(d)};
+  new MutationObserver(add).observe(pc,{childList:true});add()}
+}}
 
 {const V=document.getElementById('lgv');if(V){const $l=i=>document.getElementById(i),msg=(t,info)=>{const m=$l('lgMsg');m.textContent=t;m.className='lg-msg'+(info?' lg-info':'');m.style.display=t?'block':'none'};
 $l('lgEye').onclick=()=>{const p=$l('lgPw'),s=p.type==='password';p.type=s?'text':'password';$l('lgEye').textContent=s?'Sembunyikan':'Lihat'};
