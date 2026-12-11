@@ -203,15 +203,19 @@ function say(a,b,txt,kind){if(!txt)return;BB=BB.filter(x=>!(x.a===a&&x.b===b));i
 function talk(){const g=$('#gTalk');if(!g)return;g.innerHTML=TLOG.map((l,i)=>`<div class="${i===0?'nw':''} ${l[4]||''}"><span>${esc(l[0])}</span><b>${esc(l[1])} → ${esc(l[2])}</b><em>${esc(l[3])}</em></div>`).join('')}
 function onEdge(p){const a=p.route[p.i],b=p.route[p.i+1];if(!b)return;
  if(Math.random()<(a==='vf'&&b==='ps'?1:.42))say(a,b,pickMsg(a,b),a==='vf'&&b==='ps'?'x':'')}
-const LEN={};const eLen=(a,b)=>{let L=0,p=bz(a,b,0);for(let i=1;i<=12;i++){const q=bz(a,b,i/12);L+=Math.hypot(q[0]-p[0],q[1]-p[1],q[2]-p[2]);p=q}return L};
-function step(dt){
+const LEN={},EL={};const eLen=(a,b)=>{let L=0,p=bz(a,b,0);for(let i=1;i<=12;i++){const q=bz(a,b,i/12);L+=Math.hypot(q[0]-p[0],q[1]-p[1],q[2]-p[2]);p=q}return L};
+function step(dt){for(const k in EL)delete EL[k];
  PK=PK.filter(p=>{if(p.fade){p.fade-=dt;return p.fade>0}
   const a=p.route[p.i],b=p.route[p.i+1];
   if(b===undefined){if(p.kind==='h'){p.fade=.9;say('kq','orc','Ditahan: KM tidak cocok data TCC','x')}return p.kind==='h'}
   if(p.t>=1){if(nodeOff(b)&&p.route[p.i+2]!==undefined){}else if(b==='mn'&&p.wait<1.2){p.wait+=dt}else{p.i++;p.t=0;p.wait=0;onEdge(p)}}
-  else p.t=Math.min(1,p.t+dt*(p.kind==='o'?300:210)/eLen(a,b));return true});
+  else{const k=a+'>'+b,L=EL[k]||(EL[k]=eLen(a,b));p.t=Math.min(1,p.t+dt*(p.kind==='o'?300:210)/L)}return true});
  ACT=new Set();PK.forEach(p=>{const a=p.route[p.i],b=p.route[p.i+1];if(b&&!p.fade)ACT.add(a+'>'+b)});
- BB=BB.filter(x=>(x.life-=dt)>0);const tk=new Set();BB.forEach(x=>{tk.add(x.a);tk.add(x.b)});TALK=tk}
+ BB=BB.filter(x=>(x.life-=dt)>0);const tk=new Set();BB.forEach(x=>{tk.add(x.a);tk.add(x.b)});TALK=tk;
+ /* nyala konektor naik-turun halus (tidak berkedip) */
+ [...NE,...NF].forEach(([a,b])=>{const k=a+'>'+b,on=ACT.has(k)||(TALK.has(a)&&TALK.has(b))?1:0,g=GL[k]||0;GL[k]=g+(on-g)*Math.min(1,dt*(on?6:2.2))});
+ AG_IDS.forEach(id=>{const k='orc~'+id,on=ACT.has('orc>'+id)||ACT.has(id+'>orc')||RUN===id?1:0,g=GL[k]||0;GL[k]=g+(on-g)*Math.min(1,dt*(on?6:2.2))})}
+const GL={};
 /* ---- gambar ---- */
 function hexA(h,a){const n=parseInt(h.slice(1),16);return`rgba(${n>>16},${n>>8&255},${n&255},${a})`}
 function curve(a,b,col,w,alpha){const c=CX;c.beginPath();for(let i=0;i<=26;i++){const q=proj(bz(a,b,i/26));i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])}c.strokeStyle=hexA(col,alpha);c.lineWidth=w;c.stroke()}
@@ -233,11 +237,11 @@ function draw(now){const c=CX,T=now/1000;c.setTransform(DPR,0,0,DPR,0,0);
   c.strokeStyle='rgba(90,200,255,.22)';c.lineWidth=1;c.stroke();
   const a0=T*(.4-k*.07)+k,q=proj(orbitPos(r,inc,node,a0));c.fillStyle='rgba(140,230,255,.8)';c.fillRect(q[0]-1.5,q[1]-1.5,3,3)});
  /* garis perintah Orchestrator: hanya saat aktif */
- AG_IDS.forEach(id=>{const on=ACT.has('orc>'+id)||ACT.has(id+'>orc')||RUN===id;if(on)curve('orc',id,'#6fe3ff',1.3,.55)});
+ AG_IDS.forEach(id=>{const g=GL['orc~'+id]||0;if(g>.02)curve('orc',id,'#6fe3ff',1.3,.55*g)});
  /* jalur antar planet */
  [...NE,...NF].forEach(([a,b])=>{const on=ACT.has(a+'>'+b),fb=NF.some(e=>e[0]===a&&e[1]===b),tk=TALK.has(a)&&TALK.has(b);
-  if(on||tk){c.globalCompositeOperation='lighter';curve(a,b,fb?'#ff6b6b':'#ffcf4a',6,.07);curve(a,b,fb?'#ff8a8a':'#ffe08a',1.6,.85);c.globalCompositeOperation='source-over'}
-  else if(!fb)curve(a,b,'#6fbfff',.8,.13)});
+  const g=GL[a+'>'+b]||0;if(!fb&&g<.98)curve(a,b,'#6fbfff',.8,.13*(1-g));
+  if(g>.02){c.globalCompositeOperation='lighter';curve(a,b,fb?'#ff6b6b':'#ffcf4a',6,.07*g);curve(a,b,fb?'#ff8a8a':'#ffe08a',1.6,.85*g);c.globalCompositeOperation='source-over'}});
  /* paket data */
  c.globalCompositeOperation='lighter';
  PK.forEach(p=>{const a=p.route[p.i],b=p.route[p.i+1];let t=p.t,aa=a,bb=b;if(!b){aa=p.route[p.i-1]||a;bb=a;t=1}if(!P3[aa]||!P3[bb])return;
