@@ -111,3 +111,24 @@
 #gNet{display:block;width:100%}
 .ga-net .gn-lg i.d{background:#ffce78;box-shadow:0 0 6px #ffce78}.ga-net .gn-lg i.h{background:#ff606e;box-shadow:0 0 6px #ff606e}.ga-net .gn-lg i.o{background:#5ab4ff;box-shadow:0 0 6px #5ab4ff}
 .ga-net .gn-stage{margin-top:0}
+/* ---- Agen AI 3D ---- */
+.ga3d{position:relative;height:calc(100vh - 150px);min-height:580px;border-radius:18px;overflow:hidden;background:#02060f;box-shadow:inset 0 0 80px rgba(40,120,220,.18),0 0 0 1px rgba(90,150,255,.16);margin-top:6px;color:#e6eefb}
+.ga3d canvas{position:absolute;inset:0;display:block;cursor:grab;touch-action:none}
+.ga3d canvas:active{cursor:grabbing}
+.g3-hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);font:600 10px ui-monospace,Menlo,monospace;letter-spacing:.08em;color:rgba(140,210,255,.55);pointer-events:none;white-space:nowrap}
+.g3-talk{position:absolute;left:16px;bottom:44px;width:min(470px,44%);background:rgba(5,14,30,.72);border:1px solid rgba(90,150,255,.22);border-radius:12px;padding:9px 12px;backdrop-filter:blur(6px);pointer-events:none}
+.g3-talk small{font-size:10px;font-weight:800;letter-spacing:.06em;color:#86a3cc}
+#gTalk div{display:grid;grid-template-columns:62px 1fr;column-gap:8px;font-size:11.5px;line-height:1.35;padding:3px 0;opacity:.72}
+#gTalk div.nw{opacity:1}#gTalk span{color:#7f97b8;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;grid-row:span 2}
+#gTalk b{color:#ffd75e;font-weight:700}#gTalk .x b{color:#ff8a8a}#gTalk .o b{color:#8fcbff}#gTalk em{font-style:normal;color:#dbe7fa}
+.g3-lg{position:absolute;left:16px;bottom:12px;display:flex;gap:14px;font-size:11px;color:#9fb4d6;pointer-events:none;flex-wrap:wrap}
+.g3-lg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.g3-lg .d{background:#ffd75e}.g3-lg .h{background:#ff6b6b}.g3-lg .o{background:#7cc4ff}.g3-lg .w{background:#7dffb0}.g3-lg .hm{border:1.5px dashed #f5c518;width:8px;height:8px}
+.ga3d .g3-pn{position:absolute;right:14px;top:14px;bottom:14px;width:390px;max-width:calc(100% - 28px);overflow:auto;background:rgba(6,16,34,.88);border:1px solid rgba(90,150,255,.26);border-radius:14px;padding:16px 16px 14px;backdrop-filter:blur(10px);box-shadow:0 18px 50px rgba(0,0,0,.45);animation:g3in .22s ease;color:#e6eefb;margin:0}
+.ga3d .g3-pn[hidden]{display:none}
+@keyframes g3in{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+.g3-x{position:absolute;right:10px;top:8px;background:none;border:0;color:#9fb4d6;font-size:22px;line-height:1;cursor:pointer}
+.g3-x:hover{color:#fff}
+.g3-pn h3{padding-right:26px}
+.g3-sec{margin-top:14px;border-top:1px solid rgba(90,150,255,.22);padding-top:10px}
+.g3-sec>b{font-size:13px}
