@@ -55,15 +55,21 @@ function render(){if(!built)bind();$$('#pgTabs button').forEach(b=>b.classList.t
  $$('[data-a]',B).forEach(s=>s.onchange=()=>{const a=AP[+s.dataset.a],f=s.dataset.f;a[f]=f==='t'?+s.value:s.value;audit('Jenjang persetujuan diubah',a.n+' · '+(f==='by'?'disetujui oleh '+a.by:f==='bk'?'pengganti '+a.bk:'batas '+a.t+' menit'));toast('✓ Jenjang '+a.n+' diperbarui','g')});
  $$('[data-k]',B).forEach(s=>s.onchange=()=>{const k=KN[+s.dataset.k];k[1]=s.value;audit('Cara kirim kanal diubah',k[0]+' → '+KS[k[1]][0]);render()});
  $$('[data-s]',B).forEach(b=>b.onclick=()=>{const d=SD[+b.dataset.s];d[1]=d[1]?0:1;audit(d[1]?'Sumber data disambungkan':'Sumber data diputus',d[0]);render()})}
-function rs(){const D=window.JMDATA;if(!D)return'';const e=x=>String(x).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
- const grp=g=>D.ops.filter(o=>o.g===g);const tb=(rows,km)=>`<table class="pg-tb"><thead><tr><th>Ruas</th><th>Pengelola</th>${km?'<th style="text-align:right">Panjang</th>':''}</tr></thead><tbody>${rows.map(o=>`<tr><td>${e(o.n)}</td><td>${e(o.p)}</td>${km?`<td style="text-align:right">${o.km?e(o.km.replace('.',','))+' km':'—'}</td>`:''}</tr>`).join('')}</tbody></table>`;
+function rs(){const D=window.JMDATA;if(!D)return'';const e=x=>String(x==null?'':x).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+ const card=(t,b)=>`<div class="s-c" style="margin-bottom:14px"><div class="s-ch"><h3>${t}</h3></div>${b}</div>`;
+ const tb=(rows)=>`<table class="pg-tb"><thead><tr><th>Ruas</th><th>Pengelola</th><th>Kantor ruas</th><th style="text-align:right">Panjang</th></tr></thead><tbody>${rows.map(o=>`<tr><td>${e(o.n)}</td><td>${e(o.p)}</td><td>${e(o.kt||'—')}</td><td style="text-align:right">${o.km?e(o.km.replace('.',','))+' km':'—'}</td></tr>`).join('')}</tbody></table>`;
+ const grp=g=>D.ops.filter(o=>o.g===g);
  const subs=[...new Set([...D.ops,...D.kon].map(o=>o.p).filter(p=>/^PT /.test(p)&&!/Persero/.test(p)))].sort();
- return `<div class="s-c" style="margin-bottom:14px"><div class="s-ch"><h3>Ruas beroperasi · ${e(D.gn.Metropolitan)}</h3></div>${tb(grp('Metropolitan'),1)}</div>
- <div class="s-c" style="margin-bottom:14px"><div class="s-ch"><h3>Ruas beroperasi · ${e(D.gn.Transjawa)}</h3></div>${tb(grp('Transjawa'),1)}</div>
- <div class="s-c" style="margin-bottom:14px"><div class="s-ch"><h3>Ruas beroperasi · ${e(D.gn.Nusantara)}</h3></div>${tb(grp('Nusantara'),1)}</div>
- <div class="s-c" style="margin-bottom:14px"><div class="s-ch"><h3>Ruas dalam tahap konstruksi</h3></div>${tb(D.kon,0)}</div>
- <div class="s-c" style="margin-bottom:14px"><div class="s-ch"><h3>Anak perusahaan & badan usaha pengelola ruas (${subs.length})</h3></div><ul class="pg-subs">${subs.map(p=>`<li>${e(p)}</li>`).join('')}</ul>
- <p class="pg-note">Sumber: ${e(D.src)}. Panjang "—" berarti tidak disebutkan di situs. Pengelola ruas otomatis muncul di pilihan disposisi Manajemen Aduan dan di kotak info ruas pada peta.</p></div>`}
+ const routes=D.route.map(([re,k,lab,pri])=>{const en=D.ent.find(x=>x.k===k);return`<tr><td>${e(re.split('|').slice(0,4).join(', '))}</td><td>${pri?'<b>'+e(en.n)+'</b>':'Regional pengelola ruas'}</td><td>${pri?'Regional pengelola ruas':e(en.n)}</td></tr>`}).join('');
+ return card('Arah disposisi aduan',`<p class="pg-note" style="margin-top:0">Saat aduan dibuka di Manajemen Aduan Publik, tujuan disposisi disarankan otomatis dari <b>ruas</b> dan <b>jenis masalahnya</b>. Contoh: aduan lalu lintas di JORR disarankan ke ${e(D.gn.Metropolitan)} Regional Division. Aduan CCTV disarankan ke ${e(D.ent[0].n)}. Petugas tetap bisa memilih tujuan lain.</p>
+  <table class="pg-tb"><thead><tr><th>Jenis masalah (kata kunci)</th><th>Tujuan utama</th><th>Tembusan / tujuan kedua</th></tr></thead><tbody>${routes}<tr><td>Lainnya</td><td>Regional pengelola ruas</td><td>Pengelola ruas (badan usaha)</td></tr></tbody></table>`)
+ +card('Regional dan anak usaha pengelola',`<table class="pg-tb"><thead><tr><th>Regional / anak usaha</th><th>Wilayah ruas</th><th style="text-align:right">Ruas</th></tr></thead><tbody>${['Metropolitan','Transjawa','Nusantara'].map(g=>`<tr><td><b>${e(grp(g)[0].reg)}</b></td><td>${e([...new Set(grp(g).map(o=>o.n.replace(/^Tol /,'')))].slice(0,4).join(', '))}…</td><td style="text-align:right">${grp(g).length}</td></tr>`).join('')}</tbody></table>`)
+ +card('Anak perusahaan pendukung',`<table class="pg-tb"><thead><tr><th>Anak usaha / unit</th><th>Bidang</th></tr></thead><tbody>${D.ent.map(x=>`<tr><td><b>${e(x.n)}</b></td><td>${e(x.t)}</td></tr>`).join('')}</tbody></table>`)
+ +card('Ruas beroperasi · '+e(D.gn.Metropolitan),tb(grp('Metropolitan')))
+ +card('Ruas beroperasi · '+e(D.gn.Transjawa),tb(grp('Transjawa')))
+ +card('Ruas beroperasi · '+e(D.gn.Nusantara),tb(grp('Nusantara')))
+ +card('Ruas dalam tahap konstruksi',`<table class="pg-tb"><thead><tr><th>Ruas</th><th>Pengelola</th></tr></thead><tbody>${D.kon.map(o=>`<tr><td>${e(o.n)}</td><td>${e(o.p)}</td></tr>`).join('')}</tbody></table>`)
+ +card(`Badan usaha pengelola ruas (${subs.length})`,`<ul class="pg-subs">${subs.map(p=>`<li>${e(p)}</li>`).join('')}</ul><p class="pg-note">Sumber: ${e(D.src)}; ${e(D.src_ent)}. Panjang "—" berarti tidak disebutkan di situs.</p>`)}
 function bind(){built=true;if(window.JMDATA&&!document.querySelector('#pgTabs [data-t="rs"]')){const b=document.createElement('button');b.dataset.t='rs';b.textContent='Ruas & anak usaha';document.getElementById('pgTabs').appendChild(b)}$('#pgBack').onclick=()=>window.ICCshow('dash');$$('#pgTabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;adding=false;render()})}
 window.PGrender=render;
 }
