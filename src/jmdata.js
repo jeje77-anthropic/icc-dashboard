@@ -2,7 +2,7 @@
 {const D=window.JMDATA;if(D){
  const by=n=>(D.ops.find(o=>o.n===n)||{}).p;
  /* map keys -> operator lines */
- const MAP={merak:[['Jakarta–Tangerang',by('Tol Jakarta - Tangerang')],['Tangerang–Merak','PT Marga Mandala Sakti']],
+ const MAP={merak:[['Jakarta–Tangerang',by('Tol Jakarta - Tangerang')]],
   jakci:[['Jakarta–Cikampek',by('Tol Jakarta - Cikampek')]],jago:[['Jagorawi',by('Tol Jagorawi')]],jorr:[['JORR',by('Tol JORR E')]],
   cipu:[['Cipularang & Padaleunyi',by('Tol Cipularang')]],palik:[['Palimanan–Kanci',by('Tol Palimanan - Kanci')]],
   pant:[['Batang–Semarang',by('Tol Batang-Semarang')]],smgsolo:[['Semarang–Solo',by('Tol Semarang - Solo')]],
@@ -13,12 +13,13 @@
   kual:[['Medan–Kualanamu–Tebing Tinggi',by('Tol Medan - Kualanamu - Tebing Tinggi')]],balsam:[['Balikpapan–Samarinda',by('Tol Balikpapan - Samarinda')]],
   manbit:[['Manado–Bitung',by('Tol Manado - Bitung')]]};
  /* complaint ruas label prefix -> operator */
- const PFX=[['Japek',by('Tol Jakarta - Cikampek')],['Jagorawi',by('Tol Jagorawi')],['JORR',by('Tol JORR E')],['Cipularang',by('Tol Cipularang')],
-  ['Palikanci',by('Tol Palimanan - Kanci')],['Batang–Semarang',by('Tol Batang-Semarang')],['Semarang–Solo',by('Tol Semarang - Solo')],
-  ['Ngawi–Kertosono',by('Tol Ngawi - Kertosono')],['Belmera',by('Tol Belawan-Medan-Tj. Morawa (Belmera)')],
-  ['Balikpapan–Samarinda',by('Tol Balikpapan - Samarinda')],['Tangerang–Merak','PT Marga Mandala Sakti']];
+ const PFX=[['Japek II Selatan',by('Tol Jakarta - Cikampek II Selatan')],['Japek',by('Tol Jakarta - Cikampek')],['MBZ',by('Tol Mohamed Bin Zayed (MBZ)')],['Jagorawi',by('Tol Jagorawi')],['JORR',by('Tol JORR E')],['Cawang–Tomang–Pluit',by('Tol Cawang - Tomang - Pluit')],['Jakarta–Tangerang',by('Tol Jakarta - Tangerang')],['Sedyatmo',by('Tol Prof. Dr. Ir. Sedyatmo')],['Ulujami–Serpong',by('Tol Ulujami - Pondok Aren - Serpong')],['Kebon Jeruk–Ulujami',by('Tol Kebon Jeruk - Ulujami')],['Kunciran–Serpong',by('Tol Kunciran - Serpong')],['Kunciran–Cengkareng',by('Tol Kunciran-Cengkareng')],['Serpong–Cinere',by('Tol Serpong - Cinere')],['Bogor Ring Road',by('Tol Bogor Ring Road')],['Cipularang',by('Tol Cipularang')],['Padaleunyi',by('Tol Padaleunyi')],['Palikanci',by('Tol Palimanan - Kanci')],['Batang–Semarang',by('Tol Batang-Semarang')],['Semarang ABC',by('Tol Semarang Seksi A,B,C')],['Semarang–Solo',by('Tol Semarang - Solo')],['Solo–Ngawi',by('Tol Solo - Ngawi')],['Ngawi–Kertosono',by('Tol Ngawi - Kertosono')],['Surabaya–Mojokerto',by('Tol Surabaya - Mojokerto')],['Surabaya–Gempol',by('Tol Surabaya - Gempol')],['Gempol–Pasuruan',by('Tol Gempol - Pasuruan')],['Gempol–Pandaan',by('Tol Gempol - Pandaan')],['Pandaan–Malang',by('Tol Pandaan - Malang')],['Solo–Jogja',by('Tol Solo-Yogyakarta-NYIA Kulon Progo Segmen Kartasura-Prambanan')],['Nusa Dua–Benoa',by('Tol Nusa Dua-Ngurah Rai-Benoa')],['Belmera',by('Tol Belawan-Medan-Tj. Morawa (Belmera)')],['Kualanamu–Tebing Tinggi',by('Tol Medan - Kualanamu - Tebing Tinggi')],['Balikpapan–Samarinda',by('Tol Balikpapan - Samarinda')],['Manado–Bitung',by('Tol Manado - Bitung')]];
+
  window.JMPENGELOLA=r=>{r=r||'';const h=PFX.find(([k])=>r.startsWith(k));return h&&h[1]?'Pengelola ruas · '+h[1]:null};
- window.JMMAP=MAP;const RDN={"merak": "Jakarta–Tangerang–Merak", "jakci": "Jakarta–Cikampek", "jago": "Jagorawi", "jorr": "JORR arah Pondok Indah", "cipu": "Cipularang–Padaleunyi", "cipali": "Cikopo–Palimanan", "palik": "Palimanan–Kanci", "pant": "Kanci–Pejagan–Batang–Semarang", "smgsolo": "Semarang–Solo", "solong": "Solo–Ngawi", "ngsby": "Ngawi–Kertosono–Surabaya", "sbyprob": "Surabaya–Gempol–Probolinggo", "mlg": "Pandaan–Malang", "bali": "Bali Mandara", "medan": "Belawan–Medan–Tebing Tinggi", "kual": "Medan–Kualanamu", "balsam": "Balikpapan–Samarinda", "manbit": "Manado–Bitung", "mks": "Makassar"};
+ window.JMMAP=MAP;
+ const nz=x=>String(x).toLowerCase().replace(/^tol /,'').replace(/prof\. dr\. ir\. /,'').replace(/[^a-z0-9]/g,'');
+ const AL={'JORR (Seksi E & W2S)':'Tol JORR E','Solo–Yogyakarta (Kartasura–Prambanan)':'Tol Solo-Yogyakarta-NYIA Kulon Progo Segmen Kartasura-Prambanan'};
+ window.JMPGN=n=>{if(AL[n])n=AL[n];const k=nz(n);const o=D.ops.find(o=>nz(o.n)===k)||D.ops.find(o=>nz(o.n).startsWith(k)||k.startsWith(nz(o.n)));return o&&o.p!=='—'?o.p:null};const RDN={"merak": "Jakarta–Tangerang", "jakci": "Jakarta–Cikampek", "jago": "Jagorawi", "jorr": "JORR (Seksi E & W2S)", "cipu": "Cipularang–Padaleunyi", "palik": "Palimanan–Kanci", "pant": "Batang–Semarang", "smgsolo": "Semarang–Solo", "solong": "Solo–Ngawi", "ngsby": "Ngawi–Kertosono & Surabaya–Mojokerto", "sbyprob": "Surabaya–Gempol & Gempol–Pasuruan", "mlg": "Gempol–Pandaan & Pandaan–Malang", "bali": "Nusa Dua–Ngurah Rai–Benoa", "medan": "Belmera (Belawan–Medan–Tj. Morawa)", "kual": "Medan–Kualanamu–Tebing Tinggi", "balsam": "Balikpapan–Samarinda", "manbit": "Manado–Bitung"};
  /* add operator lines to the ruas popup on the map */
  const pc=document.getElementById('popc');
  if(pc){const add=()=>{if(pc.querySelector('.jm-pg'))return;const t=(pc.querySelector('b')||{}).textContent||'';

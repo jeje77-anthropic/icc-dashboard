@@ -7,32 +7,41 @@ const P=(lon,lat)=>[193.3+(lon-100)*29.63,184.2-lat*29.78];
 const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
 const rng=k=>{let s=hash(k);return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}};
 const clock=()=>($('.clock b')?.textContent||'14:32').slice(0,5).replace(':','.');
-const C={Merak:[105.99,-5.93],Serang:[106.15,-6.12],Tangerang:[106.63,-6.18],Jakarta:[106.85,-6.2],Cawang:[106.87,-6.24],Bandara:[106.66,-6.12],Bekasi:[107.0,-6.24],Cikarang:[107.17,-6.29],Karawang:[107.3,-6.33],Cikampek:[107.45,-6.42],Purwakarta:[107.44,-6.55],Padalarang:[107.48,-6.84],Bandung:[107.6,-6.92],Cileunyi:[107.75,-6.94],Bogor:[106.8,-6.6],Ciawi:[106.86,-6.66],Subang:[107.76,-6.5],Palimanan:[108.4,-6.71],Kanci:[108.62,-6.76],Pejagan:[108.85,-6.9],Pemalang:[109.38,-6.9],Batang:[109.72,-6.92],Semarang:[110.42,-6.99],Ungaran:[110.4,-7.14],Salatiga:[110.5,-7.33],Solo:[110.75,-7.55],Sragen:[111.0,-7.43],Ngawi:[111.45,-7.4],Kertosono:[112.1,-7.6],Mojokerto:[112.43,-7.47],Surabaya:[112.75,-7.25],Gempol:[112.68,-7.55],Pandaan:[112.7,-7.65],Malang:[112.63,-7.97],Pasuruan:[112.9,-7.64],Probolinggo:[113.2,-7.75],Denpasar:[115.17,-8.74],NusaDua:[115.22,-8.8],Belawan:[98.69,3.78],Medan:[98.67,3.59],Morawa:[98.8,3.52],Kualanamu:[98.88,3.64],TebingTinggi:[99.16,3.33],Balikpapan:[116.87,-1.24],Samarinda:[117.15,-0.5],Manado:[124.84,1.47],Bitung:[125.19,1.44],Makassar:[119.42,-5.14],Maros:[119.55,-5.07],Kebon:[106.78,-6.19],Pulogebang:[106.95,-6.2]};
+const C={Tomang:[106.8,-6.18],Pluit:[106.79,-6.12],Ulujami:[106.76,-6.24],PondokAren:[106.7,-6.27],Serpong:[106.66,-6.3],Kunciran:[106.66,-6.21],Cinere:[106.78,-6.34],Sentul:[106.85,-6.56],Yasmin:[106.77,-6.57],Cikunir:[106.97,-6.25],Jatiasih:[106.96,-6.3],Setu:[107.03,-6.36],Sadang:[107.43,-6.5],Krapyak:[110.37,-6.98],Banyumanik:[110.42,-7.07],Kartasura:[110.74,-7.56],Klaten:[110.6,-7.7],Prambanan:[110.49,-7.75],Merak:[105.99,-5.93],Serang:[106.15,-6.12],Tangerang:[106.63,-6.18],Jakarta:[106.85,-6.2],Cawang:[106.87,-6.24],Bandara:[106.66,-6.12],Bekasi:[107.0,-6.24],Cikarang:[107.17,-6.29],Karawang:[107.3,-6.33],Cikampek:[107.45,-6.42],Purwakarta:[107.44,-6.55],Padalarang:[107.48,-6.84],Bandung:[107.6,-6.92],Cileunyi:[107.75,-6.94],Bogor:[106.8,-6.6],Ciawi:[106.86,-6.66],Subang:[107.76,-6.5],Palimanan:[108.4,-6.71],Kanci:[108.62,-6.76],Pejagan:[108.85,-6.9],Pemalang:[109.38,-6.9],Batang:[109.72,-6.92],Semarang:[110.42,-6.99],Ungaran:[110.4,-7.14],Salatiga:[110.5,-7.33],Solo:[110.75,-7.55],Sragen:[111.0,-7.43],Ngawi:[111.45,-7.4],Kertosono:[112.1,-7.6],Mojokerto:[112.43,-7.47],Surabaya:[112.75,-7.25],Gempol:[112.68,-7.55],Pandaan:[112.7,-7.65],Malang:[112.63,-7.97],Pasuruan:[112.9,-7.64],Probolinggo:[113.2,-7.75],Denpasar:[115.17,-8.74],NusaDua:[115.22,-8.8],Belawan:[98.69,3.78],Medan:[98.67,3.59],Morawa:[98.8,3.52],Kualanamu:[98.88,3.64],TebingTinggi:[99.16,3.33],Balikpapan:[116.87,-1.24],Samarinda:[117.15,-0.5],Manado:[124.84,1.47],Bitung:[125.19,1.44],Makassar:[119.42,-5.14],Maros:[119.55,-5.07],Kebon:[106.78,-6.19],Pulogebang:[106.95,-6.2]};
 /* [id, region, name, cities, status L/P/M, speed, length km, opened, lanes per direction, pavement, last preservation, direction A, direction B] — illustrative */
-const RAW=[['belmera','Sumatera','Belmera',['Belawan','Medan','Morawa'],'L',82,43,1986,2,'Lentur (aspal)',2024,'Tanjung Morawa','Belawan'],
+const RAW=[['belmera','Sumatera','Belawan–Medan–Tj. Morawa (Belmera)',['Belawan','Medan','Morawa'],'L',82,43,1986,2,'Lentur (aspal)',2024,'Tanjung Morawa','Belawan'],
 ['mktt','Sumatera','Medan–Kualanamu–Tebing Tinggi',['Morawa','Kualanamu','TebingTinggi'],'L',88,62,2017,2,'Kaku (beton)',2025,'Tebing Tinggi','Medan'],
 ['jakci','Jabodetabek','Jakarta–Cikampek',['Cawang','Bekasi','Cikarang','Karawang','Cikampek'],'M',18,83,1988,4,'Kaku (beton)',2025,'Cikampek','Jakarta'],
+['mbz','Jabodetabek','Mohamed Bin Zayed (MBZ)',['Cikunir','Karawang'],'L',72,38,2019,2,'Kaku (beton)',2025,'Karawang Barat','Cikunir'],
 ['jago','Jabodetabek','Jagorawi',['Cawang','Bogor','Ciawi'],'L',74,59,1978,3,'Lentur (aspal)',2024,'Ciawi','Jakarta'],
-['jorr','Jabodetabek','JORR',['Tangerang','Kebon','Cawang','Pulogebang','Bekasi'],'P',32,64,1995,3,'Lentur (aspal)',2025,'Bekasi','Tangerang'],
+['jorr','Jabodetabek','JORR (Seksi E & W2S)',['Tangerang','Kebon','Cawang','Pulogebang','Bekasi'],'P',32,64,1995,3,'Lentur (aspal)',2025,'Bekasi','Tangerang'],
+['ctp','Jabodetabek','Cawang–Tomang–Pluit',['Cawang','Tomang','Pluit'],'P',36,24,1987,3,'Lentur (aspal)',2025,'Pluit','Cawang'],
+['ulpas','Jabodetabek','Ulujami–Pondok Aren–Serpong',['Ulujami','PondokAren','Serpong'],'L',68,7,2001,3,'Lentur (aspal)',2024,'Serpong','Ulujami'],
+['kju','Jabodetabek','Kebon Jeruk–Ulujami',['Kebon','Ulujami'],'P',44,8,2013,3,'Kaku (beton)',2024,'Ulujami','Kebon Jeruk'],
+['kunser','Jabodetabek','Kunciran–Serpong',['Kunciran','Serpong'],'L',72,11,2019,2,'Kaku (beton)',2024,'Serpong','Kunciran'],
+['kuncen','Jabodetabek','Kunciran–Cengkareng',['Kunciran','Bandara'],'L',76,14,2022,2,'Kaku (beton)',2025,'Cengkareng','Kunciran'],
+['sercin','Jabodetabek','Serpong–Cinere',['Serpong','Cinere'],'L',70,10,2021,2,'Kaku (beton)',2024,'Cinere','Serpong'],
+['borr','Jabodetabek','Bogor Ring Road',['Sentul','Yasmin'],'L',64,11,2009,2,'Lentur (aspal)',2023,'Yasmin','Sentul'],
 ['jaktang','Jabodetabek','Jakarta–Tangerang',['Kebon','Tangerang'],'L',66,33,1984,3,'Lentur (aspal)',2023,'Tangerang','Jakarta'],
-['sedyatmo','Jabodetabek','Prof. Sedyatmo',['Bandara','Kebon'],'L',71,14,1985,3,'Kaku (beton)',2024,'Jakarta','Bandara'],
+['sedyatmo','Jabodetabek','Prof. Dr. Ir. Sedyatmo',['Bandara','Kebon'],'L',71,14,1985,3,'Kaku (beton)',2024,'Jakarta','Bandara'],
 ['cipu','Jawa Barat','Cipularang',['Cikampek','Purwakarta','Padalarang'],'L',82,54,2005,2,'Kaku (beton)',2025,'Padalarang','Cikampek'],
 ['padal','Jawa Barat','Padaleunyi',['Padalarang','Bandung','Cileunyi'],'P',41,64,1991,3,'Lentur (aspal)',2024,'Cileunyi','Padalarang'],
-['cipali','Jawa Barat','Cikampek–Palimanan',['Cikampek','Subang','Palimanan'],'L',85,116,2015,2,'Kaku (beton)',2023,'Palimanan','Cikampek'],
+['japeks','Jawa Barat','Jakarta–Cikampek II Selatan',['Jatiasih','Setu','Sadang'],'L',80,62,2024,2,'Kaku (beton)',2025,'Sadang','Jatiasih'],
 ['palik','Jawa Barat','Palimanan–Kanci',['Palimanan','Kanci'],'P',45,26,1998,2,'Lentur (aspal)',2025,'Kanci','Palimanan'],
-['kanpem','Jawa Tengah','Kanci–Pemalang',['Kanci','Pejagan','Pemalang'],'L',80,93,2010,2,'Kaku (beton)',2024,'Pemalang','Kanci'],
 ['batsem','Jawa Tengah','Batang–Semarang',['Pemalang','Batang','Semarang'],'L',84,114,2018,2,'Kaku (beton)',2025,'Semarang','Pemalang'],
+['smabc','Jawa Tengah','Semarang Seksi A, B, C',['Krapyak','Semarang','Banyumanik'],'P',46,25,1983,2,'Lentur (aspal)',2024,'Banyumanik','Krapyak'],
 ['semsol','Jawa Tengah','Semarang–Solo',['Semarang','Ungaran','Salatiga','Solo'],'L',77,72,2011,2,'Kaku (beton)',2024,'Solo','Semarang'],
 ['solong','Jawa Tengah','Solo–Ngawi',['Solo','Sragen','Ngawi'],'L',90,90,2018,2,'Kaku (beton)',2025,'Ngawi','Solo'],
+['jogsol','DIY & Jawa Tengah','Solo–Yogyakarta (Kartasura–Prambanan)',['Kartasura','Klaten','Prambanan'],'L',82,42,2024,2,'Kaku (beton)',2025,'Prambanan','Kartasura'],
 ['ngker','Jawa Timur','Ngawi–Kertosono',['Ngawi','Kertosono'],'L',88,87,2018,2,'Kaku (beton)',2024,'Kertosono','Ngawi'],
 ['sumo','Jawa Timur','Surabaya–Mojokerto',['Kertosono','Mojokerto','Surabaya'],'L',79,76,2017,2,'Kaku (beton)',2023,'Surabaya','Kertosono'],
 ['surgem','Jawa Timur','Surabaya–Gempol',['Surabaya','Gempol'],'P',38,49,1986,3,'Lentur (aspal)',2025,'Gempol','Surabaya'],
-['pamal','Jawa Timur','Pandaan–Malang',['Gempol','Pandaan','Malang'],'L',76,52,2019,2,'Kaku (beton)',2025,'Malang','Gempol'],
-['gemprob','Jawa Timur','Gempol–Probolinggo',['Gempol','Pasuruan','Probolinggo'],'L',83,65,2018,2,'Kaku (beton)',2024,'Probolinggo','Gempol'],
-['bali','Bali','Bali Mandara',['Denpasar','NusaDua'],'L',70,10,2013,2,'Kaku (beton)',2025,'Nusa Dua','Ngurah Rai'],
+['gempan','Jawa Timur','Gempol–Pandaan',['Gempol','Pandaan'],'L',74,14,2015,2,'Kaku (beton)',2024,'Pandaan','Gempol'],
+['pamal','Jawa Timur','Pandaan–Malang',['Pandaan','Malang'],'L',76,38,2019,2,'Kaku (beton)',2025,'Malang','Gempol'],
+['gemprob','Jawa Timur','Gempol–Pasuruan',['Gempol','Pasuruan'],'L',83,34,2017,2,'Kaku (beton)',2024,'Pasuruan','Gempol'],
+['bali','Bali','Nusa Dua–Ngurah Rai–Benoa',['Denpasar','NusaDua'],'L',70,10,2013,2,'Kaku (beton)',2025,'Nusa Dua','Ngurah Rai'],
 ['balsam','Kalimantan','Balikpapan–Samarinda',['Balikpapan','Samarinda'],'L',86,97,2019,2,'Kaku (beton)',2024,'Samarinda','Balikpapan'],
-['manbit','Sulawesi','Manado–Bitung',['Manado','Bitung'],'L',84,39,2020,2,'Kaku (beton)',2025,'Bitung','Manado'],
-['mks','Sulawesi','Makassar Seksi IV',['Makassar','Maros'],'L',62,11,2008,2,'Lentur (aspal)',2023,'Bandara','Makassar']];
+['manbit','Sulawesi','Manado–Bitung',['Manado','Bitung'],'L',84,39,2020,2,'Kaku (beton)',2025,'Bitung','Manado']];
 const SC={L:'#27D89A',P:'#FFC928',M:'#FF6473'},SN={L:'Lancar',P:'Padat',M:'Gangguan'},SB={L:['#14532d','#bbf7d0'],P:['#4a3a0a','#fde68a'],M:['#7f1d1d','#fecaca']};
 /* events from the control room (illustrative) */
 const INC=[{r:'jakci',km:47.15,arah:'A',jenis:'Kecelakaan',ket:'Lajur 3 dan 4 ditutup sementara',lajur:'Lajur 3 dan 4 ditutup sementara',t:'14.05',est:'16.00',alt:'keluar GT Cikarang Barat lalu lewat jalur arteri',st:'Ditangani'}];
@@ -63,7 +72,7 @@ function assets(r){if(AS[r.id])return AS[r.id];const rn=rng(r.id),n=Math.max(4,M
  const inc=INC.find(x=>x.r===r.id);
  A.vms=r.id==='jakci'?[{km:31.5,arah:'A',m:'ANTREAN KM 42-47\nALTERNATIF: GT CIKARANG BARAT'},{km:44,arah:'A',m:'KECELAKAAN KM 47\nLAJUR 3-4 DITUTUP\nKURANGI KECEPATAN'},{km:60,arah:'B',m:'HATI-HATI\nCONTRAFLOW KM 55-48'}]:[{km:+(r.len*.3).toFixed(1),arah:'A',m:r.s==='P'?'LALU LINTAS PADAT\nJAGA JARAK AMAN':'PATUHI BATAS KECEPATAN\nJAGA JARAK AMAN'},{km:+(r.len*.75).toFixed(1),arah:'B',m:'ISTIRAHAT JIKA LELAH\nREST AREA TERDEKAT'}];
  for(let k=10;k<r.len;k+=25)A.sen.push({km:k,on:true});
- if(['cipu','jakci','cipali','batsem','surgem'].includes(r.id))A.wim.push({km:r.id==='cipu'?42:+(r.len*.6).toFixed(1)});
+ if(['cipu','jakci','japeks','batsem','surgem'].includes(r.id))A.wim.push({km:r.id==='cipu'?42:+(r.len*.6).toFixed(1)});
  return AS[r.id]=A}
 const camOn=r=>{const a=assets(r).cam;return[a.filter(c=>c.on).length,a.length]};
 const fmtKm=k=>{const w=Math.floor(k),m=Math.round((k-w)*1000);return w+'+'+String(m).padStart(3,'0')};
@@ -167,7 +176,7 @@ function rPan(){const r=cur(),p=$('#oPan');if(!r){p.innerHTML='';return}const A=
   b+=`<div class="o-sub">Aktivitas hari ini</div><div class="o-act">${L.map(x=>`<div class="ck" data-km="${x[5]}"><b>${x[0]}</b><span>${esc(x[1])}</span><span class="o-pill" style="background:${x[3]};color:${x[4]}">${x[2]}</span></div>`).join('')||'<p class="o-ft">Tidak ada aktivitas tercatat hari ini.</p>'}</div><p class="o-note">Data dibaca dari ${OPS}. Tim komunikasi tidak mengubah status di sini.</p>`}
  else if(S.tab==='dev'){const c=camOn(r);b+=`<div class="o-sub">Perangkat di ruas</div>${[['CCTV',c[0]+'/'+c[1]+' online',A.cam.filter(x=>x.ai).length+' dengan AI','cam'],['VMS',A.vms.length+' unit','semua aktif','vms'],['Sensor lalu lintas',A.sen.length+' unit','radar · online','sen'],['WIM (timbangan)',A.wim.length?A.wim.length+' titik':'—',A.wim.length?'KM '+A.wim.map(x=>x.km).join(', '):'belum ada','wim'],['Gerbang tol',A.gt.length,'','gt'],['Rest area',A.ra.length,'','ra']].map(x=>`<div class="o-dev"><span>${x[0]}</span><b>${x[1]}</b><em>${x[2]}</em></div>`).join('')}
   <div class="o-sub">CCTV <div class="r"><span class="o-chip" data-show="cam">tampilkan di peta</span></div></div><div class="o-act">${A.cam.map(x=>`<div class="ck" data-cam2="${x.id}"><b>KM</b><span>${fmtKm(x.km)}${x.ai?' · AI':''}</span><span class="o-pill" style="background:${x.on?'#14532d':'#334155'};color:${x.on?'#bbf7d0':'#cbd5e1'}">${x.on?'online':'offline'}</span></div>`).join('')}</div>`}
- else{b+=`<div class="o-sub">Info teknis ruas <span style="color:#8fa6c4;font-weight:500">(contoh)</span></div><div class="o-tech">${[['Panjang',r.len+' km'],['Lajur',`2×${r.lj} lajur`],['Lebar lajur','3,6 m'],['Bahu luar','3,0 m'],['Mulai beroperasi',r.yr],['Preservasi terakhir',r.prs],['Perkerasan',r.pv],['Kecepatan rencana',(r.lj>2?100:120)+' km/j'],['Gerbang tol',A.gt.length+' GT'],['Rest area',A.ra.length+' RA']].map(x=>`<div><small>${x[0]}</small><b>${esc(String(x[1]))}</b></div>`).join('')}</div><p class="o-note">Nilai teknis di mockup ini adalah contoh. Pada versi produksi diambil dari data aset ruas.</p>`}
+ else{b+=`<div class="o-sub">Info teknis ruas <span style="color:#8fa6c4;font-weight:500">(contoh)</span></div><div class="o-tech">${[...(window.JMPGN&&window.JMPGN(r.n)?[['Pengelola',window.JMPGN(r.n)]]:[]),['Panjang',r.len+' km'],['Lajur',`2×${r.lj} lajur`],['Lebar lajur','3,6 m'],['Bahu luar','3,0 m'],['Mulai beroperasi',r.yr],['Preservasi terakhir',r.prs],['Perkerasan',r.pv],['Kecepatan rencana',(r.lj>2?100:120)+' km/j'],['Gerbang tol',A.gt.length+' GT'],['Rest area',A.ra.length+' RA']].map(x=>`<div><small>${x[0]}</small><b>${esc(String(x[1]))}</b></div>`).join('')}</div><p class="o-note">Nilai teknis di mockup ini adalah contoh. Pada versi produksi diambil dari data aset ruas.</p>`}
  const ai=inc[0]||wk[0];
  const cc=ai?(hasPost(r)&&inc[0]?`<div class="o-cc done"><b style="color:#27D89A">✓</b><span>Draf info ${esc(inc[0].jenis.toLowerCase())} KM ${Math.round(inc[0].km)} ada di Multichannel</span><button class="o-btn" id="oPost" style="margin-left:auto">Buka →</button></div>`:`<div class="o-cc"><b style="color:${inc.length?'#FF6473':'#FFC928'}">${inc.length?'!':'⚒'}</b><span>${inc.length?`${esc(inc[0].jenis)} KM ${Math.round(inc[0].km)} belum ada info publik`:`${esc(wk[0].jenis)} KM ${wk[0].km} · siapkan info`}</span><button class="o-btn y" id="oPost" style="margin-left:auto">Buat post →</button></div>`):'';
  p.innerHTML=`<div class="ph"><h3>${esc(r.n)}</h3><span class="o-pill" style="background:${SB[st][0]};color:${SB[st][1]}">${SN[st]}</span><div class="nv2"><span class="o-chip" data-nav="-1" title="Ruas sebelumnya">‹</span><span class="o-chip" data-nav="1" title="Ruas berikutnya">›</span></div></div>
@@ -220,7 +229,7 @@ function bind(){svg=$('#oMap');ov=$('#oOv');
  $('#oF').innerHTML=[['all','Semua'],['M','Gangguan'],['P','Padat'],['wrk','Pekerjaan']].map(f=>`<span class="o-chip ${S.f===f[0]?'on':''}" data-f="${f[0]}">${f[1]}</span>`).join('');
  $$('#oF .o-chip').forEach(c=>c.onclick=()=>{S.f=c.dataset.f;$$('#oF .o-chip').forEach(x=>x.classList.toggle('on',x===c));rList()});
  $('#oBack').onclick=()=>window.ICCshow('dash');
- $('#oFt').textContent='Daftar ruas ilustratif · data mengikuti '+OPS;
+ $('#oFt').textContent='Daftar ruas resmi operator · kondisi lalu lintas ilustratif · data mengikuti '+OPS;
  window.addEventListener('resize',()=>{if($('#opv').hidden||!S.vb)return;const c=[S.vb[0]+S.vb[2]/2,S.vb[1]+S.vb[3]/2],w0=S.vb[2];size();S.vb=[c[0]-w0/2,c[1]-w0*H/W/2,w0,w0*H/W];setVB()});
  // gentle live refresh while the page is open
  setInterval(()=>{if($('#opv').hidden)return;$('#oSync').textContent='Tersinkron '+OPS+' · '+clock()+' WIB';R.forEach(r=>{if(r.id==='jakci')return;const d=(Math.random()-.5)*4;r.v=Math.max(r.s==='P'?25:55,Math.min(r.s==='P'?48:96,Math.round(r.v+d)))});rK();rList()},6000);
@@ -229,7 +238,7 @@ const PBlog=(a,d)=>typeof window.PBaudit==='function'&&window.PBaudit(a,d);
 window.OPrender=()=>{if(!built)bind();$('#oSync').textContent='Tersinkron '+OPS+' · '+clock()+' WIB';requestAnimationFrame(()=>{size();if(!S.vb)fitAll(false);pick(S.rid)})};
 window.OPopen=(id,km)=>{window.ICCshow('op');setTimeout(()=>pick(id,km!=null?{km}:{}),60)};
 /* entry points from the main dashboard */
-const MK={jakci:'jakci',jago:'jago',jorr:'jorr',cipu:'cipu',cipali:'cipali',palik:'palik',smgsolo:'semsol',solong:'solong',ngsby:'ngker',bali:'bali',medan:'belmera',kual:'mktt',balsam:'balsam',manbit:'manbit',mks:'mks',mlg:'pamal',sbyprob:'gemprob',pant:'kanpem',merak:'jaktang'};
+const MK={jakci:'jakci',jago:'jago',jorr:'jorr',cipu:'cipu',palik:'palik',smgsolo:'semsol',solong:'solong',ngsby:'ngker',bali:'bali',medan:'belmera',kual:'mktt',balsam:'balsam',manbit:'manbit',mlg:'pamal',sbyprob:'gemprob',pant:'batsem',merak:'jaktang'};
 window.OPfromMap=k=>window.OPopen(MK[k]||null);
 {const h=$('#imap')?.closest('.card')?.querySelector('.ch .r');if(h&&!h.querySelector('.o-open')){const b=document.createElement('span');b.className='o-chip o-open';b.textContent='Buka peta detail →';b.style.marginLeft='8px';b.onclick=()=>window.ICCshow('op');h.appendChild(b)}}
 }

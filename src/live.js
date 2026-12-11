@@ -8,7 +8,7 @@ const CH={X:['X','#111'],IG:['IG','linear-gradient(135deg,#f5c529,#3767d0)'],FB:
 const LAB={Keluhan:'k',Pertanyaan:'q',Apresiasi:'a'};
 const POOL=[
  {pf:'X',u:'@andra_demo',rd:'jakci',f:.55,ruas:'Japek · KM 47',kat:'Info lalu lintas',type:'Pertanyaan',sent:'neu',x:'KM 47 arah Cikampek sudah dibuka lagi belum lajurnya? Mau berangkat sekarang.'},
- {pf:'IG',u:'@nadia.demo',rd:'cipali',f:.2,ruas:'Cipali · GT Cikopo',kat:'Antrean gerbang',type:'Keluhan',sent:'neg',x:'Antrean GT Cikopo panjang banget, gardu yang buka cuma sedikit.'},
+ {pf:'IG',u:'@nadia.demo',rd:'jakci',f:.92,ruas:'Japek · GT Cikampek Utama',kat:'Antrean gerbang',type:'Keluhan',sent:'neg',x:'Antrean GT Cikampek Utama panjang banget, gardu yang buka cuma sedikit.'},
  {pf:'TT',u:'@mudik_demo',rd:'palik',f:.5,ruas:'Palikanci · KM 200',kat:'Info lalu lintas',type:'Pertanyaan',sent:'neu',x:'Pekerjaan jalan di Palikanci sampai jam berapa ya? Lajur kanan ditutup.'},
  {pf:'X',u:'@bayu_demo',rd:'jago',f:.6,ruas:'Jagorawi · KM 30',kat:'Penerangan jalan',type:'Keluhan',sent:'neg',x:'Lampu jalan KM 30 arah Bogor mati lagi, gelap banget malam ini.'},
  {pf:'FB',u:'Rahmat (demo)',rd:'cipu',f:.7,ruas:'Cipularang · KM 92',kat:'Kerusakan jalan / klaim',type:'Keluhan',sent:'neg',x:'Ada lubang cukup dalam di KM 92 arah Bandung, hati-hati.'},
@@ -16,9 +16,16 @@ const POOL=[
  {pf:'X',u:'@ojol_demo',rd:'jorr',f:.5,ruas:'JORR · Pondok Indah',kat:'Info lalu lintas',type:'Keluhan',sent:'neg',x:'JORR arah Pondok Indah padat merayap sejak 30 menit, ada apa?'},
  {pf:'TH',u:'@sinta_demo',rd:'smgsolo',f:.4,ruas:'Semarang–Solo · KM 450',kat:'Transaksi / saldo',type:'Keluhan',sent:'neg',x:'Saldo kartu kepotong dua kali di gerbang Salatiga.'},
  {pf:'TT',u:'@roadtrip_demo2',rd:'ngsby',f:.3,ruas:'Ngawi–Kertosono · KM 600',kat:'Info lalu lintas',type:'Pertanyaan',sent:'neu',x:'Kalau malam di tol Ngawi–Kertosono ada patroli ga ya? Mau lewat jam 1.'},
- {pf:'X',u:'@fajar_demo',rd:'merak',f:.5,ruas:'Tangerang–Merak · KM 60',kat:'Kendaraan mogok',type:'Keluhan',sent:'neg',x:'Truk mogok di bahu jalan KM 60 arah Merak, belum ada petugas.'},
+ {pf:'X',u:'@fajar_demo',rd:'merak',f:.85,ruas:'Jakarta–Tangerang · KM 18',kat:'Kendaraan mogok',type:'Keluhan',sent:'neg',x:'Truk mogok di bahu jalan KM 18 arah Tangerang, belum ada petugas.'},
  {pf:'IG',u:'@lala.demo',rd:'balsam',f:.5,ruas:'Balikpapan–Samarinda',kat:'Fasilitas rest area',type:'Pertanyaan',sent:'neu',x:'Di tol Balsam sudah ada SPBU belum ya di rest area-nya?'},
- {pf:'FB',u:'Dewi (demo)',rd:'medan',f:.4,ruas:'Belmera · GT Tanjung Mulia',kat:'Antrean gerbang',type:'Apresiasi',sent:'pos',x:'Gerbang Tanjung Mulia sekarang cepat, tidak antre lagi. Mantap!'}];
+ {pf:'FB',u:'Dewi (demo)',rd:'medan',f:.4,ruas:'Belmera · GT Tanjung Mulia',kat:'Antrean gerbang',type:'Apresiasi',sent:'pos',x:'Gerbang Tanjung Mulia sekarang cepat, tidak antre lagi. Mantap!'},
+ {pf:'X',u:'@rizky_demo',rd:'solong',f:.5,ruas:'Solo–Ngawi · KM 538',kat:'Kerusakan jalan / klaim',type:'Keluhan',sent:'neg',x:'Sambungan jembatan di KM 538 Solo–Ngawi bikin mobil terbanting, tolong dicek.'},
+ {pf:'IG',u:'@malang.trip',rd:'mlg',f:.6,ruas:'Pandaan–Malang · GT Singosari',kat:'Antrean gerbang',type:'Pertanyaan',sent:'neu',x:'GT Singosari arah Malang antre, ada gardu tambahan nggak?'},
+ {pf:'TT',u:'@pasuruan_demo',rd:'sbyprob',f:.75,ruas:'Gempol–Pasuruan · KM 790',kat:'Penerangan jalan',type:'Keluhan',sent:'neg',x:'PJU di Gempol–Pasuruan KM 790 mati beberapa titik, gelap.'},
+ {pf:'FB',u:'Andi (demo)',rd:'kual',f:.5,ruas:'Kualanamu–Tebing Tinggi · KM 40',kat:'Info lalu lintas',type:'Pertanyaan',sent:'neu',x:'Ke Tebing Tinggi lewat tol Kualanamu lancar nggak sore ini?'},
+ {pf:'IG',u:'@bali.demo',rd:'bali',f:.5,ruas:'Nusa Dua–Benoa · GT Ngurah Rai',kat:'Transaksi / saldo',type:'Keluhan',sent:'neg',x:'Kartu ditolak di GT Ngurah Rai padahal saldo cukup.'},
+ {pf:'X',u:'@bitung_demo',rd:'manbit',f:.5,ruas:'Manado–Bitung · KM 25',kat:'Fasilitas rest area',type:'Pertanyaan',sent:'neu',x:'Tol Manado–Bitung sudah ada rest area belum ya?'},
+ {pf:'TH',u:'@surabaya_demo',rd:'ngsby',f:.85,ruas:'Surabaya–Mojokerto · GT Waru',kat:'Antrean gerbang',type:'Apresiasi',sent:'pos',x:'GT Waru pagi ini lancar, petugasnya sigap. Terima kasih!'}];
 let i=0,on=true,timer=null,n=0;const MAX=60;
 const lay=document.createElement('div');lay.className='lv-lay';box.appendChild(lay);const NS='http://www.w3.org/2000/svg',G=document.createElementNS(NS,'g');G.setAttribute('class','lv-g');svg.appendChild(G);
 /* toggle chip in the map header */

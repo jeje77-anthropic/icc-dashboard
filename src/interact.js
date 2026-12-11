@@ -135,7 +135,7 @@ const AD=[
  {id:'CC-261208-0036',ch:'TT',isi:'Kapan contraflow Japek dibuka?',kat:'Info operasional',lok:'Japek',s:'d',sla:9,t:'13:31'},
  {id:'CC-261208-0035',ch:'☎',isi:'Tarif terbaru ruas Cipularang.',kat:'Tarif',lok:'Cipularang',s:'d',sla:4,t:'13:22'},
  {id:'CC-261208-0034',ch:'WA',isi:'Lubang jalan KM 62 arah Jakarta.',kat:'Kerusakan jalan',lok:'Japek KM 62',s:'w',sla:35,t:'13:57',u:'Unit Pemeliharaan Jalan'},
- {id:'CC-261208-0033',ch:'X',isi:'Lampu PJU mati KM 120 Cipali.',kat:'Fasilitas jalan',lok:'Cipali KM 120',s:'w',sla:48,t:'13:44',u:'Unit Pemeliharaan Jalan'},
+ {id:'CC-261208-0033',ch:'X',isi:'Lampu PJU mati KM 20 Japek II Selatan.',kat:'Fasilitas jalan',lok:'Japek II Selatan KM 20',s:'w',sla:48,t:'13:44',u:'Unit Pemeliharaan Jalan'},
  {id:'CC-261208-0032',ch:'IG',isi:'Saldo terpotong dua kali di GT Cikunir.',kat:'Transaksi',lok:'GT Cikunir',s:'w',sla:26,t:'14:06',u:'Unit Transaksi & Gerbang Tol'},
  {id:'CC-261208-0031',ch:'☎',isi:'Mobil derek lama datang di KM 71.',kat:'Layanan derek',lok:'Japek KM 71',s:'p',sla:9,t:'14:23'},
  {id:'CC-261208-0030',ch:'f',isi:'Rest area KM 88 kotor, sampah menumpuk.',kat:'Rest area',lok:'Rest Area KM 88',s:'p',sla:11,t:'14:21'},

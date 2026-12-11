@@ -21,7 +21,7 @@ const PL={ig:{n:'Instagram',c:'#E1306C',a:'IG'},x:{n:'X',c:'#E8EEF7',a:'X',f:'#0
 const PW={ig:24,x:28,th:8,tt:16,fb:14,yt:10};
 const SE={pos:['Positif','#27D89A'],neu:['Netral','#FFC928'],neg:['Negatif','#FF6473'],irr:['Tidak relevan','#64748b']};
 const CAT={pres:'Preservasi & pemeliharaan jalan',mac:'Kemacetan lalu lintas',tar:'Tarif & transaksi tol',ra:'Rest area',kes:'Keselamatan jalan',gt:'Layanan gerbang tol',inf:'Pembangunan infrastruktur',cs:'Layanan pelanggan',rep:'Reputasi korporat',apr:'Apresiasi umum',oth:'Lainnya'};
-const RUAS=['Japek','Jagorawi','Cipularang','Cipali','Palikanci','Semarang–Solo','Solo–Ngawi','JORR','Surabaya–Gempol','Bali Mandara'];
+const RUAS=['Japek', 'Japek II Selatan', 'MBZ', 'Jagorawi', 'JORR', 'Cawang–Tomang–Pluit', 'Jakarta–Tangerang', 'Sedyatmo', 'Ulujami–Serpong', 'Kebon Jeruk–Ulujami', 'Kunciran–Serpong', 'Kunciran–Cengkareng', 'Serpong–Cinere', 'Bogor Ring Road', 'Cipularang', 'Padaleunyi', 'Palikanci', 'Batang–Semarang', 'Semarang ABC', 'Semarang–Solo', 'Solo–Ngawi', 'Ngawi–Kertosono', 'Surabaya–Mojokerto', 'Surabaya–Gempol', 'Gempol–Pasuruan', 'Gempol–Pandaan', 'Pandaan–Malang', 'Solo–Jogja', 'Nusa Dua–Benoa', 'Belmera', 'Kualanamu–Tebing Tinggi', 'Balikpapan–Samarinda', 'Manado–Bitung'];
 const GTS=['GT Bekasi Timur','GT Cikatama','GT Cikunir','GT Halim','GT Cikampek Utama','GT Kalihurip'];
 const RAS=['Rest Area KM 57','Rest Area KM 88','Rest Area KM 62','Rest Area KM 207'];
 const ico=p=>`<span class="s-ico" style="background:${PL[p].c};color:${PL[p].f||'#fff'}">${PL[p].a}</span>`;

@@ -46,7 +46,7 @@ const CL=[
  {id:'K5',n:'Preservasi Tol Palikanci',ruas:'Palikanci',h0:70,h1:20,fr:'Informatif',a:[
   ['neu','Preservasi Tol Palikanci Berlangsung Malam Hari, Ini Jadwalnya','Pekerjaan preservasi di KM 188 dilakukan pukul 21.00–04.00 WIB dengan penutupan satu lajur.',1,null],
   ['pos','Pekerjaan Malam di Palikanci Dinilai Minim Ganggu Lalu Lintas','Pengguna jalan menilai jadwal malam hari mengurangi dampak kemacetan.',0,null]]},
- {id:'K6',n:'Kemacetan berulang koridor Cikampek',ruas:'Cipali',h0:160,h1:30,fr:'Kritis / opini',a:[
+ {id:'K6',n:'Kemacetan berulang koridor Cikampek',ruas:'Japek',h0:160,h1:30,fr:'Kritis / opini',a:[
   ['neg','Pengamat Transportasi Soroti Kemacetan Berulang di Tol Cikampek','Kemacetan saat akhir pekan dinilai belum tertangani optimal meski tarif terus disesuaikan.',0,null],
   ['neg','Opini: Bayar Tol, Kenapa Masih Macet?','Kolom opini mempertanyakan standar pelayanan minimal jalan tol pada jam sibuk.',0,null],
   ['neu',BRAND+' Paparkan Rencana Penambahan Lajur di Koridor Cikampek','Operator menyampaikan rencana penambahan kapasitas jalan sebagai solusi jangka menengah.',1,null]]},
@@ -66,7 +66,7 @@ const BG=[
  ['pos','Rest Area di Tol {r} Dipercantik','Renovasi fasilitas dilakukan untuk meningkatkan kenyamanan pengguna.',1],
  ['neu','Truk ODOL Masih Ditemukan di Tol {r}, Operator Gelar Razia Gabungan','Razia gabungan digelar untuk menekan risiko kecelakaan akibat kendaraan kelebihan muatan.',1],
  ['pos','Survei Internal: Kepuasan Pengguna Tol {r} Meningkat','Aspek kebersihan dan kecepatan transaksi mendapat penilaian tertinggi.',1]];
-const RU=['Japek','Jagorawi','Cipularang','Cipali','Palikanci','Semarang–Solo','Solo–Ngawi','JORR','Surabaya–Gempol','Bali Mandara'];
+const RU=['Japek', 'Japek II Selatan', 'MBZ', 'Jagorawi', 'JORR', 'Cawang–Tomang–Pluit', 'Jakarta–Tangerang', 'Sedyatmo', 'Ulujami–Serpong', 'Kebon Jeruk–Ulujami', 'Kunciran–Serpong', 'Kunciran–Cengkareng', 'Serpong–Cinere', 'Bogor Ring Road', 'Cipularang', 'Padaleunyi', 'Palikanci', 'Batang–Semarang', 'Semarang ABC', 'Semarang–Solo', 'Solo–Ngawi', 'Ngawi–Kertosono', 'Surabaya–Mojokerto', 'Surabaya–Gempol', 'Gempol–Pasuruan', 'Gempol–Pandaan', 'Pandaan–Malang', 'Solo–Jogja', 'Nusa Dua–Benoa', 'Belmera', 'Kualanamu–Tebing Tinggi', 'Balikpapan–Samarinda', 'Manado–Bitung'];
 
 const A=[];let aid=0;
 const mkA=(o,tn,h,lead,off,claim,cl,ruas,ts,fr)=>{const reach=Math.round(o[2]*(.25+rnd()*.9));A.push({id:'MD-'+String(++aid).padStart(4,'0'),o:o[0],t:o[1],ts,h,lead,tone:tn,off:!!off,claim,cl,ruas,reach,fr,src:off?[VP]:[],st:'Baru'})};
