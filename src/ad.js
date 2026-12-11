@@ -147,7 +147,7 @@ function det(){
    <label class="ad-full">Catatan untuk unit<textarea id="aNt">Mohon ditindaklanjuti: ${esc(r.kat.toLowerCase())} di ${esc(r.ruas)}. Kronologi${r.tick?' dan tiket':''} terlampir.</textarea></label>
    <div class="ad-ai">✦ Saran AI: kategori <b>${esc(r.kat)}</b> di <b>${esc(String(r.ruas).split(' · ')[0])}</b> biasanya ditangani <b>${esc(sugg)}</b>.${JD&&JD.why?` Jenis masalah: ${esc(JD.why)}.`:''}${JD&&JD.office?` Kantor ruas: ${esc(JD.office)}.`:''}</div>
    <label class="ad-ck"><input type="checkbox" id="aKb" checked> Kabari pelapor otomatis lewat ${esc(CH[r.ch][0])} bahwa aduannya sudah didisposisi</label><div class="ad-pv" id="aKbPv"></div>
-   <div class="ad-bt"><button class="s-btn sm y" id="aDisp">Kirim disposisi</button></div>`}</div>
+   <div class="ad-bt"><button class="s-btn sm y" id="aDisp">Kirim disposisi</button><p class="ad-why">Simulasi: unit membalas ±8 detik, pengingat otomatis ±20 detik, laporan penyelesaian ±35 detik setelah disposisi.</p></div>`}</div>
   <div class="ad-box es"><h4>⚑ Eskalasi ke pimpinan</h4>
    ${r.escTo?`<p class="ad-why" style="color:#cfc4ff;margin-bottom:8px">Sudah dieskalasi ke <b>${esc(r.escTo)}</b>. Menunggu keputusan.</p>`:''}
    ${done?'<p class="ad-why">Aduan sudah selesai.</p>':`<div class="ad-lv" id="aLv">${LEVELS.map((l,j)=>`<span class="${(r.escTo?l===r.escTo:j===0)?'on':''}">${l}</span>`).join('')}</div>
@@ -169,7 +169,7 @@ function det(){
  $$('#aLv span').forEach(e=>e.onclick=()=>$$('#aLv span').forEach(x=>x.classList.toggle('on',x===e)));
  $('#aDisp')?.addEventListener('click',()=>{const to=$('#aTo').value,sf=$('#aSf .on').textContent,bt=$('#aBt').value;
   if(r.disp.some(d=>d.to===to&&d.st!=='selesai'))return ICC.toast('Aduan ini sudah didisposisi ke '+esc(to),'o');
-  const jm=/3 jam/.test(bt)?3:24*(parseInt(bt)||1);r.disp.push({to,st:'belum',batas:'batas '+bt,at:Date.now(),due:Date.now()+jm*3600e3});r.log.push({t:clock(),x:'Didisposisi ke '+to+' · '+sf.toLowerCase()+' · batas '+bt,k:'p'});
+  const jm=/3 jam/.test(bt)?3:24*(parseInt(bt)||1);r.disp.push({to,st:'belum',batas:'batas '+bt,at:Date.now(),due:Date.now()+jm*3600e3});r.log.push({t:clock(),x:'Didisposisi ke '+to+' · '+sf.toLowerCase()+' · batas '+bt,k:'p'});r.log.push({t:clock(),x:'🔔 Pemberitahuan disposisi terkirim ke '+unS(to)+' (WA & email petugas unit · simulasi). Pengingat otomatis terjadwal saat sisa waktu 25% dan saat tenggat lewat.',k:'b'});
   if(r.cv)r.cv.disp=r.disp;audit('Disposisi',r.id+' → '+to);const kb=$('#aKb')&&$('#aKb').checked;if(kb)notify(r,dispMsg(r,to),'Kabar disposisi');window.BEaksi&&BEaksi(r,'disposisi',{ke:to,sifat:sf,batas:bt,catatan:($('#aNt')||{}).value||'',kabari:!!kb,teks:kb?dispMsg(r,to):undefined});ICC.toast('Disposisi terkirim ke '+esc(to)+(kb?' · pelapor sudah dikabari':''));window.CVrefresh&&window.CVrefresh();det()});
  const kpv=()=>{const p=$('#aKbPv');if(p)p.textContent=$('#aKb').checked?'“'+dispMsg(r,$('#aTo').value)+'”':''};$('#aTo')?.addEventListener('change',kpv);$('#aKb')?.addEventListener('change',kpv);kpv();
  $$('[data-rp]').forEach(b=>b.onclick=()=>{repOpen=+b.dataset.rp;det()});$('#aRepC')?.addEventListener('click',()=>{repOpen=-1;det()});
@@ -187,6 +187,19 @@ function bind(){built=true;bindF();$('#aRst')&&($('#aRst').onclick=()=>{if(confi
  nv&&nv.addEventListener('click',()=>{if(curId){history.pushState({ad:null},'');showList()}})}
 window.ADrender=()=>{if(!built)bind();list();const id=history.state&&history.state.ad;if(id&&find(id))openDet(id);else showList()};
 window.ADrefresh=()=>{const v=$('#adv');if(v&&!v.hidden&&built){if(!$('#adList').hidden)list();else if(curId)det()}else window.ADmini&&window.ADmini()};
+/* Simulasi unit/anak usaha: konfirmasi, pengingat otomatis, lalu laporan penyelesaian (waktu dipercepat untuk demo). */
+const SIMREP={'Penerangan jalan / PJU':'Lampu PJU di lokasi sudah diganti dan menyala normal kembali.','Perangkat CCTV / ITS':'Perangkat CCTV sudah diperbaiki dan kembali menayangkan gambar normal.','Fasilitas rest area':'Fasilitas di rest area sudah diperbaiki dan dapat digunakan kembali.','Transaksi / saldo':'Transaksi sudah dicek; selisih saldo dikembalikan ke kartu pelapor dalam 3 hari kerja.','Kondisi jalan':'Kerusakan jalan di lokasi sudah ditambal sementara; perbaikan permanen dijadwalkan.'};
+const SIM={ack:8e3,rem:20e3,rep:35e3};
+const simTick=()=>{const now=Date.now();let ch=false;
+ all().forEach(r=>(r.disp||[]).forEach(d=>{if(!d.at||d.st==='selesai')return;const by=unS(d.to),lg=(x,k)=>{r.log.push({t:clock(),x,k});ch=true};
+  if(!d.ack&&now-d.at>SIM.ack){d.ack=clock();lg('💬 Balasan '+by+': "Diterima, tiket '+tkOf(r)+' sedang kami tindak lanjuti di lokasi."','y')}
+  if(!d.rem&&now-d.at>SIM.rem){d.rem=clock();lg('⏰ Pengingat otomatis dikirim ke '+by+' · '+ADtenggat(d),'p')}
+  if(now-d.at>SIM.rep){const x=SIMREP[r.kat]||repDef(r);d.st='selesai';d.rep=x;d.repAt=clock();d.sim=1;
+   window.BEaksi&&BEaksi(r,'laporan_unit',{ke:d.to,laporan:x});lg('Laporan penyelesaian dari '+d.to+': '+x,'g');audit('Laporan unit',r.id+' ← '+d.to+' (simulasi)');
+   ICC.toast('📄 '+esc(by)+' mengirim laporan penyelesaian untuk '+esc(tkOf(r))+' · draf kabar penyelesaian siap','g')}
+  if(ch&&r.cv){r.cv.disp=r.disp;r.cv.log=r.log}}));
+ if(ch){window.CVrefresh&&window.CVrefresh();window.ADrefresh&&window.ADrefresh()}};
+setInterval(simTick,3000);
 window.ADopen=id=>{window.ICCshow('ad');if(find(id))openDet(id,true)};
 
 /* Command Center card "Aduan & Pertanyaan Terbaru" now reads the same data as this page */
