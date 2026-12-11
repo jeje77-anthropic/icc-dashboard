@@ -52,7 +52,7 @@ const card=o=>{const old=live.find(c=>c.o===o);if(old){old.el.classList.add('lv-
  const el=document.createElement('div');el.className='lv-pop';const c=CH[o.pf]||CH.X;
  el.innerHTML=`<div class="lv-h"><span class="lv-ch" style="background:${c[1]}">${c[0]}</span><b>${esc(o.u)}</b><span class="lab ${LAB[o.type]}">${o.type}</span><button class="lv-x" title="Tutup">×</button></div>
  <div class="lv-r">📍 ${esc(o.ruas)} · ${esc(o.kat)}</div><p>${esc(o.x)}</p>
- <div class="lv-b">${o.t?`<button data-a="cv">Balas di Percakapan Medsos</button><button data-a="ad">Lihat di Aduan</button>`:'<span>Apresiasi · tidak perlu tindak lanjut</span>'}</div>`;
+ <div class="lv-b">${o.t?`<button data-a="cv">Balas di Percakapan Medsos</button><button data-a="ad">🎫 Tiket ${esc(o.t.tick||o.t.id)} · Disposisi</button>`:'<span>Apresiasi · tidak perlu tindak lanjut</span>'}</div>`;
  lay.append(el);const rec={o,el};live.push(rec);run();
  const kill=()=>{el.classList.add('lv-out');setTimeout(()=>{el.remove();const k=live.indexOf(rec);if(k>-1)live.splice(k,1)},400)};
  let tm=setTimeout(kill,9000);el.onmouseenter=()=>clearTimeout(tm);el.onmouseleave=()=>{tm=setTimeout(kill,3000)};
@@ -60,7 +60,7 @@ const card=o=>{const old=live.find(c=>c.o===o);if(old){old.el.classList.add('lv-
  el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{kill();b.dataset.a==='cv'?window.CVopen(o.t.id):window.ADopen(o.t.id)})};
 const pop=()=>{if(!on)return;if(n>=MAX){on=false;chip.classList.remove('on');chip.lastChild.textContent='Live aduan (selesai demo)';return}
  const base=POOL[i%POOL.length];i++;n++;const o=Object.assign({},base);if(i>POOL.length)o.u=o.u.replace('demo','demo'+Math.ceil(i/POOL.length));
- const isA=o.type!=='Apresiasi';if(isA&&window.CVnew)o.t=window.CVnew(o);
+ const isA=o.type!=='Apresiasi';if(isA&&window.CVnew)o.t=window.CVnew(o);window.ADrefresh&&window.ADrefresh();
  feed(o);try{document.dispatchEvent(new CustomEvent('lv:new',{detail:o}))}catch(e){}
  const q=sp(o);if(!q){plan();return}
  const col=o.sent==='neg'?'r':o.sent==='pos'?'g':'y',g={o};

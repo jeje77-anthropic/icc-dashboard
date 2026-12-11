@@ -160,17 +160,32 @@ function right(){
  const t=get(cur),el=$('#cRight');if(!t){el.innerHTML='';return}
  const full=t.pub>=MAXPUB,hasPriv=t.ask.some(q=>q.tg.some(x=>/pribadi/.test(x[0])));
  const R=[['1 utas = 1 kasus','Semua balasan lanjutan menempel di nomor kasus yang sama.',0],['Maksimal '+MAXPUB+' balasan publik','Setelah itu tawarkan pindah ke DM supaya tidak jadi debat terbuka.',full],['Data pribadi selalu lewat DM','Nomor kartu, plat, nomor HP tidak pernah diminta di komentar.',hasPriv],['Satu utas, satu petugas','Utas dikunci agar tidak dibalas dua orang. Ganti shift membawa ringkasan.',t.own&&t.own!==ME],['Tutup dengan sopan','Kirim pesan penutup. Tanpa balasan '+CLOSEH+' jam → selesai otomatis.',t.st==='tunggu'],['AI menyarankan, petugas mengirim','Tidak ada balasan yang terkirim tanpa klik petugas.',0]];
- el.innerHTML=`<div class="s-c"><div class="s-ch"><h3>✦ Ringkasan utas <small>dibuat AI</small></h3></div><p class="c-sum">${t.sum}</p></div>
+ const DS=(t.disp||[]);
+ el.innerHTML=`<div class="s-c"><div class="s-ch"><h3>🎫 Tiket aduan</h3></div><div class="c-kv"><span>No. tiket</span><b>${t.tick?esc(t.tick):'Belum dibuat'}</b><span>Disposisi</span><b>${DS.length?DS.map(d=>esc(d.to)+' · '+(d.st==='selesai'?'selesai':'belum')).join('<br>'):'Belum didisposisi'}</b>${t.escTo?`<span>Eskalasi</span><b>${esc(t.escTo)}</b>`:''}</div><button class="s-btn sm" id="cToAd" style="margin-top:8px">🎫 Buka tiket · disposisi ke unit / anak usaha</button></div>
+ <div class="s-c"><div class="s-ch"><h3>✦ Ringkasan utas <small>dibuat AI</small></h3></div><p class="c-sum">${t.sum}</p></div>
  <div class="s-c"><div class="s-ch"><h3>Yang perlu dijawab sekarang</h3></div>${t.ask.length?t.ask.map((q,i)=>`<div class="c-q"><div class="t"><b>${i+1}. ${esc(q.h)}</b>${q.tg.map(x=>`<span class="cp ${x[1]}">${esc(x[0])}</span>`).join('')}</div><p>${esc(q.p)}</p><div class="act">→ ${esc(q.a)}</div></div>`).join(''):'<p class="c-sum">Tidak ada pertanyaan yang menunggu jawaban.</p>'}</div>
  <div class="s-c"><div class="s-ch"><h3>Konteks pengguna</h3></div><div class="c-kv"><span>Kasus sebelumnya</span><b>${esc(t.hist)}</b><span>Sentimen utas</span><b>${esc(t.sent)}</b><span>Tiket terkait</span><b>${t.tick?esc(t.tick):'—'}</b><span>Petugas</span><b>${t.own?esc(t.own):'Belum ada'}</b></div></div>
  <div class="s-c"><div class="s-ch"><h3>Aturan percakapan</h3><div class="r">yang menyala berlaku di utas ini</div></div>${R.map((r,i)=>`<div class="c-rule ${r[2]?'hit':''}"><i>${i+1}</i><div><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div></div>`).join('')}</div>`;
+ const ta=el.querySelector('#cToAd');if(ta)ta.onclick=()=>window.ADopen&&window.ADopen(t.id);
 }
 function render(){list();mid();right();badge();window.ADmini&&window.ADmini()}
 let built=false;
 function bind(){built=true;$('#cBack').onclick=()=>window.ICCshow('dash')}
 window.CVrender=()=>{if(!built)bind();render()};
 window.CVdata=T;
-let nx=500;
+let nx=500;window.CVbump=(n,k)=>{nx=Math.max(nx,n||0);tk=Math.max(tk,k||0)};
+/* reply / close from the complaint ticket (Manajemen Aduan) - same rules as the composer */
+window.CVreply=(id,x)=>{const t=get(id);if(!t)return false;x=String(x||'').trim();
+ if(!x){ICC.toast('Balasan masih kosong','o');return false}
+ if(t.own&&t.own!==ME){ICC.toast('Utas ini sedang dipegang '+esc(t.own),'o');return false}
+ if(t.pf==='X'&&x.length>280){ICC.toast('Balasan melebihi 280 karakter','o');return false}
+ if(PRIV.test(x)){ICC.toast('Balasan publik tidak boleh memuat data pribadi (nomor, plat, email)','o');return false}
+ if(t.pub>=MAXPUB){ICC.toast('Sudah '+MAXPUB+' balasan publik · lanjutkan lewat DM di Percakapan Medsos','o');return false}
+ t.own=ME;t.msgs.forEach(m=>m.nw=0);t.msgs.push({w:'us',t:clock(),by:ME,x});t.pub++;t.sla=null;if(t.resp==null)t.resp=1;
+ t.dr=[];t.ask=[];if(t.st!=='dm'){t.st='tunggu';t.wait=0}t.sum+=' Dibalas dari tiket '+(t.tick||t.id)+' pukul '+clock()+'.';
+ lg(t,'Dibalas '+ME+' dari tiket Manajemen Aduan','y');audit('Balasan dikirim',t.id+' → '+t.u+' (dari tiket)');ICC.toast('Balasan terkirim ke '+esc(t.u));window.CVrefresh&&window.CVrefresh();return true};
+window.CVcloseQ=(id,ty)=>{const t=get(id);if(!t)return false;if(t.own&&t.own!==ME){ICC.toast('Utas ini sedang dipegang '+esc(t.own),'o');return false}
+ t.own=t.own||ME;t.st='selesai';t.closeType=ty||'tuntas';t.sla=null;t.dr=[];t.ask=[];lg(t,'Ditandai selesai dari tiket · '+(ty==='tiket'?'lewat tiket':'tuntas'),'g');audit('Utas ditandai selesai',t.id+' (dari tiket)');window.CVrefresh&&window.CVrefresh();return true};
 window.CVfromSL=(c,topic)=>{let t=T.find(x=>x.slId===c.id);
  if(!t){const pf={x:'X',ig:'IG',fb:'FB',tt:'TT',th:'TH',yt:'YT'}[c.p]||'X',neg=c.s==='neg';
   t={id:'MS-0'+(++nx),slId:c.id,pf,u:c.u,st:'baru',own:null,pub:0,sla:15,hist:'Belum pernah',sent:neg?'Negatif':'Netral',day:0,kat:topic||'Lainnya',ruas:'',
@@ -179,7 +194,7 @@ window.CVfromSL=(c,topic)=>{let t=T.find(x=>x.slId===c.id);
    ask:[{h:neg?'Keluhan dari Social Listening':'Percakapan dari Social Listening',tg:[[topic||'Umum','b']],p:'AI hanya memakai fakta yang sudah terverifikasi data '+OPS+'.',a:neg?'Balas dengan empati, ajak ke DM bila butuh data pribadi':'Balas singkat dan ramah'}],
    dr:[{to:c.u,x:neg?'Halo Kak, mohon maaf atas ketidaknyamanannya. Laporan Kakak sudah kami terima dan kami teruskan ke petugas terkait. Kami kabari lagi di sini ya 🙏':'Halo Kak, terima kasih sudah menyampaikan. Info terkini bisa dipantau di akun ini ya 🙏'}],log:[{t:clock(),x:'Diteruskan dari Social Listening',k:'b'}]};
   T.unshift(t);audit('Utas dibuat dari Social Listening',t.id+' · '+c.id)}
- cur=t.id;tab=t.st;window.ICCshow('cv');ICC.toast('Utas #'+t.id+' dibuka di Percakapan Medsos','b')};window.CVrefresh=()=>{if(!$('#cvv').hidden)render();else badge();window.ADmini&&window.ADmini()};
+ cur=t.id;tab=t.st;window.ICCshow('cv');ICC.toast('Utas #'+t.id+' dibuka di Percakapan Medsos','b')};window.CVrefresh=()=>{if(!$('#cvv').hidden)render();else badge();window.ADrefresh?window.ADrefresh():window.ADmini&&window.ADmini()};
 /* new incoming mention from the live stream on the Command Center map (DEMO) */
 window.CVnew=o=>{const neg=o.sent==='neg';
  const t={id:'MS-0'+(++nx),pf:o.pf,u:o.u,st:'baru',own:null,pub:0,sla:15,hist:'Belum pernah',sent:neg?'Negatif':'Netral',day:0,kat:o.kat,ruas:o.ruas,live:1,
@@ -187,7 +202,7 @@ window.CVnew=o=>{const neg=o.sent==='neg';
   msgs:[{w:'u',u:o.u,t:clock(),x:o.x,nw:1}],
   ask:[{h:o.type==='Pertanyaan'?'Pertanyaan baru':'Keluhan baru',tg:[[o.kat,'b'],[o.ruas,'b']],p:'AI hanya memakai fakta yang sudah terverifikasi data '+OPS+'.',a:neg?'Balas dengan empati, ajak ke DM bila butuh data pribadi':'Jawab singkat dengan info terkini ruas'}],
   dr:[{to:o.u,x:neg?'Halo Kak, mohon maaf atas ketidaknyamanannya. Laporan Kakak di '+o.ruas+' sudah kami teruskan ke petugas di lapangan. Kami kabari lagi di sini ya 🙏':'Halo Kak, terima kasih pertanyaannya. Kami cek dulu info terkini di '+o.ruas+' dan segera kami kabari di sini ya 🙏'}],
-  log:[{t:clock(),x:'Masuk dari live aduan Command Center',k:'b'}]};
+  tick:ticket(),log:[{t:clock(),x:'Masuk dari live aduan Command Center',k:'b'}]};t.log.push({t:clock(),x:'Tiket '+t.tick+' dibuat otomatis di Manajemen Aduan',k:'b'});
  T.unshift(t);audit('Aduan baru masuk',t.id+' · '+o.pf+' · '+o.ruas);window.CVrefresh&&window.CVrefresh();return t};
 window.CVopen=id=>{if(get(id)){cur=id;tab=get(id).st}window.ICCshow('cv')};
 /* menu item, next to Manajemen Aduan */

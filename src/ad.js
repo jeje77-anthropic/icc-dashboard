@@ -57,6 +57,7 @@ function waktu(r,s){
  if(s.g==='op'&&r.sla!=null)return`<span class="wk" style="color:#FFC928">⏱ sisa ${r.sla} mnt</span>`;
  if(r.resp)return`<span class="wk" style="color:#27D89A">✓ ${r.resp} mnt</span>`;
  return s.k==='belum'?'<span class="wk" style="color:#FFC928">⏱ menunggu</span>':'<span class="wk" style="color:#27D89A">✓ dibalas</span>'}
+window.ADdata=O;
 const all=()=>[...CV.filter(t=>META[t.id]||t.day!=null).map(row),...O.map(row)];
 const F={ch:'',kat:'',st:'',ru:'',q:''},OPEN=new Set([0]);
 function pass(r){const s=stat(r);if(F.ch&&r.ch!==F.ch)return false;if(F.kat&&r.kat!==F.kat)return false;if(F.ru&&!String(r.ruas).startsWith(F.ru))return false;
@@ -94,7 +95,7 @@ function bindF(){const rows=all(),kats=[...new Set(rows.map(r=>r.kat))].sort(),r
 const find=id=>all().find(r=>r.id===id);
 let curId=null;
 function timeline(r){const s=stat(r),L=[];
- if(r.cv){const t=r.cv,fu=t.msgs[0],us=t.msgs.find(m=>m.w==='us');L.push({t:tm(fu.t),x:'Aduan masuk dari '+CH[r.ch][0],k:'g'});if(us)L.push({t:tm(us.t),x:'Dibalas '+(us.by||'petugas')+' → Sedang ditangani',k:'y'})}
+ if(r.cv){const t=r.cv,fu=t.msgs[0],us=t.msgs.find(m=>m.w==='us');L.push({t:tm(fu.t),x:'Aduan masuk dari '+CH[r.ch][0],k:'g'});if(us&&!r.log.some(l=>/^Dibalas/.test(l.x)))L.push({t:tm(us.t),x:'Dibalas '+(us.by||'petugas')+' → Sedang ditangani',k:'y'})}
  else L.push({t:r.jam,x:'Aduan masuk dari '+CH[r.ch][0],k:'g'});
  r.log.forEach(l=>L.push(l));
  if(s.g==='dn'&&!r.log.some(l=>/selesai/i.test(l.x)))L.push({t:'',x:'Ditandai selesai · '+s.sub,k:'g'});
@@ -114,6 +115,11 @@ function det(){
   <div class="ad-qt">“${esc(r.first)}”${r.x!==r.first?`<br><span style="color:#9fb3cf;font-size:12px">Terbaru: “${esc(r.x)}”</span>`:''}</div>
   <h4 class="ad-h4">Riwayat penanganan <small>${r.cv?'otomatis dari Percakapan Medsos':'dari '+CH[r.ch][0]}</small></h4>
   <div class="ad-tl">${timeline(r)}</div>
+  ${r.cv?`<h4 class="ad-h4">Percakapan di ${esc(CH[r.ch][0])} <small>${r.cv.msgs.length} pesan · tersimpan di tiket</small></h4>
+  <div class="ad-chat">${r.cv.msgs.map(m=>`<div class="m ${m.w==='us'?'us':''}"><b>${esc(m.w==='us'?(m.by||'Petugas'):m.u||r.u)}</b><span>${esc(tm(m.t))}</span><p>${esc(m.x)}</p></div>`).join('')}</div>
+  ${done?'':`<div class="ad-rp"><label>Balas langsung ke ${esc(r.u)} di ${esc(CH[r.ch][0])}<textarea id="aRpX" rows="3">${esc((r.cv.dr&&r.cv.dr[0]&&r.cv.dr[0].x)||'')}</textarea></label>
+   <div class="ad-rpb"><small id="aRpN"></small><button class="s-btn sm y" id="aRpS">Kirim balasan</button><button class="s-btn sm" id="aCl1">✓ Selesai · tuntas</button><button class="s-btn sm" id="aCl2">✓ Selesai · lewat tiket unit</button></div>
+   <p class="ad-why">Balasan, disposisi dan status tersimpan di tiket ini dan ikut tampil di Percakapan Medsos. ${r.cv.pub}/3 balasan publik terpakai.</p></div>`}`:''}
   <div class="ad-bt">${r.cv?'<button class="s-btn sm" id="aToCv">💬 Buka di Percakapan Medsos ↗</button><button class="s-btn sm" id="aToPb">📢 Buat info publik</button>':`<span class="ad-why">Ditangani lewat ${CH[r.ch][0]}.</span><button class="s-btn sm" id="aToPb">📢 Buat info publik</button>`}${!done&&r.disp.some(d=>d.st!=='selesai')?'<button class="s-btn sm" id="aRem">🔔 Ingatkan unit</button>':''}</div>
  </div><div>
   <div class="ad-box"><h4>↳ Disposisi ke unit / anak usaha</h4>
@@ -132,6 +138,10 @@ function det(){
  $('#aDBack').onclick=()=>history.state&&history.state.ad?history.back():showList();
  $$('.ad-nv [data-n]',el).forEach(b=>b.onclick=()=>{const n=pos[i+ +b.dataset.n];if(n)openDet(n.id,false,true)});
  $('#aToCv')?.addEventListener('click',()=>window.CVopen&&window.CVopen(r.id));
+ const rx=$('#aRpX'),rn=$('#aRpN'),cnt=()=>{if(rx&&rn)rn.textContent=r.ch==='X'?rx.value.length+'/280':''};if(rx){rx.oninput=cnt;cnt()}
+ $('#aRpS')?.addEventListener('click',()=>{if(window.CVreply&&window.CVreply(r.id,rx.value))det()});
+ $('#aCl1')?.addEventListener('click',()=>{if(window.CVcloseQ&&window.CVcloseQ(r.id,'tuntas')){ICC.toast('Tiket '+esc(r.tick||r.id)+' ditandai selesai','g');det()}});
+ $('#aCl2')?.addEventListener('click',()=>{if(window.CVcloseQ&&window.CVcloseQ(r.id,'tiket')){r.disp.forEach(d=>d.st='selesai');ICC.toast('Tiket '+esc(r.tick||r.id)+' ditandai selesai · lewat tiket unit','g');det()}});
  $('#aToPb')?.addEventListener('click',()=>{if(!window.PBopen)return;const km=((r.ruas||'').match(/KM\s*[\d+]+/i)||[''])[0];window.PBopen({tpl:/maaf|antre|saldo|transaksi/i.test(r.kat||'')?'maaf':'lalin',h:r.x,r:r.ruas,km,from:'Aduan '+r.id,ch:['x']});window.PBaudit&&PBaudit('Draf info dari aduan',r.id+' · ke Multichannel')});
  $('#aRem')?.addEventListener('click',()=>{const u=r.disp.filter(d=>d.st!=='selesai').map(d=>d.to);r.log.push({t:clock(),x:'Pengingat dikirim ke '+u.join(', '),k:'y'});audit('Pengingat disposisi',r.id);ICC.toast('Pengingat dikirim ke '+esc(u.join(', ')),'b');det()});
  $$('#aSf em').forEach(e=>e.onclick=()=>$$('#aSf em').forEach(x=>x.classList.toggle('on',x===e)));
@@ -147,11 +157,12 @@ function showList(){curId=null;$('#adDet').hidden=true;$('#adList').hidden=false
 function openDet(id,push,replace){curId=id;if(push)history.pushState({ad:id},'');else if(replace)history.replaceState({ad:id},'');
  $('#adList').hidden=true;$('#adDet').hidden=false;det();window.scrollTo(0,0)}
 let built=false;
-function bind(){built=true;bindF();$('#aBack').onclick=()=>window.ICCshow('dash');
+function bind(){built=true;bindF();$('#aRst')&&($('#aRst').onclick=()=>{if(confirm('Hapus semua riwayat aduan, balasan dan disposisi yang tersimpan di browser ini?'))window.ICChistoryReset&&window.ICChistoryReset()});$('#aBack').onclick=()=>window.ICCshow('dash');
  window.addEventListener('popstate',e=>{if(window.ICCcur()!=='ad')return;const id=e.state&&e.state.ad;if(id&&find(id))openDet(id);else showList()});
  const nv=[...document.querySelectorAll('.nv')].find(n=>n.textContent.includes('Manajemen Aduan'));
  nv&&nv.addEventListener('click',()=>{if(curId){history.pushState({ad:null},'');showList()}})}
 window.ADrender=()=>{if(!built)bind();list();const id=history.state&&history.state.ad;if(id&&find(id))openDet(id);else showList()};
+window.ADrefresh=()=>{const v=$('#adv');if(v&&!v.hidden&&built){if(!$('#adList').hidden)list();else if(curId)det()}else window.ADmini&&window.ADmini()};
 window.ADopen=id=>{window.ICCshow('ad');if(find(id))openDet(id,true)};
 
 /* Command Center card "Aduan & Pertanyaan Terbaru" now reads the same data as this page */
