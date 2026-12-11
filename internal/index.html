@@ -4184,7 +4184,7 @@ window.ICCapBaru=async(a,x)=>{if(srvBaru){a.dataset.kt=srvBaru;return}const ex=w
  try{const d=await api('/api/konten',{b:{judul:x.title,tingkat:x.tag,teks:x.text,kanal:ex&&ex.kanal.length?ex.kanal:KANAL,perKanal:ex?ex.perKanal:undefined,sasaran:ex?ex.sasaran:undefined,sumber:String(x.meta||'').replace(/<[^>]*>/g,''),olehAI:true}});
   a.dataset.kt=d.konten.nomor;tandai(a,d.konten);toast('Tersimpan di server · '+d.konten.nomor+' menunggu persetujuan','b')}
  catch(e){a.classList.add('gone');a.style.display='none'}};
-function tandai(a,k){const fc=$('.fc',a);if(!fc)return;const me=window.ICCuser,mine=k.pembuat&&me&&k.pembuat.id===me.id;
+function tandai(a,k){const fc=$('.fc',a);if(!fc)return;const me=window.ICCuser,mine=k.pembuat&&me&&k.pembuat.id===me.id&&me.email!=='petugas@icc.local';
  fc.textContent=(mine?'Dibuat oleh Anda · perlu penyetuju lain':'Oleh '+(k.pembuat?k.pembuat.nama:'—'))+(k.lewat?' · lewat batas, naik ke '+k.naikKe:'');fc.classList.toggle('w',!!(mine||k.lewat))}
 let dikenal={};
 async function sinkron(){if(!on())return;const c=apCard();if(!c)return;
@@ -5113,11 +5113,12 @@ const enter=(u)=>{$l('lgEm').value='';$l('lgPw').value='';$l('lgKd').value='';V.
   document.querySelector('#lgv .lg-sub').textContent=d.perluSetup?'Belum ada pengguna. Isi kode setup yang Anda simpan di Vercel untuk membuat akun Admin Sistem pertama.':'Masuk dengan email dan kata sandi yang dibuat oleh Admin Sistem.';
   $l('lgNote').innerHTML=d.perluSetup?'Kata sandi minimal 10 karakter. Kode setup hanya dipakai sekali.':'Lupa kata sandi? Minta Admin Sistem mengatur ulang lewat Pengaturan → Pengguna.';
   $l('lgForgot').onclick=()=>msg('Minta Admin Sistem mengatur ulang kata sandi Anda di Pengaturan → Pengguna.',1);busy(false,label());
-  if(d.pengguna)enter(d.pengguna);else setTimeout(()=>{try{(d.perluSetup?$l('lgKd'):$l('lgEm')).focus()}catch(e){}},50)};
+  if(!d.pengguna&&d.langsung){V.querySelectorAll('#lgForm .lg-l,#lgForm .lg-f').forEach(x=>x.style.display='none');$l('lgSetF').hidden=true;document.querySelector('#lgv .lg-h').textContent='Masuk';document.querySelector('#lgv .lg-sub').textContent='Klik tombol di bawah untuk masuk ke Command Center.';$l('lgNote').innerHTML='';busy(false,'Masuk ke Command Center');}if(d.pengguna)enter(d.pengguna);else if(!d.langsung)setTimeout(()=>{try{(d.perluSetup?$l('lgKd'):$l('lgEm')).focus()}catch(e){}},50)};
  if(/^https?:$/.test(location.protocol)){busy(true,'Menyambung ke server…');
   fetch('/api/auth/status',{cache:'no-store'}).then(r=>r.ok&&/json/.test(r.headers.get('content-type')||'')?r.json():null).then(d=>{if(d&&d.ok)modeServer(d);else throw 0})
   .catch(()=>{busy(false,'Masuk ke Command Center');try{if(sessionStorage.getItem('icc-in')==='1')enter()}catch(e){}})}
  $l('lgForm').onsubmit=async e=>{e.preventDefault();const em=$l('lgEm').value.trim(),pw=$l('lgPw').value;msg('');
+  if(SRV&&SRV.langsung){busy(true,'Masuk…');try{const r=await fetch('/api/auth/langsung',{method:'POST',headers:{'content-type':'application/json'},body:'{}'});const d=await r.json().catch(()=>({}));if(r.ok&&d.ok){enter(d.pengguna);return}msg(d.error?d.error.charAt(0).toUpperCase()+d.error.slice(1)+'.':'Gagal masuk ('+r.status+').')}catch(err){msg('Server tidak terjangkau. Coba lagi sebentar.')}busy(false,'Masuk ke Command Center');return}
   if(SRV){const set=SRV.perluSetup,body=set?{kode:$l('lgKd').value,nama:$l('lgNm').value.trim(),email:em,sandi:pw}:{email:em,sandi:pw};
    if(!em||!pw||(set&&(!body.kode||!body.nama))){msg('Lengkapi semua kolom dulu.');return}
    busy(true,'Memeriksa akses…');

@@ -150,3 +150,7 @@ Authorization: Bearer {APP_API_KEY}
 }
 ```
 Balasan yang diharapkan: `{"id": "<id di aplikasi>"}`. Notifikasi hanya untuk pengguna yang rute atau lokasinya di `sasaran`. Kartu beranda tampil sampai info lalu lintas normal diterbitkan.
+
+
+## Masuk langsung
+Secara bawaan halaman login hanya berisi satu tombol **Masuk** (akun bersama `Petugas ICC`, peran Admin Sistem). Untuk kembali ke login email + kata sandi per petugas, tambahkan env `ICC_MASUK_LANGSUNG=0` di Vercel lalu redeploy.
