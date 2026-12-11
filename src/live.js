@@ -20,17 +20,18 @@ const POOL=[
  {pf:'IG',u:'@lala.demo',rd:'balsam',f:.5,ruas:'Balikpapan–Samarinda',kat:'Fasilitas rest area',type:'Pertanyaan',sent:'neu',x:'Di tol Balsam sudah ada SPBU belum ya di rest area-nya?'},
  {pf:'FB',u:'Dewi (demo)',rd:'medan',f:.4,ruas:'Belmera · GT Tanjung Mulia',kat:'Antrean gerbang',type:'Apresiasi',sent:'pos',x:'Gerbang Tanjung Mulia sekarang cepat, tidak antre lagi. Mantap!'}];
 let i=0,on=true,timer=null,n=0;const MAX=60;
-const lay=document.createElement('div');lay.className='lv-lay';box.appendChild(lay);const play=document.createElement('div');play.className='lv-lay lv-pl';box.appendChild(play);
+const lay=document.createElement('div');lay.className='lv-lay';box.appendChild(lay);const NS='http://www.w3.org/2000/svg',G=document.createElementNS(NS,'g');G.setAttribute('class','lv-g');svg.appendChild(G);
 /* toggle chip in the map header */
 const head=box.closest('.card')&&box.closest('.card').querySelector('.ch .r');
 const chip=document.createElement('button');chip.className='lv-chip on';chip.type='button';chip.title='Aduan baru dari medsos muncul di peta';
 chip.innerHTML='<i></i>Live aduan';if(head)head.prepend(chip);
 chip.onclick=()=>{on=!on;chip.classList.toggle('on',on);chip.lastChild.textContent=on?'Live aduan':'Live aduan (jeda)';if(on)plan(2500);else clearTimeout(timer)};
+const sp=o=>{const p=svg.querySelector('.rd[data-k="'+o.rd+'"] path.vis');if(!p)return null;return p.getPointAtLength(p.getTotalLength()*o.f)};
 const pt=o=>{const p=svg.querySelector('.rd[data-k="'+o.rd+'"] path.vis');if(!p)return null;const L=p.getTotalLength(),q=p.getPointAtLength(L*o.f),m=p.getScreenCTM(),b=box.getBoundingClientRect();
  if(!m)return null;const P=svg.createSVGPoint();P.x=q.x;P.y=q.y;const s=P.matrixTransform(m);return{x:s.x-b.left,y:s.y-b.top,w:b.width,h:b.height}};
 const live=[],PG=[];let loop=false;
 const place=()=>{const b=box.getBoundingClientRect();
- PG.forEach(g=>{const p=pt(g.o);if(!p)return;g.ping.style.transform='translate('+p.x+'px,'+p.y+'px)';g.ping.style.visibility=(p.x<0||p.y<0||p.x>p.w||p.y>p.h)?'hidden':''});
+ const m=svg.getScreenCTM(),k=m&&m.a?m.a:1;PG.forEach(g=>{g.core.setAttribute('r',7/k);g.core.setAttribute('stroke-width',2/k);g.ring.setAttribute('r',7/k);g.ring.setAttribute('stroke-width',2/k);g.hit.setAttribute('r',14/k)});
  live.forEach(c=>{const p=pt(c.o);if(!p)return;const right=p.x>p.w*.6;c.el.classList.toggle('lv-l',right);c.el.style.left=(right?p.x-14:p.x+14)+'px';
   const eh=c.el.offsetHeight||140,up=p.y>p.h*.45;c.el.style.top=Math.max(8,Math.min(p.h-eh-8,up?p.y-eh-12:p.y+12))+'px';
   c.el.style.visibility=(p.x<0||p.y<0||p.x>p.w||p.y>p.h)?'hidden':''});
@@ -40,21 +41,30 @@ const feed=o=>{const f=document.querySelector('.fcard .feed');if(!f)return;const
  const c=CH[o.pf]||CH.X;d.innerHTML=`<div class="chi" style="background:${c[1]}">${c[0]}</div><div style="flex:1"><div class="h"><b>${esc(o.u)}</b><span>· baru saja</span><span class="lab ${LAB[o.type]}">${o.type}</span></div><p>${esc(o.x)}</p><div class="ai"><span class="aib">✦ AI</span>${esc(o.ruas)} · ${o.t?'utas <b>#'+o.t.id+'</b> dibuat':'tidak perlu tindak lanjut'}</div></div>`;
  d.onclick=()=>o.t?window.CVopen(o.t.id):window.ICC.toast('Apresiasi · tidak perlu tindak lanjut','g');f.prepend(d);setTimeout(()=>d.classList.remove('lv-new'),2500);
  const all=f.querySelectorAll('.fi');if(all.length>14)all[all.length-1].remove()};
-const pop=()=>{if(!on)return;if(n>=MAX){on=false;chip.classList.remove('on');chip.lastChild.textContent='Live aduan (selesai demo)';return}
- const base=POOL[i%POOL.length];i++;n++;const o=Object.assign({},base);if(i>POOL.length)o.u=o.u.replace('demo','demo'+Math.ceil(i/POOL.length));
- const isA=o.type!=='Apresiasi';if(isA&&window.CVnew)o.t=window.CVnew(o);
- feed(o);try{document.dispatchEvent(new CustomEvent('lv:new',{detail:o}))}catch(e){}
- const p=pt(o);if(!p){plan();return}
- const ping=document.createElement('div');ping.className='lv-ping '+(o.sent==='neg'?'r':o.sent==='pos'?'g':'y');
+const card=o=>{const old=live.find(c=>c.o===o);if(old){old.el.classList.add('lv-hl');setTimeout(()=>old.el.classList.remove('lv-hl'),600);return}
  const el=document.createElement('div');el.className='lv-pop';const c=CH[o.pf]||CH.X;
  el.innerHTML=`<div class="lv-h"><span class="lv-ch" style="background:${c[1]}">${c[0]}</span><b>${esc(o.u)}</b><span class="lab ${LAB[o.type]}">${o.type}</span><button class="lv-x" title="Tutup">×</button></div>
  <div class="lv-r">📍 ${esc(o.ruas)} · ${esc(o.kat)}</div><p>${esc(o.x)}</p>
  <div class="lv-b">${o.t?`<button data-a="cv">Balas di Percakapan Medsos</button><button data-a="ad">Lihat di Aduan</button>`:'<span>Apresiasi · tidak perlu tindak lanjut</span>'}</div>`;
- play.append(ping);lay.append(el);const rec={o,el},g={o,ping};live.push(rec);PG.push(g);if(PG.length>6){const x=PG.shift();x.ping.remove()}run();
- const kill=()=>{el.classList.add('lv-out');setTimeout(()=>{el.remove();const k=live.indexOf(rec);if(k>-1)live.splice(k,1)},400);setTimeout(()=>{ping.remove();const j=PG.indexOf(g);if(j>-1)PG.splice(j,1)},20000)};
+ lay.append(el);const rec={o,el};live.push(rec);run();
+ const kill=()=>{el.classList.add('lv-out');setTimeout(()=>{el.remove();const k=live.indexOf(rec);if(k>-1)live.splice(k,1)},400)};
  let tm=setTimeout(kill,9000);el.onmouseenter=()=>clearTimeout(tm);el.onmouseleave=()=>{tm=setTimeout(kill,3000)};
  el.querySelector('.lv-x').onclick=kill;
- el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{kill();b.dataset.a==='cv'?window.CVopen(o.t.id):window.ADopen(o.t.id)});
+ el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{kill();b.dataset.a==='cv'?window.CVopen(o.t.id):window.ADopen(o.t.id)})};
+const pop=()=>{if(!on)return;if(n>=MAX){on=false;chip.classList.remove('on');chip.lastChild.textContent='Live aduan (selesai demo)';return}
+ const base=POOL[i%POOL.length];i++;n++;const o=Object.assign({},base);if(i>POOL.length)o.u=o.u.replace('demo','demo'+Math.ceil(i/POOL.length));
+ const isA=o.type!=='Apresiasi';if(isA&&window.CVnew)o.t=window.CVnew(o);
+ feed(o);try{document.dispatchEvent(new CustomEvent('lv:new',{detail:o}))}catch(e){}
+ const q=sp(o);if(!q){plan();return}
+ const col=o.sent==='neg'?'r':o.sent==='pos'?'g':'y',g={o};
+ const mk=(t,c)=>{const e=document.createElementNS(NS,'circle');e.setAttribute('cx',q.x);e.setAttribute('cy',q.y);e.setAttribute('class',c);return e};
+ g.el=document.createElementNS(NS,'g');g.el.setAttribute('class','lv-pg '+col);g.ring=mk(0,'lv-ring');g.core=mk(0,'lv-core');g.hit=mk(0,'lv-hit');
+ g.el.append(g.ring,g.core,g.hit);G.append(g.el);PG.push(g);if(PG.length>6){const x=PG.shift();x.el.remove()}
+ g.hit.addEventListener('pointerdown',e=>e.stopPropagation());g.hit.addEventListener('mousedown',e=>e.stopPropagation());
+ g.hit.addEventListener('click',e=>{e.stopPropagation();card(o)});
+ const ttl=document.createElementNS(NS,'title');ttl.textContent=o.u+' · '+o.ruas+' (klik untuk buka)';g.hit.append(ttl);
+ setTimeout(()=>{g.el.remove();const j=PG.indexOf(g);if(j>-1)PG.splice(j,1)},45000);
+ card(o);run();
  plan()};
 const plan=ms=>{clearTimeout(timer);timer=setTimeout(pop,ms??(7000+Math.random()*4000))};
 plan(2500);

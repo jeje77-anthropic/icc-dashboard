@@ -26,3 +26,12 @@
 @keyframes lvblink{50%{opacity:.25}}
 .fi.lv-new{animation:lvfeed 2.4s ease-out}
 @keyframes lvfeed{from{background:rgba(245,196,0,.22)}to{background:transparent}}
+.lv-g .lv-core{stroke:#fff}
+.lv-g .lv-ring{fill:none;transform-box:fill-box;transform-origin:center;animation:lvring 1.6s ease-out infinite}
+.lv-g .lv-hit{fill:transparent;cursor:pointer;pointer-events:all}
+.lv-pg.r .lv-core{fill:#ef4444}.lv-pg.r .lv-ring{stroke:#ef4444}
+.lv-pg.y .lv-core{fill:#F5C400}.lv-pg.y .lv-ring{stroke:#F5C400}
+.lv-pg.g .lv-core{fill:#22c55e}.lv-pg.g .lv-ring{stroke:#22c55e}
+.lv-pg:hover .lv-core{stroke-width:3px}
+@keyframes lvring{from{transform:scale(1);opacity:.9}to{transform:scale(3.4);opacity:0}}
+.lv-pop.lv-hl{box-shadow:0 0 0 3px rgba(245,196,0,.6),0 14px 36px rgba(0,0,0,.45)}
