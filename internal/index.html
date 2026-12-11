@@ -4778,7 +4778,8 @@ window.WLenter=enter;window.WLexit=exit;}}
   const sugg=(rt&&rt[3]&&an)||reg||an||pg;
   push('Disarankan untuk aduan ini',[sugg,reg,pg,an]);
   push('Anak perusahaan pendukung',D.ent.filter(e=>/^PT/.test(e.n)).map(lab));
-  push('Regional & anak usaha pengelola',[...new Set(D.ops.map(o=>'Regional · '+o.reg))]);
+  push('Regional',[...new Set(D.ops.map(o=>'Regional · '+o.reg))]);
+  push('Anak usaha pengelola ruas',Object.values(D.ops.concat(D.kon||[]).map(o=>o.p).filter(p=>p&&p!=='—'&&/^PT/.test(p)&&!/Persero/.test(p)).reduce((m,p)=>{const k=p.replace(/\s*\([^)]*\)\s*$/,'');if(!m[k]||p.length>m[k].length)m[k]=p;return m},{})).sort().map(p=>'Pengelola ruas · '+p));
   push('Kantor pusat',D.ent.filter(e=>!/^PT/.test(e.n)).map(lab));
   return{sugg,groups:g,why:rt?rt[2]:null,office:o&&o.kt?o.kt:null,reg:o?o.reg:null}};
  window.JMPENGELOLA=r=>{r=r||'';const h=PFX.find(([k])=>r.startsWith(k));return h&&h[1]?'Pengelola ruas · '+h[1]:null};

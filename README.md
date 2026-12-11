@@ -9,3 +9,8 @@ Dashboard mockup with DEMO data.
 - `src/`: source modules used to build the two pages
 
 Deploy: import this repository in Vercel (no build step; static files).
+
+
+## Alamat
+- `/` dan `/internal`: dashboard dengan nama asli ruas dan anak perusahaan
+- `/umum`: versi tanpa nama perusahaan
