@@ -100,7 +100,11 @@ function list(){
  $$('#cTabs span').forEach(s=>s.onclick=()=>{tab=s.dataset.t;const f=sortL(T.filter(t=>t.st===tab))[0];if(f)cur=f.id;render()});
  $$('#cList .c-th').forEach(e=>e.onclick=()=>{cur=e.dataset.id;render()});
 }
-const PRIV=/\b\d{9,}\b|\b[A-Z]{1,2}\s?\d{1,4}\s?[A-Z]{1,3}\b|@\w+\.(com|co\.id)/;
+/* data pribadi di pesan publik: nomor panjang/NIK, nomor HP (boleh bertanda strip/spasi/+62), email, plat nomor.
+ Plat hanya bila kode wilayahnya kode plat Indonesia, supaya "KM 12 B" atau "GT 3" tidak dianggap plat. */
+const PLAT_WIL=new Set('A AA AB AD AE AG B BA BB BD BE BG BH BK BL BM BN BP D DA DB DC DD DE DG DH DK DL DM DN DR DS DT E EA EB ED F G H K KB KH KT KU L M N P PA PB R S T W Z'.split(' '));
+const PRIV={test:x=>{x=String(x||'');if(/\b\d{9,}\b/.test(x)||/(?:\+62|\b62|\b0)[\s.-]?8\d(?:[\s.-]?\d){6,11}\b/.test(x)||/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/.test(x))return true;
+ for(const m of x.matchAll(/\b([A-Z]{1,2})\s?\d{1,4}\s?[A-Z]{1,3}\b/g))if(PLAT_WIL.has(m[1]))return true;return false}};
 function mid(){
  const t=get(cur),el=$('#cMid');if(!t){el.innerHTML='';return}
  const mine=!t.own||t.own===ME,full=t.pub>=MAXPUB;
