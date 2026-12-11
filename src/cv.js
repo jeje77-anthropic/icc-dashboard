@@ -8,7 +8,7 @@ const clock=()=>($('.clock b')?.textContent||'14:32').slice(0,5).replace(':','.'
 const ST={lanjut:['Lanjutan masuk','y'],baru:['Baru','b'],tunggu:['Menunggu pengguna','s'],dm:['Di DM','p'],selesai:['Selesai','g']};
 const ORDER=['lanjut','baru','tunggu','dm','selesai'];
 const PF={X:['X','b'],IG:['Instagram','p'],FB:['Facebook','b'],TT:['TikTok','s'],TH:['Threads','p'],YT:['YouTube','r']};
-let tk=2290;const ticket=()=>'AD-'+(++tk);
+let tk=2290;const ticket=()=>'AD-'+String(Date.now()).slice(-6);const nid=()=>'MS-'+Date.now().toString(36).toUpperCase().slice(-6);
 /* w: u = user, us = our account, o = other account in the thread */
 const T=[
  {id:'MS-0412',pf:'X',u:'@rina_demo',st:'lanjut',own:ME,pub:1,sla:6,hist:'1 kasus · selesai (Okt)',sent:'Netral → sedikit kesal',
@@ -188,7 +188,7 @@ window.CVcloseQ=(id,ty)=>{const t=get(id);if(!t)return false;if(t.own&&t.own!==M
  t.own=t.own||ME;t.st='selesai';t.closeType=ty||'tuntas';t.sla=null;t.dr=[];t.ask=[];lg(t,'Ditandai selesai dari tiket · '+(ty==='tiket'?'lewat tiket':'tuntas'),'g');audit('Utas ditandai selesai',t.id+' (dari tiket)');window.CVrefresh&&window.CVrefresh();return true};
 window.CVfromSL=(c,topic)=>{let t=T.find(x=>x.slId===c.id);
  if(!t){const pf={x:'X',ig:'IG',fb:'FB',tt:'TT',th:'TH',yt:'YT'}[c.p]||'X',neg=c.s==='neg';
-  t={id:'MS-0'+(++nx),slId:c.id,pf,u:c.u,st:'baru',own:null,pub:0,sla:15,hist:'Belum pernah',sent:neg?'Negatif':'Netral',day:0,kat:topic||'Lainnya',ruas:'',
+  t={id:nid(),slId:c.id,pf,u:c.u,st:'baru',own:null,pub:0,sla:15,hist:'Belum pernah',sent:neg?'Negatif':'Netral',day:0,kat:topic||'Lainnya',ruas:'',
    sum:'Diteruskan dari <b>Social Listening</b>'+(topic?' (topik: '+esc(topic)+')':'')+'. Belum ada balasan.',
    msgs:[{w:'u',u:c.u,t:clock(),x:c.text,nw:1}],
    ask:[{h:neg?'Keluhan dari Social Listening':'Percakapan dari Social Listening',tg:[[topic||'Umum','b']],p:'AI hanya memakai fakta yang sudah terverifikasi data '+OPS+'.',a:neg?'Balas dengan empati, ajak ke DM bila butuh data pribadi':'Balas singkat dan ramah'}],
@@ -197,7 +197,7 @@ window.CVfromSL=(c,topic)=>{let t=T.find(x=>x.slId===c.id);
  cur=t.id;tab=t.st;window.ICCshow('cv');ICC.toast('Utas #'+t.id+' dibuka di Percakapan Medsos','b')};window.CVrefresh=()=>{if(!$('#cvv').hidden)render();else badge();window.ADrefresh?window.ADrefresh():window.ADmini&&window.ADmini()};
 /* new incoming mention from the live stream on the Command Center map (DEMO) */
 window.CVnew=o=>{const neg=o.sent==='neg';
- const t={id:'MS-0'+(++nx),pf:o.pf,u:o.u,st:'baru',own:null,pub:0,sla:15,hist:'Belum pernah',sent:neg?'Negatif':'Netral',day:0,kat:o.kat,ruas:o.ruas,live:1,
+ const t={id:nid(),pf:o.pf,u:o.u,st:'baru',own:null,pub:0,sla:15,hist:'Belum pernah',sent:neg?'Negatif':'Netral',day:0,kat:o.kat,ruas:o.ruas,live:1,
   sum:'Masuk langsung dari <b>Command Center · live aduan</b> ('+esc(o.ruas)+'). Belum ada balasan.',
   msgs:[{w:'u',u:o.u,t:clock(),x:o.x,nw:1}],
   ask:[{h:o.type==='Pertanyaan'?'Pertanyaan baru':'Keluhan baru',tg:[[o.kat,'b'],[o.ruas,'b']],p:'AI hanya memakai fakta yang sudah terverifikasi data '+OPS+'.',a:neg?'Balas dengan empati, ajak ke DM bila butuh data pribadi':'Jawab singkat dengan info terkini ruas'}],

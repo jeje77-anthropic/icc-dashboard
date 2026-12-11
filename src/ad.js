@@ -157,7 +157,7 @@ function showList(){curId=null;$('#adDet').hidden=true;$('#adList').hidden=false
 function openDet(id,push,replace){curId=id;if(push)history.pushState({ad:id},'');else if(replace)history.replaceState({ad:id},'');
  $('#adList').hidden=true;$('#adDet').hidden=false;det();window.scrollTo(0,0)}
 let built=false;
-function bind(){built=true;bindF();$('#aRst')&&($('#aRst').onclick=()=>{if(confirm('Hapus semua riwayat aduan, balasan dan disposisi yang tersimpan di browser ini?'))window.ICChistoryReset&&window.ICChistoryReset()});$('#aBack').onclick=()=>window.ICCshow('dash');
+function bind(){built=true;bindF();$('#aRst')&&($('#aRst').onclick=()=>{if(confirm(window.ICChistoryMode&&window.ICChistoryMode()==='db'?'Hapus semua riwayat aduan, balasan dan disposisi untuk SEMUA petugas?':'Hapus semua riwayat aduan, balasan dan disposisi yang tersimpan di browser ini?'))window.ICChistoryReset&&window.ICChistoryReset()});$('#aBack').onclick=()=>window.ICCshow('dash');
  window.addEventListener('popstate',e=>{if(window.ICCcur()!=='ad')return;const id=e.state&&e.state.ad;if(id&&find(id))openDet(id);else showList()});
  const nv=[...document.querySelectorAll('.nv')].find(n=>n.textContent.includes('Manajemen Aduan'));
  nv&&nv.addEventListener('click',()=>{if(curId){history.pushState({ad:null},'');showList()}})}

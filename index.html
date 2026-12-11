@@ -957,6 +957,7 @@ details.st-more{margin-top:8px}details.st-more summary{cursor:pointer;font-size:
 .ad-rp textarea{width:100%;margin-top:5px;background:#0a2040;color:inherit;border:1px solid #2a4a78;border-radius:8px;padding:8px;font:inherit;font-size:13px;resize:vertical}
 .ad-rpb{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 4px}.ad-rpb small{margin-right:auto;opacity:.7}
 .ad-rst{margin-left:8px;font-size:11.5px;color:#9fb3cf;cursor:pointer;text-decoration:underline}
+.db-st{font-size:11.5px;margin-left:10px;color:#27D89A}.db-st.err{color:#ff8a95}
 /* ===== Review & Approval (satu antrean) ===== */
 .rv-sub{font-size:12.5px;color:var(--sm)}
 .rv-it{display:grid;grid-template-columns:120px minmax(0,1fr) 210px auto;gap:14px;align-items:center;padding:12px 4px;border-bottom:1px solid #16345a}
@@ -1796,7 +1797,7 @@ html.cc-wall-on,html.cc-wall-on body{overflow:hidden}
       <h1>Manajemen Aduan Publik</h1>
       <span class="s-demo">DEMO DATA</span>
     </div>
-    <p class="ad-sub">Setiap aduan adalah <b>tiket</b>. Dari tiket Anda bisa <b>membalas langsung di medsos</b>, <b>mendisposisi ke unit / anak usaha</b>, eskalasi, dan menandai selesai. Status ikut <b>Percakapan Medsos</b>, dan semua riwayat tersimpan di dashboard (di browser ini). <span class="ad-rst" id="aRst" title="Hapus riwayat yang tersimpan di browser ini">↺ Hapus riwayat demo</span></p>
+    <p class="ad-sub">Setiap aduan adalah <b>tiket</b>. Dari tiket Anda bisa <b>membalas langsung di medsos</b>, <b>mendisposisi ke unit / anak usaha</b>, eskalasi, dan menandai selesai. Status ikut <b>Percakapan Medsos</b>, dan semua riwayat tersimpan di dashboard. <span class="ad-rst" id="aRst" title="Hapus riwayat yang tersimpan di browser ini">↺ Hapus riwayat demo</span></p>
     <div class="s-c ad-fl"><div class="ad-chips" id="aCh"></div><span class="ad-sep"></span>
       <select class="s-sel" id="aKat"></select><select class="s-sel" id="aSt"><option value="">Semua status</option><option value="belum">Belum ditangani</option><option value="sedang">Sedang ditangani</option><option value="disp">Didisposisi / eskalasi</option><option value="selesai">Selesai</option></select><select class="s-sel" id="aRu"></select>
       <input class="ad-q" id="aQ" placeholder="⌕ Cari nama akun, isi aduan, nomor kasus…"></div>
@@ -3595,7 +3596,7 @@ const clock=()=>($('.clock b')?.textContent||'14:32').slice(0,5).replace(':','.'
 const ST={lanjut:['Lanjutan masuk','y'],baru:['Baru','b'],tunggu:['Menunggu pengguna','s'],dm:['Di DM','p'],selesai:['Selesai','g']};
 const ORDER=['lanjut','baru','tunggu','dm','selesai'];
 const PF={X:['X','b'],IG:['Instagram','p'],FB:['Facebook','b'],TT:['TikTok','s'],TH:['Threads','p'],YT:['YouTube','r']};
-let tk=2290;const ticket=()=>'AD-'+(++tk);
+let tk=2290;const ticket=()=>'AD-'+String(Date.now()).slice(-6);const nid=()=>'MS-'+Date.now().toString(36).toUpperCase().slice(-6);
 /* w: u = user, us = our account, o = other account in the thread */
 const T=[
  {id:'MS-0412',pf:'X',u:'@rina_demo',st:'lanjut',own:ME,pub:1,sla:6,hist:'1 kasus · selesai (Okt)',sent:'Netral → sedikit kesal',
@@ -3775,7 +3776,7 @@ window.CVcloseQ=(id,ty)=>{const t=get(id);if(!t)return false;if(t.own&&t.own!==M
  t.own=t.own||ME;t.st='selesai';t.closeType=ty||'tuntas';t.sla=null;t.dr=[];t.ask=[];lg(t,'Ditandai selesai dari tiket · '+(ty==='tiket'?'lewat tiket':'tuntas'),'g');audit('Utas ditandai selesai',t.id+' (dari tiket)');window.CVrefresh&&window.CVrefresh();return true};
 window.CVfromSL=(c,topic)=>{let t=T.find(x=>x.slId===c.id);
  if(!t){const pf={x:'X',ig:'IG',fb:'FB',tt:'TT',th:'TH',yt:'YT'}[c.p]||'X',neg=c.s==='neg';
-  t={id:'MS-0'+(++nx),slId:c.id,pf,u:c.u,st:'baru',own:null,pub:0,sla:15,hist:'Belum pernah',sent:neg?'Negatif':'Netral',day:0,kat:topic||'Lainnya',ruas:'',
+  t={id:nid(),slId:c.id,pf,u:c.u,st:'baru',own:null,pub:0,sla:15,hist:'Belum pernah',sent:neg?'Negatif':'Netral',day:0,kat:topic||'Lainnya',ruas:'',
    sum:'Diteruskan dari <b>Social Listening</b>'+(topic?' (topik: '+esc(topic)+')':'')+'. Belum ada balasan.',
    msgs:[{w:'u',u:c.u,t:clock(),x:c.text,nw:1}],
    ask:[{h:neg?'Keluhan dari Social Listening':'Percakapan dari Social Listening',tg:[[topic||'Umum','b']],p:'AI hanya memakai fakta yang sudah terverifikasi data '+OPS+'.',a:neg?'Balas dengan empati, ajak ke DM bila butuh data pribadi':'Balas singkat dan ramah'}],
@@ -3784,7 +3785,7 @@ window.CVfromSL=(c,topic)=>{let t=T.find(x=>x.slId===c.id);
  cur=t.id;tab=t.st;window.ICCshow('cv');ICC.toast('Utas #'+t.id+' dibuka di Percakapan Medsos','b')};window.CVrefresh=()=>{if(!$('#cvv').hidden)render();else badge();window.ADrefresh?window.ADrefresh():window.ADmini&&window.ADmini()};
 /* new incoming mention from the live stream on the Command Center map (DEMO) */
 window.CVnew=o=>{const neg=o.sent==='neg';
- const t={id:'MS-0'+(++nx),pf:o.pf,u:o.u,st:'baru',own:null,pub:0,sla:15,hist:'Belum pernah',sent:neg?'Negatif':'Netral',day:0,kat:o.kat,ruas:o.ruas,live:1,
+ const t={id:nid(),pf:o.pf,u:o.u,st:'baru',own:null,pub:0,sla:15,hist:'Belum pernah',sent:neg?'Negatif':'Netral',day:0,kat:o.kat,ruas:o.ruas,live:1,
   sum:'Masuk langsung dari <b>Command Center · live aduan</b> ('+esc(o.ruas)+'). Belum ada balasan.',
   msgs:[{w:'u',u:o.u,t:clock(),x:o.x,nw:1}],
   ask:[{h:o.type==='Pertanyaan'?'Pertanyaan baru':'Keluhan baru',tg:[[o.kat,'b'],[o.ruas,'b']],p:'AI hanya memakai fakta yang sudah terverifikasi data '+OPS+'.',a:neg?'Balas dengan empati, ajak ke DM bila butuh data pribadi':'Jawab singkat dengan info terkini ruas'}],
@@ -3956,7 +3957,7 @@ function showList(){curId=null;$('#adDet').hidden=true;$('#adList').hidden=false
 function openDet(id,push,replace){curId=id;if(push)history.pushState({ad:id},'');else if(replace)history.replaceState({ad:id},'');
  $('#adList').hidden=true;$('#adDet').hidden=false;det();window.scrollTo(0,0)}
 let built=false;
-function bind(){built=true;bindF();$('#aRst')&&($('#aRst').onclick=()=>{if(confirm('Hapus semua riwayat aduan, balasan dan disposisi yang tersimpan di browser ini?'))window.ICChistoryReset&&window.ICChistoryReset()});$('#aBack').onclick=()=>window.ICCshow('dash');
+function bind(){built=true;bindF();$('#aRst')&&($('#aRst').onclick=()=>{if(confirm(window.ICChistoryMode&&window.ICChistoryMode()==='db'?'Hapus semua riwayat aduan, balasan dan disposisi untuk SEMUA petugas?':'Hapus semua riwayat aduan, balasan dan disposisi yang tersimpan di browser ini?'))window.ICChistoryReset&&window.ICChistoryReset()});$('#aBack').onclick=()=>window.ICCshow('dash');
  window.addEventListener('popstate',e=>{if(window.ICCcur()!=='ad')return;const id=e.state&&e.state.ad;if(id&&find(id))openDet(id);else showList()});
  const nv=[...document.querySelectorAll('.nv')].find(n=>n.textContent.includes('Manajemen Aduan'));
  nv&&nv.addEventListener('click',()=>{if(curId){history.pushState({ad:null},'');showList()}})}
@@ -3983,20 +3984,52 @@ window.ADmini();
 {const tk=$$('.nv').find(n=>n.textContent.includes('Tracking Kasus'));if(tk)tk.style.display='none'}
 }
 
-{/* Simpan riwayat aduan, utas medsos dan disposisi di browser (localStorage) supaya tetap ada setelah halaman dimuat ulang. DEMO. */
+{/* Riwayat aduan, utas medsos dan disposisi.
+   Di Vercel: disimpan di database bersama (/api/riwayat) supaya semua petugas melihat data yang sama.
+   Di tempat lain (mis. file lokal): disimpan di browser ini saja (localStorage). DEMO. */
 const KEY='icc-history-v1',T=window.CVdata,O=window.ADdata;
 if(T&&O){
- try{const d=JSON.parse(localStorage.getItem(KEY)||'null');
-  if(d&&Array.isArray(d.cv)){T.length=0;d.cv.forEach(t=>T.push(t));
-   const num=(a,re)=>a.reduce((m,x)=>{const k=String(x).match(re);return k?Math.max(m,+k[1]):m},0);
-   window.CVbump&&window.CVbump(num(T.map(t=>t.id),/MS-0?(\d+)/),num(T.map(t=>t.tick||''),/AD-(\d+)/));
-   (d.ad||[]).forEach(s=>{const o=O.find(x=>x.id===s.id);if(o)Object.assign(o,s)})}
- }catch(e){}
- const F=['id','st','ct','resp','by','disp','escTo','log'];let last='';
- const save=()=>{try{const j=JSON.stringify({cv:T,ad:O.map(o=>{const r={};F.forEach(k=>{if(o[k]!==undefined)r[k]=o[k]});return r})});if(j!==last){localStorage.setItem(KEY,j);last=j}}catch(e){}};
- setInterval(save,1500);window.addEventListener('pagehide',save);
- window.ICChistoryReset=()=>{localStorage.removeItem(KEY);last='';location.reload()};
- window.CVrefresh&&window.CVrefresh();
+ const F=['id','st','ct','resp','by','disp','escTo','log'];
+ const adRec=o=>{const r={};F.forEach(k=>{if(o[k]!==undefined)r[k]=o[k]});return r};
+ const refresh=()=>{window.CVrefresh&&window.CVrefresh()};
+ const isWeb=/^https?:$/.test(location.protocol);
+ let mode='local',ver=null,busy=false;const sent={cv:{},ad:{}};
+ /* ---- local fallback ---- */
+ const loadLocal=()=>{try{const d=JSON.parse(localStorage.getItem(KEY)||'null');
+   if(d&&Array.isArray(d.cv)){T.length=0;d.cv.forEach(t=>T.push(t));(d.ad||[]).forEach(s=>{const o=O.find(x=>x.id===s.id);if(o)Object.assign(o,s)})}}catch(e){}};
+ let last='';
+ const saveLocal=()=>{try{const j=JSON.stringify({cv:T,ad:O.map(adRec)});if(j!==last){localStorage.setItem(KEY,j);last=j}}catch(e){}};
+ /* ---- shared database ---- */
+ const apply=d=>{let n=0;
+  Object.entries(d.cv||{}).forEach(([id,j])=>{if(sent.cv[id]===j)return;const cur=T.find(t=>t.id===id);
+   if(cur&&sent.cv[id]!==undefined&&JSON.stringify(cur)!==sent.cv[id])return; /* ada perubahan lokal yang belum terkirim */
+   const v=JSON.parse(j);if(cur){Object.keys(cur).forEach(k=>delete cur[k]);Object.assign(cur,v)}else T.unshift(v);sent.cv[id]=j;n++});
+  Object.entries(d.ad||{}).forEach(([id,j])=>{if(sent.ad[id]===j)return;const o=O.find(x=>x.id===id);if(!o)return;
+   if(sent.ad[id]!==undefined&&JSON.stringify(adRec(o))!==sent.ad[id])return;Object.assign(o,JSON.parse(j));sent.ad[id]=j;n++});
+  return n};
+ const snapshot=()=>{T.forEach(t=>sent.cv[t.id]=sent.cv[t.id]??JSON.stringify(t));O.forEach(o=>sent.ad[o.id]=sent.ad[o.id]??JSON.stringify(adRec(o)))};
+ const push=async()=>{const body={cv:{},ad:{}};let n=0;
+  T.forEach(t=>{const j=JSON.stringify(t);if(j!==sent.cv[t.id]){body.cv[t.id]=j;n++}});
+  O.forEach(o=>{const j=JSON.stringify(adRec(o));if(j!==sent.ad[o.id]){body.ad[o.id]=j;n++}});
+  if(!n)return;const r=await fetch('/api/riwayat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+  if(!r.ok)throw new Error('simpan gagal '+r.status);const d=await r.json();
+  Object.assign(sent.cv,body.cv);Object.assign(sent.ad,body.ad)};
+ const pull=async()=>{const r=await fetch('/api/riwayat'+(ver!=null?'?since='+encodeURIComponent(ver):''),{cache:'no-store'});
+  if(!r.ok)throw new Error('baca gagal '+r.status);const d=await r.json();if(d.same)return 0;ver=d.ver;return apply(d)};
+ const tick=async()=>{if(busy)return;busy=true;try{await push();if(await pull())refresh();dot('ok')}catch(e){dot('err')}busy=false};
+ /* status kecil di judul Manajemen Aduan */
+ const dot=s=>{const h=document.querySelector('#adList .s-top');if(!h)return;let b=h.querySelector('.db-st');
+  if(!b){b=document.createElement('span');b.className='db-st';h.appendChild(b)}
+  b.className='db-st '+s;b.textContent=mode!=='db'?'● Tersimpan di browser ini':s==='err'?'● Database tidak terjangkau · mencoba lagi':'● Tersinkron · semua petugas'};
+ const start=async()=>{
+  if(isWeb){try{snapshot();const r=await fetch('/api/riwayat',{cache:'no-store'});
+    if(r.ok&&/json/.test(r.headers.get('content-type')||'')){const d=await r.json();if(d&&d.ok){mode='db';ver=d.ver;apply(d);refresh();dot('ok');
+     setInterval(tick,3000);window.addEventListener('pagehide',()=>{push().catch(()=>{})});return}}}catch(e){}}
+  mode='local';loadLocal();refresh();dot('ok');setInterval(saveLocal,1500);window.addEventListener('pagehide',saveLocal)};
+ window.ICChistoryMode=()=>mode;
+ window.ICChistoryReset=async()=>{if(mode==='db'){try{await fetch('/api/riwayat',{method:'DELETE'})}catch(e){}}
+  localStorage.removeItem(KEY);last='';location.reload()};
+ start();
 }}
 
 {

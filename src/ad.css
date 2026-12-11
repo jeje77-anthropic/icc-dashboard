@@ -99,3 +99,4 @@
 .ad-rp textarea{width:100%;margin-top:5px;background:#0a2040;color:inherit;border:1px solid #2a4a78;border-radius:8px;padding:8px;font:inherit;font-size:13px;resize:vertical}
 .ad-rpb{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 4px}.ad-rpb small{margin-right:auto;opacity:.7}
 .ad-rst{margin-left:8px;font-size:11.5px;color:#9fb3cf;cursor:pointer;text-decoration:underline}
+.db-st{font-size:11.5px;margin-left:10px;color:#27D89A}.db-st.err{color:#ff8a95}

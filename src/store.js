@@ -1,15 +1,47 @@
-{/* Simpan riwayat aduan, utas medsos dan disposisi di browser (localStorage) supaya tetap ada setelah halaman dimuat ulang. DEMO. */
+{/* Riwayat aduan, utas medsos dan disposisi.
+   Di Vercel: disimpan di database bersama (/api/riwayat) supaya semua petugas melihat data yang sama.
+   Di tempat lain (mis. file lokal): disimpan di browser ini saja (localStorage). DEMO. */
 const KEY='icc-history-v1',T=window.CVdata,O=window.ADdata;
 if(T&&O){
- try{const d=JSON.parse(localStorage.getItem(KEY)||'null');
-  if(d&&Array.isArray(d.cv)){T.length=0;d.cv.forEach(t=>T.push(t));
-   const num=(a,re)=>a.reduce((m,x)=>{const k=String(x).match(re);return k?Math.max(m,+k[1]):m},0);
-   window.CVbump&&window.CVbump(num(T.map(t=>t.id),/MS-0?(\d+)/),num(T.map(t=>t.tick||''),/AD-(\d+)/));
-   (d.ad||[]).forEach(s=>{const o=O.find(x=>x.id===s.id);if(o)Object.assign(o,s)})}
- }catch(e){}
- const F=['id','st','ct','resp','by','disp','escTo','log'];let last='';
- const save=()=>{try{const j=JSON.stringify({cv:T,ad:O.map(o=>{const r={};F.forEach(k=>{if(o[k]!==undefined)r[k]=o[k]});return r})});if(j!==last){localStorage.setItem(KEY,j);last=j}}catch(e){}};
- setInterval(save,1500);window.addEventListener('pagehide',save);
- window.ICChistoryReset=()=>{localStorage.removeItem(KEY);last='';location.reload()};
- window.CVrefresh&&window.CVrefresh();
+ const F=['id','st','ct','resp','by','disp','escTo','log'];
+ const adRec=o=>{const r={};F.forEach(k=>{if(o[k]!==undefined)r[k]=o[k]});return r};
+ const refresh=()=>{window.CVrefresh&&window.CVrefresh()};
+ const isWeb=/^https?:$/.test(location.protocol);
+ let mode='local',ver=null,busy=false;const sent={cv:{},ad:{}};
+ /* ---- local fallback ---- */
+ const loadLocal=()=>{try{const d=JSON.parse(localStorage.getItem(KEY)||'null');
+   if(d&&Array.isArray(d.cv)){T.length=0;d.cv.forEach(t=>T.push(t));(d.ad||[]).forEach(s=>{const o=O.find(x=>x.id===s.id);if(o)Object.assign(o,s)})}}catch(e){}};
+ let last='';
+ const saveLocal=()=>{try{const j=JSON.stringify({cv:T,ad:O.map(adRec)});if(j!==last){localStorage.setItem(KEY,j);last=j}}catch(e){}};
+ /* ---- shared database ---- */
+ const apply=d=>{let n=0;
+  Object.entries(d.cv||{}).forEach(([id,j])=>{if(sent.cv[id]===j)return;const cur=T.find(t=>t.id===id);
+   if(cur&&sent.cv[id]!==undefined&&JSON.stringify(cur)!==sent.cv[id])return; /* ada perubahan lokal yang belum terkirim */
+   const v=JSON.parse(j);if(cur){Object.keys(cur).forEach(k=>delete cur[k]);Object.assign(cur,v)}else T.unshift(v);sent.cv[id]=j;n++});
+  Object.entries(d.ad||{}).forEach(([id,j])=>{if(sent.ad[id]===j)return;const o=O.find(x=>x.id===id);if(!o)return;
+   if(sent.ad[id]!==undefined&&JSON.stringify(adRec(o))!==sent.ad[id])return;Object.assign(o,JSON.parse(j));sent.ad[id]=j;n++});
+  return n};
+ const snapshot=()=>{T.forEach(t=>sent.cv[t.id]=sent.cv[t.id]??JSON.stringify(t));O.forEach(o=>sent.ad[o.id]=sent.ad[o.id]??JSON.stringify(adRec(o)))};
+ const push=async()=>{const body={cv:{},ad:{}};let n=0;
+  T.forEach(t=>{const j=JSON.stringify(t);if(j!==sent.cv[t.id]){body.cv[t.id]=j;n++}});
+  O.forEach(o=>{const j=JSON.stringify(adRec(o));if(j!==sent.ad[o.id]){body.ad[o.id]=j;n++}});
+  if(!n)return;const r=await fetch('/api/riwayat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+  if(!r.ok)throw new Error('simpan gagal '+r.status);const d=await r.json();
+  Object.assign(sent.cv,body.cv);Object.assign(sent.ad,body.ad)};
+ const pull=async()=>{const r=await fetch('/api/riwayat'+(ver!=null?'?since='+encodeURIComponent(ver):''),{cache:'no-store'});
+  if(!r.ok)throw new Error('baca gagal '+r.status);const d=await r.json();if(d.same)return 0;ver=d.ver;return apply(d)};
+ const tick=async()=>{if(busy)return;busy=true;try{await push();if(await pull())refresh();dot('ok')}catch(e){dot('err')}busy=false};
+ /* status kecil di judul Manajemen Aduan */
+ const dot=s=>{const h=document.querySelector('#adList .s-top');if(!h)return;let b=h.querySelector('.db-st');
+  if(!b){b=document.createElement('span');b.className='db-st';h.appendChild(b)}
+  b.className='db-st '+s;b.textContent=mode!=='db'?'● Tersimpan di browser ini':s==='err'?'● Database tidak terjangkau · mencoba lagi':'● Tersinkron · semua petugas'};
+ const start=async()=>{
+  if(isWeb){try{snapshot();const r=await fetch('/api/riwayat',{cache:'no-store'});
+    if(r.ok&&/json/.test(r.headers.get('content-type')||'')){const d=await r.json();if(d&&d.ok){mode='db';ver=d.ver;apply(d);refresh();dot('ok');
+     setInterval(tick,3000);window.addEventListener('pagehide',()=>{push().catch(()=>{})});return}}}catch(e){}}
+  mode='local';loadLocal();refresh();dot('ok');setInterval(saveLocal,1500);window.addEventListener('pagehide',saveLocal)};
+ window.ICChistoryMode=()=>mode;
+ window.ICChistoryReset=async()=>{if(mode==='db'){try{await fetch('/api/riwayat',{method:'DELETE'})}catch(e){}}
+  localStorage.removeItem(KEY);last='';location.reload()};
+ start();
 }}
