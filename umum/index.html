@@ -868,6 +868,8 @@ details.st-more{margin-top:8px}details.st-more summary{cursor:pointer;font-size:
 .c-ck{display:flex;gap:6px;align-items:center;font-size:12px;margin-top:8px;color:#cfe3da}
 .c-auto{font-size:11px;color:#8fb3a6;margin-top:6px}
 .c-bt{display:flex;gap:6px;margin-top:8px}
+#cToAd.c-big{display:flex;width:100%;justify-content:center;align-items:center;gap:8px;margin-top:12px;padding:12px 14px;font-size:14px;font-weight:700;border-radius:10px;background:#f5c529;color:#10213f;border:0}
+#cToAd.c-big:hover{filter:brightness(1.06)}
 /* ===== Manajemen Aduan Publik (pemantauan) ===== */
 .ad-sub{font-size:12.5px;color:var(--sm)}.ad-sub b{color:#dbe6f5}
 .ad-fl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:11px 14px}
@@ -3825,7 +3827,7 @@ function right(){
  const full=t.pub>=MAXPUB,hasPriv=t.ask.some(q=>q.tg.some(x=>/pribadi/.test(x[0])));
  const R=[['1 utas = 1 kasus','Semua balasan lanjutan menempel di nomor kasus yang sama.',0],['Maksimal '+MAXPUB+' balasan publik','Setelah itu tawarkan pindah ke DM supaya tidak jadi debat terbuka.',full],['Data pribadi selalu lewat DM','Nomor kartu, plat, nomor HP tidak pernah diminta di komentar.',hasPriv],['Satu utas, satu petugas','Utas dikunci agar tidak dibalas dua orang. Ganti shift membawa ringkasan.',t.own&&t.own!==ME],['Tutup dengan sopan','Kirim pesan penutup. Tanpa balasan '+CLOSEH+' jam → selesai otomatis.',t.st==='tunggu'],['AI menyarankan, petugas mengirim','Tidak ada balasan yang terkirim tanpa klik petugas.',0]];
  const DS=(t.disp||[]);
- el.innerHTML=`<div class="s-c"><div class="s-ch"><h3>🎫 Tiket aduan</h3></div><div class="c-kv"><span>No. tiket</span><b>${t.tick?esc(t.tick):'Belum dibuat'}</b><span>Disposisi</span><b>${DS.length?DS.map(d=>esc(d.to)+' · '+(d.st==='selesai'?'selesai':'belum')).join('<br>'):'Belum didisposisi'}</b>${t.escTo?`<span>Eskalasi</span><b>${esc(t.escTo)}</b>`:''}</div><button class="s-btn sm" id="cToAd" style="margin-top:8px">🎫 Buka tiket · disposisi ke unit / anak usaha</button></div>
+ el.innerHTML=`<div class="s-c"><div class="s-ch"><h3>🎫 Tiket aduan</h3></div><div class="c-kv"><span>No. tiket</span><b>${t.tick?esc(t.tick):'Belum dibuat'}</b><span>Disposisi</span><b>${DS.length?DS.map(d=>esc(d.to)+' · '+(d.st==='selesai'?'<span style="color:#7ee2a8">laporan masuk</span>':'<span style="color:'+(d.due&&d.due<Date.now()?'#ff8a95':'#ffd36b')+'">'+esc(window.ADtenggat?ADtenggat(d):'belum')+'</span>')).join('<br>'):'Belum didisposisi'}</b>${t.escTo?`<span>Eskalasi</span><b>${esc(t.escTo)}</b>`:''}</div><button class="s-btn c-big" id="cToAd">🎫 Buka tiket · disposisi ke unit / anak usaha</button></div>
  <div class="s-c"><div class="s-ch"><h3>✦ Ringkasan utas <small>dibuat AI</small></h3></div><p class="c-sum">${t.sum}</p></div>
  <div class="s-c"><div class="s-ch"><h3>Yang perlu dijawab sekarang</h3></div>${t.ask.length?t.ask.map((q,i)=>`<div class="c-q"><div class="t"><b>${i+1}. ${esc(q.h)}</b>${q.tg.map(x=>`<span class="cp ${x[1]}">${esc(x[0])}</span>`).join('')}</div><p>${esc(q.p)}</p><div class="act">→ ${esc(q.a)}</div></div>`).join(''):'<p class="c-sum">Tidak ada pertanyaan yang menunggu jawaban.</p>'}</div>
  <div class="s-c"><div class="s-ch"><h3>Konteks pengguna</h3></div><div class="c-kv"><span>Kasus sebelumnya</span><b>${esc(t.hist)}</b><span>Sentimen utas</span><b>${esc(t.sent)}</b><span>Tiket terkait</span><b>${t.tick?esc(t.tick):'—'}</b><span>Petugas</span><b>${t.own?esc(t.own):'Belum ada'}</b></div></div>
@@ -3877,6 +3879,10 @@ window.CVopen=id=>{if(get(id)){cur=id;tab=get(id).st}window.ICCshow('cv')};
  if(ad&&!$('#cvNav')){const n=document.createElement('div');n.className='nv';n.id='cvNav';n.style.cursor='pointer';n.innerHTML='<span class="ic">💬</span>Percakapan Medsos<span class="bd"></span>';n.onclick=()=>window.ICCshow('cv');ad.after(n);badge()}}
 }
 
+window.ADtenggat=d=>{if(!d||!d.due)return d&&(d.late||d.batas)||'';const now=Date.now(),t=new Date(d.due),hh=String(t.getHours()).padStart(2,'0')+'.'+String(t.getMinutes()).padStart(2,'0');
+ const hari=t.toDateString()===new Date().toDateString()?'hari ini':(t.toDateString()===new Date(now+864e5).toDateString()?'besok':t.toLocaleDateString('id-ID',{day:'numeric',month:'short'}));
+ const m=Math.round(Math.abs(d.due-now)/6e4),dur=m>=60?Math.floor(m/60)+' j '+(m%60)+' mnt':m+' mnt';
+ return d.due<now?'lewat tenggat '+dur+' · seharusnya '+hh+' '+hari:'laporan paling lambat '+hh+' '+hari+' · sisa '+dur};
 {
 /* Manajemen Aduan Publik: monitor only. Medsos status comes from Percakapan Medsos; disposisi & eskalasi start here. DEMO DATA. */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -4016,7 +4022,7 @@ function det(){
   <div class="ad-bt">${r.cv?'<button class="s-btn sm" id="aToCv">💬 Buka di Percakapan Medsos ↗</button><button class="s-btn sm" id="aToPb">📢 Buat info publik</button>':`<span class="ad-why">Ditangani lewat ${CH[r.ch][0]}.</span><button class="s-btn sm" id="aToPb">📢 Buat info publik</button>`}${!done&&r.disp.some(d=>d.st!=='selesai')?'<button class="s-btn sm" id="aRem">🔔 Ingatkan unit</button>':''}</div>
  </div><div>
   <div class="ad-box"><h4>↳ Disposisi ke unit / anak usaha</h4>
-   ${r.disp.length?`<div class="ad-dl">${r.disp.map((d,j)=>`<div><span class="ap ${d.st==='selesai'?'g':'p'}">${d.st==='selesai'?'Laporan masuk':'Menunggu'}</span>${esc(d.to)}<em style="color:${d.late?'#ff8a95':'#9fb3cf'}">${esc(d.st==='selesai'?(d.repAt?'laporan '+d.repAt:''):(d.late||d.batas||''))}</em>${d.rep?`<p class="ad-rep">📄 ${esc(d.rep)}</p>`:''}${d.st!=='selesai'&&!done?(repOpen===j?`<div class="ad-repf"><label>Laporan penyelesaian dari unit<textarea id="aRepX" rows="2">${esc(repDef(r))}</textarea></label><div class="ad-bt"><button class="s-btn sm y" id="aRepS" data-j="${j}">Simpan laporan unit</button><button class="s-btn sm" id="aRepC">Batal</button></div></div>`:`<button class="s-btn sm ad-repb" data-rp="${j}">📄 Catat laporan penyelesaian unit</button>`):''}</div>`).join('')}</div>`:''}
+   ${r.disp.length?`<div class="ad-dl">${r.disp.map((d,j)=>`<div><span class="ap ${d.st==='selesai'?'g':'p'}">${d.st==='selesai'?'Laporan masuk':'Menunggu'}</span>${esc(d.to)}<em style="color:${d.late?'#ff8a95':'#9fb3cf'}">${esc(d.st==='selesai'?(d.repAt?'laporan '+d.repAt:''):(window.ADtenggat?ADtenggat(d):(d.late||d.batas||'')))}</em>${d.rep?`<p class="ad-rep">📄 ${esc(d.rep)}</p>`:''}${d.st!=='selesai'&&!done?(repOpen===j?`<div class="ad-repf"><label>Laporan penyelesaian dari unit<textarea id="aRepX" rows="2">${esc(repDef(r))}</textarea></label><div class="ad-bt"><button class="s-btn sm y" id="aRepS" data-j="${j}">Simpan laporan unit</button><button class="s-btn sm" id="aRepC">Batal</button></div></div>`:`<button class="s-btn sm ad-repb" data-rp="${j}">📄 Catat laporan penyelesaian unit</button>`):''}</div>`).join('')}</div>`:''}
    ${done?'<p class="ad-why" style="margin-top:6px">Aduan sudah selesai. Disposisi baru tidak diperlukan.</p>':`<div class="ad-ff" style="margin-top:${r.disp.length?10:0}px"><label>Tujuan<select id="aTo">${optHtml}</select></label><label>Sifat<span class="ad-seg" id="aSf"><em>Biasa</em><em class="on">Segera</em><em>Sangat segera</em></span></label>
    <label>Batas tanggapan<select id="aBt"><option>3 jam</option><option selected>1 × 24 jam</option><option>2 × 24 jam</option><option>3 × 24 jam</option></select></label><label>Tembusan<select id="aTb"><option>—</option><option selected>Pimpinan CC</option><option>Corporate Secretary</option></select></label></div>
    <label class="ad-full">Catatan untuk unit<textarea id="aNt">Mohon ditindaklanjuti: ${esc(r.kat.toLowerCase())} di ${esc(r.ruas)}. Kronologi${r.tick?' dan tiket':''} terlampir.</textarea></label>
@@ -4044,7 +4050,7 @@ function det(){
  $$('#aLv span').forEach(e=>e.onclick=()=>$$('#aLv span').forEach(x=>x.classList.toggle('on',x===e)));
  $('#aDisp')?.addEventListener('click',()=>{const to=$('#aTo').value,sf=$('#aSf .on').textContent,bt=$('#aBt').value;
   if(r.disp.some(d=>d.to===to&&d.st!=='selesai'))return ICC.toast('Aduan ini sudah didisposisi ke '+esc(to),'o');
-  r.disp.push({to,st:'belum',batas:'batas '+bt});r.log.push({t:clock(),x:'Didisposisi ke '+to+' · '+sf.toLowerCase()+' · batas '+bt,k:'p'});
+  const jm=/3 jam/.test(bt)?3:24*(parseInt(bt)||1);r.disp.push({to,st:'belum',batas:'batas '+bt,at:Date.now(),due:Date.now()+jm*3600e3});r.log.push({t:clock(),x:'Didisposisi ke '+to+' · '+sf.toLowerCase()+' · batas '+bt,k:'p'});
   if(r.cv)r.cv.disp=r.disp;audit('Disposisi',r.id+' → '+to);const kb=$('#aKb')&&$('#aKb').checked;if(kb)notify(r,dispMsg(r,to),'Kabar disposisi');window.BEaksi&&BEaksi(r,'disposisi',{ke:to,sifat:sf,batas:bt,catatan:($('#aNt')||{}).value||'',kabari:!!kb,teks:kb?dispMsg(r,to):undefined});ICC.toast('Disposisi terkirim ke '+esc(to)+(kb?' · pelapor sudah dikabari':''));window.CVrefresh&&window.CVrefresh();det()});
  const kpv=()=>{const p=$('#aKbPv');if(p)p.textContent=$('#aKb').checked?'“'+dispMsg(r,$('#aTo').value)+'”':''};$('#aTo')?.addEventListener('change',kpv);$('#aKb')?.addEventListener('change',kpv);kpv();
  $$('[data-rp]').forEach(b=>b.onclick=()=>{repOpen=+b.dataset.rp;det()});$('#aRepC')?.addEventListener('click',()=>{repOpen=-1;det()});

@@ -68,3 +68,5 @@
 .c-ck{display:flex;gap:6px;align-items:center;font-size:12px;margin-top:8px;color:#cfe3da}
 .c-auto{font-size:11px;color:#8fb3a6;margin-top:6px}
 .c-bt{display:flex;gap:6px;margin-top:8px}
+#cToAd.c-big{display:flex;width:100%;justify-content:center;align-items:center;gap:8px;margin-top:12px;padding:12px 14px;font-size:14px;font-weight:700;border-radius:10px;background:#f5c529;color:#10213f;border:0}
+#cToAd.c-big:hover{filter:brightness(1.06)}
