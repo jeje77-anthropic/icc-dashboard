@@ -184,6 +184,8 @@ window.CVreply=(id,x)=>{const t=get(id);if(!t)return false;x=String(x||'').trim(
  t.own=ME;t.msgs.forEach(m=>m.nw=0);t.msgs.push({w:'us',t:clock(),by:ME,x});t.pub++;t.sla=null;if(t.resp==null)t.resp=1;
  t.dr=[];t.ask=[];if(t.st!=='dm'){t.st='tunggu';t.wait=0}t.sum+=' Dibalas dari tiket '+(t.tick||t.id)+' pukul '+clock()+'.';
  lg(t,'Dibalas '+ME+' dari tiket Manajemen Aduan','y');audit('Balasan dikirim',t.id+' → '+t.u+' (dari tiket)');ICC.toast('Balasan terkirim ke '+esc(t.u));window.CVrefresh&&window.CVrefresh();return true};
+window.CVnotify=(id,x,what)=>{const t=get(id);if(!t)return false;t.msgs.forEach(m=>m.nw=0);t.msgs.push({w:'us',t:clock(),by:ME,x,auto:1});t.pub++;t.sla=null;t.own=t.own||ME;if(t.resp==null)t.resp=1;
+ t.dr=[];t.ask=[];if(t.st!=='dm'&&t.st!=='selesai'){t.st='tunggu';t.wait=0}lg(t,(what||'Kabar status')+' dikirim ke '+t.u,'y');audit(what||'Kabar status',t.id+' → '+t.u);window.CVrefresh&&window.CVrefresh();return true};
 window.CVcloseQ=(id,ty)=>{const t=get(id);if(!t)return false;if(t.own&&t.own!==ME){ICC.toast('Utas ini sedang dipegang '+esc(t.own),'o');return false}
  t.own=t.own||ME;t.st='selesai';t.closeType=ty||'tuntas';t.sla=null;t.dr=[];t.ask=[];lg(t,'Ditandai selesai dari tiket · '+(ty==='tiket'?'lewat tiket':'tuntas'),'g');audit('Utas ditandai selesai',t.id+' (dari tiket)');window.CVrefresh&&window.CVrefresh();return true};
 window.CVfromSL=(c,topic)=>{let t=T.find(x=>x.slId===c.id);
