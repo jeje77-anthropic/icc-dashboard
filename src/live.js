@@ -7,7 +7,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const CH={X:['X','#111'],IG:['IG','linear-gradient(135deg,#f5c529,#3767d0)'],FB:['f','#3969d1'],TT:['TT','#111'],TH:['@','#5b4bb7']};
 const LAB={Keluhan:'k',Pertanyaan:'q',Apresiasi:'a'};
 const POOL=[
- {pf:'X',u:'@andra_demo',rd:'jakci',f:.55,ruas:'Japek · KM 47',kat:'Info lalu lintas',type:'Pertanyaan',sent:'neu',x:'KM 47 arah Cikampek sudah dibuka lagi belum lajurnya? Mau berangkat sekarang.'},
+ {pf:'X',u:'@andra_demo',rd:'jakci',f:.55,ruas:'Japek · KM 47',kat:'Info lalu lintas',type:'Pertanyaan',sent:'neu',x:'KM 47 arah Cikampek sudah dibuka lagi belum lajurnya? Mau berangkat sekarang. #TolJapekKM47'},
+ {pf:'X',u:'@bimo_demo',rd:'jakci',f:.56,ruas:'Japek · KM 47',kat:'Kecelakaan',type:'Keluhan',sent:'neg',x:'Ada kecelakaan di KM 47 arah Cikampek, lajur kanan ketutup, antre panjang #TolJapekKM47'},
  {pf:'IG',u:'@nadia.demo',rd:'jakci',f:.92,ruas:'Japek · GT Cikampek Utama',kat:'Antrean gerbang',type:'Keluhan',sent:'neg',x:'Antrean GT Cikampek Utama panjang banget, gardu yang buka cuma sedikit.'},
  {pf:'TT',u:'@mudik_demo',rd:'palik',f:.5,ruas:'Palikanci · KM 200',kat:'Info lalu lintas',type:'Pertanyaan',sent:'neu',x:'Pekerjaan jalan di Palikanci sampai jam berapa ya? Lajur kanan ditutup.'},
  {pf:'X',u:'@bayu_demo',rd:'jago',f:.6,ruas:'Jagorawi · KM 30',kat:'Penerangan jalan',type:'Keluhan',sent:'neg',x:'Lampu jalan KM 30 arah Bogor mati lagi, gelap banget malam ini.'},
