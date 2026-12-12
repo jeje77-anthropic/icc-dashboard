@@ -222,7 +222,7 @@ function rGuide(){const sw=[['#0B2A5C','Navy utama'],['#06162D','Navy gelap'],['
  $('#pGd').innerHTML=`<div class="pb-gl"><b>Setiap post wajib memuat</b><ol><li>Label resmi + jam update</li><li>KM, arah, lajur, jadwal, status</li><li>Estimasi (atau “belum diketahui”)</li><li>Saran untuk pengguna</li><li>Tautan detail ke ${esc(APP)}</li></ol></div>
  <details class="st-more"><summary>Format per kanal</summary><div class="pb-gl"><ul><li>Story: 3 frame + polling</li><li>X: ≤ 280 karakter</li><li>Threads: satu utas, diperbarui</li><li>Facebook: post + tautan</li><li>TikTok: video 15 detik</li><li>${esc(APP)} &amp; WhatsApp: notifikasi + detail</li><li>Maps/Waze: feed lajur ditutup</li><li>DMS: 3 baris pendek</li></ul></div></details>
  <div class="pb-gs">${sw.map(s=>`<div><i style="background:${s[0]}"></i><b>${s[1]}</b></div>`).join('')}</div><div class="pb-gk"><div>${Object.values(CAT).map(T=>`<span style="--c:${T.c}"><i></i>${T.n}</span>`).join('')}</div></div>`}
-function render(){bind();const e=cur();gen(e);rForm(e);rGate(e);rFlow(e);rOut(e);rCs(e);rQ();pkuStrip()}
+function render(){bind();const e=cur();gen(e);rForm(e);rGate(e);rFlow(e);rOut(e);rCs(e);rQ()}
 const light=()=>{const e=cur();rGate(e);rFlow(e);rOut(e);rCs(e);rQ();$('#pE').options[$('#pE').selectedIndex].text=e.id+' · '+(e.pk||CAT[e.cat].n).slice(0,34)};
 window.PBrender=render;
 
@@ -252,10 +252,27 @@ window.PBfromRuas=o=>{window.ICCshow('pb');bind();const rn=String(o.ruas||'').re
 
 /* ---------- nota pekerjaan dari anak usaha (portal unit) -> Multichannel ---------- */
 const PKK='icc-pku';
-const pkuSave=()=>{try{localStorage.setItem(PKK,JSON.stringify(E.filter(e=>e.unit).map(e=>{const o={};['id','cat','st','ruas','km','arah','nl','cl','mu','se','pk','es','sa','src','up','unit','unitN','nd','cat2','stt','th','seen','note','ver'].forEach(k=>o[k]=e[k]);o.t0=+e.t0;o.t1=+e.t1;return o})))}catch(x){}};
+const pkuSave=()=>{try{localStorage.setItem(PKK,JSON.stringify(E.filter(e=>e.unit).map(e=>{const o={};['id','cat','st','ruas','km','arah','nl','cl','mu','se','pk','es','sa','src','up','unit','unitN','nd','cat2','stt','th','seen','note','ver','raw','via','v1','clashOk','asked','tm'].forEach(k=>o[k]=e[k]);o.t0=+e.t0;o.t1=+e.t1;return o})))}catch(x){}};
 const pkuLoad=()=>{let A=[];try{A=JSON.parse(localStorage.getItem(PKK)||'[]')}catch(x){}
  A.forEach(o=>{const f=E.find(e=>e.id===o.id);if(f){Object.assign(f,o,{t0:new Date(o.t0),t1:new Date(o.t1)});return}E.unshift(Object.assign(o,{t0:new Date(o.t0),t1:new Date(o.t1),ver:o.ver||1}))})};
+/* contoh nota masuk (DEMO) */
+const puUnit=(re,fb)=>{let L=[];try{['Japek · KM 47','Cipularang · KM 88','JORR · KM 21'].forEach(ru=>['Penerangan jalan / PJU','Jalan rusak / berlubang','Info lalu lintas'].forEach(k=>(JMDISP({ruas:ru,kat:k,x:''}).groups||[]).forEach(([,it])=>it.forEach(u=>L.push(u)))))}catch(x){}return L.find(u=>re.test(u))||L.find(u=>/^(Anak usaha|Pengelola ruas) · /.test(u))||fb};
+const unN=u=>String(u).replace(/^(Anak usaha|Pengelola ruas|Regional|Kantor pusat) · /,'');
+const pkSeed=()=>{const U1=puUnit(/^Anak usaha · .*(Maintenance|Pemeliharaan)/,'Anak usaha · Pemeliharaan Jalan'),U2=puUnit(/^Pengelola ruas · /,'Anak usaha · Pemeliharaan Jalan');const d1=at(1,22),d1e=at(2,5),d4=at(4,23),d4e=at(5,4),d6=at(6,21),d6e=at(7,4);
+ return[
+ {id:'PU-DEMO-1',cat:'pres',st:'Rencana',ruas:'Jakarta–Cikampek',km:'39',arah:'Cikampek',nl:'',cl:'1',mu:loc(d1),se:'',pk:'Pemeliharaan sambungan siar muai',es:'',sa:'',src:5,unit:U1,unitN:unN(U1),nd:'',via:'WhatsApp',raw:'Selamat pagi, info besok malam ada pemeliharaan sambungan siar muai di Japek arah Cikampek sekitar KM 39, tutup 1 lajur ya, mulai jam 10 malam sampai subuh. Terima kasih.',stt:'Menunggu pemeriksaan Pusat',seen:0,tm:45},
+ {id:'PU-DEMO-2',cat:'pres',st:'Rencana',ruas:'Jakarta–Cikampek',km:'41+000 s.d. 41+100',arah:'Cikampek',nl:'4',cl:'1',mu:loc(at(1,23)),se:loc(at(2,3)),pk:'Penambalan lubang lajur 1',es:'',sa:'',src:5,unit:U1,unitN:unN(U1),nd:'ND-0412/PML/XII/2026',via:'Portal unit',raw:'Nota dinas ND-0412/PML/XII/2026: penambalan lubang lajur 1 KM 41+000 s.d. 41+100 arah Cikampek, mulai 23.00 sampai 03.00.',stt:'Menunggu pemeriksaan Pusat',seen:0,tm:420},
+ {id:'PU-DEMO-3',cat:'pres',st:'Rencana',ruas:'Cipularang',km:'91+200 s.d. 91+350',arah:'Bandung',nl:'3',cl:'1',mu:loc(d6),se:loc(d6e),pk:'Perbaikan expansion joint',es:'+5–10 mnt pukul 21.00–23.00',sa:'Kurangi kecepatan · Ikuti rambu & arahan petugas',src:6,unit:U1,unitN:unN(U1),nd:'ND-0388/RUAS/XII/2026',via:'Email',raw:'Dengan hormat, kami sampaikan rencana perbaikan expansion joint Cipularang KM 91+200 s.d. 91+350 arah Bandung, lajur 1 dari 3 ditutup.',stt:'Diverifikasi '+OPS,seen:1,tm:1300}
+ ].map(o=>Object.assign(o,{up:upNow(),t0:ago(o.tm),t1:ago(o.tm),ver:1,th:[{t:'',dr:'unit',x:o.raw}]}))};
+pkSeed().forEach(o=>{if(!E.find(e=>e.id===o.id))E.push(o)});
+/* data preservasi lama: asalnya nota anak usaha, masuk lewat Pekerjaan Unit */
+[['JPK-1209','ND-0371/PML/XII/2026','Email','Dengan hormat, kami sampaikan rencana rekonstruksi perkerasan Jakarta–Cikampek KM 39+000 arah Cikampek, lajur 2 dari 4 ditutup, mulai besok pukul 22.00 sampai lusa pukul 05.00 WIB.','Diverifikasi '+OPS,6],
+ ['JGR-1211','ND-0379/RUAS/XII/2026','Portal unit','Rencana preservasi Jakarta–Tangerang KM 26+500 s.d. 26+400 arah Jakarta, lajur 2 dari 3 ditutup. Jadwal terlampir.','Diverifikasi '+OPS,6],
+ ['JPK-1210','ND-0384/PML/XII/2026','WhatsApp','Info, minggu ini ada overlay di Japek KM 52+905 arah Jakarta. Jadwal menyusul ya.','Menunggu pemeriksaan Pusat',1]
+].forEach(([id,nd,via,raw,stt,src])=>{const e=E.find(x=>x.id===id);if(e&&!e.unit){const u=puUnit(/^Anak usaha · .*(Maintenance|Pemeliharaan)/,'Anak usaha · Pemeliharaan Jalan');Object.assign(e,{unit:u,unitN:unN(u),nd,via,raw,stt,src,seen:1,tm:e.tm||1200})}});
 pkuLoad();
+setTimeout(()=>{if(typeof JMDISP!=='function')return;const U1=puUnit(/^Anak usaha · .*(Maintenance|Pemeliharaan)/,''),U2=puUnit(/^Pengelola ruas · /,'');
+ [['PU-DEMO-1',U1],['PU-DEMO-2',U1],['PU-DEMO-3',U1],['JPK-1209',U1],['JGR-1211',U1],['JPK-1210',U1]].forEach(([id,u])=>{const e=E.find(x=>x.id===id);if(e&&u&&!e._fx){e.unit=u;e.unitN=unN(u);e._fx=1}})},0);
 window.addEventListener('storage',ev=>{if(ev.key===PKK){pkuLoad();try{if(!$('#pbv').hidden)render()}catch(x){}}});
 const wib=()=>new Date().toLocaleTimeString('id-ID',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit'}).replace(':','.');const pkTh=(e,dr,x)=>{(e.th=e.th||[]).push({t:wib(),dr,x})};
 window.PKUsend=(o,unit,unitN)=>{const n=E.filter(e=>e.unit).length+1,id='ND-'+String(100+n);
@@ -266,6 +283,15 @@ function pkuStrip(){const v=$('#pbv .pb-v');if(!v)return;let w=$('#pkuIn');if(!w
  const A=E.filter(e=>e.unit&&e.stt!=='Info diterbitkan');w.hidden=!A.length;if(!A.length)return;
  w.innerHTML=`<div class="pku-h"><b>📨 Nota pekerjaan dari anak usaha</b><span>${A.length} perlu diproses</span></div>`+A.map(e=>`<div class="pku-r ${e.id===S.eid?'on':''}"><span class="pku-id">${esc(e.id)}</span><span class="pku-x"><b>${esc(e.pk||CAT[e.cat].n)} · ${esc(e.ruas)} KM ${esc(e.km)}</b><em>${esc(e.unitN||e.unit)} · ${esc(e.nd||'')} · ${esc(e.stt)}</em></span>${e.seen?'':'<i class="pku-nw">Baru</i>'}<button type="button" class="s-btn sm ${e.id===S.eid?'':'y'}" data-pku="${esc(e.id)}">${e.id===S.eid?'Sedang dibuka':'Periksa'}</button></div>`).join('');
  $$('[data-pku]',w).forEach(b=>b.onclick=()=>window.PKUopen(b.dataset.pku))}
+window.PKUall=()=>E.filter(e=>e.unit);
+window.PKUget=id=>E.find(e=>e.id===id&&e.unit);
+window.PKUseen=id=>{const e=window.PKUget(id);if(!e||e.seen)return;e.seen=1;if(e.stt==='Menunggu pemeriksaan Pusat'){e.stt='Sedang diperiksa Pusat';pkTh(e,'icc','Nota diterima Corporate Communication Pusat dan sedang diperiksa.')}pkuSave()};
+window.PKUverify=id=>{const e=window.PKUget(id);if(e)pkuAsk(e,gate(e))};
+window.PKUmsg=(id,x,fix)=>{const e=window.PKUget(id);if(!e)return;pkTh(e,'icc',x);e.asked=1;e.stt='Menunggu jawaban unit';log('Pertanyaan ke unit',e.id);pkuSave();
+ setTimeout(()=>{if(fix)Object.assign(e,fix);pkTh(e,'unit',fix&&fix._x||'Siap, data sudah kami lengkapi.');delete e._x;e.stt=e.src===6?'Diverifikasi '+OPS:'Sedang diperiksa Pusat';e.up=upNow();pkuSave();try{changed(e)}catch(x){}ICC.toast('💬 '+(e.unitN||'Unit')+' menjawab pertanyaan '+e.id,'g');window.PUrender&&PUrender()},6000)};
+window.PKUclashOk=id=>{const e=window.PKUget(id);if(!e)return;e.clashOk=1;pkTh(e,'icc','Jadwal yang berdekatan sudah dikoordinasikan dengan unit.');log('Bentrok dikoordinasikan',e.id);pkuSave()};
+window.PKUtoPB=id=>{const e=window.PKUget(id);if(!e)return;if(!e.v1){e.v1=Date.now();e.stt='Disiapkan di Multichannel';pkTh(e,'icc','Info publik sedang disiapkan di Multichannel.');log('Nota → Multichannel',e.id);pkuSave()}window.ICCshow('pb');bind();S.eid=id;S.ch='ig_story';S.fr=0;render();toPrev()};
+window.PKUgate=id=>{const e=window.PKUget(id);return e?gate(e):null};
 window.PKUlist=unit=>E.filter(e=>e.unit===unit);
 window.PKUnew=()=>E.filter(e=>e.unit&&!e.seen);
 window.PKUopen=id=>{const e=E.find(x=>x.id===id);if(!e)return;e.seen=1;if(e.stt==='Menunggu pemeriksaan Pusat'){e.stt='Sedang diperiksa Pusat';pkTh(e,'icc','Nota diterima Corporate Communication Pusat dan sedang diperiksa.')}pkuSave();window.ICCshow('pb');bind();S.eid=id;render()};
@@ -274,7 +300,7 @@ function pkuAsk(e,g){const mm=g.miss.filter(x=>!/Sumber/.test(x)),miss=mm.length
  ICC.toast('↩ Permintaan verifikasi dikirim ke '+OPS+(miss?' · '+miss:''),'y');
  setTimeout(()=>{e.src=6;if(!e.es)e.es=e.cat==='ins'?'Antrean ±2 km, tambahan waktu ±20 mnt':'+10–15 mnt saat pekerjaan berlangsung';if(!e.sa)e.sa=e.cat==='ins'?'Kurangi kecepatan · Ikuti arahan petugas':'Kurangi kecepatan · Ikuti rambu & arahan petugas';e.up=upNow();e.stt='Diverifikasi '+OPS;
   pkTh(e,'sis',OPS+' memverifikasi lokasi dan lajur lewat CCTV, lalu menambahkan estimasi dampak.');log('Diverifikasi',e.id+' · '+OPS);pkuSave();changed(e);
-  ICC.toast('✓ '+OPS+' memverifikasi '+e.id+' · estimasi dampak ditambahkan','g');try{if(!$('#pbv').hidden&&cur()===e)render()}catch(x){}},6000)}
+  ICC.toast('✓ '+OPS+' memverifikasi '+e.id+' · estimasi dampak ditambahkan','g');window.PUrender&&PUrender();try{if(!$('#pbv').hidden&&cur()===e)render()}catch(x){}},6000)}
 function pkuPub(e,k){if(e.stt==='Info diterbitkan'){pkuSave();return}e.stt='Info diterbitkan';pkTh(e,'icc','Info publik sudah diterbitkan di kanal resmi. Terima kasih atas notanya.');log('Nota → info terbit',e.id);pkuSave();setTimeout(()=>{try{pkuStrip()}catch(x){}},50)}
 /* persetujuan di Review & Approval -> kanal yang disetujui siap terbit di Multichannel */
 window.PBapproved=(title,codes)=>{const id=String(title||'').split(' · ')[0],e=E.find(x=>x.id===id);if(!e||!e.t2)return 0;
@@ -284,8 +310,8 @@ window.PBapproved=(title,codes)=>{const id=String(title||'').split(' · ')[0],e=
  log('Disetujui di Review & Approval',e.id+' · '+n+' kanal siap terbit');if(e.unit){e.stt='Disetujui, siap terbit';pkuSave()}try{if(!$('#pbv').hidden)render()}catch(x){}return n};
 /* pusat: tanda nota baru di menu Multichannel */
 {const told=new Set();setInterval(()=>{if(window.ICC_UNIT)return;try{pkuLoad()}catch(x){}const N=E.filter(e=>e.unit&&!e.seen);
- const nv=[...document.querySelectorAll('.side .nv')].find(n=>/Multichannel/.test(n.textContent));if(nv){let b=nv.querySelector('.bd.pku');if(!b){b=document.createElement('span');b.className='bd pku';nv.appendChild(b)}b.textContent=N.length||'';b.style.display=N.length?'':'none'}
- N.forEach(e=>{if(told.has(e.id))return;told.add(e.id);if(document.documentElement.classList.contains('lg-lock'))return;ICC.toast('📨 Nota pekerjaan baru dari '+(e.unitN||e.unit)+': '+(e.pk||'')+' · '+e.ruas,'y')})},3000)}
+ const nv=document.getElementById('puNav');if(nv){let b=nv.querySelector('.bd.pku');if(!b){b=document.createElement('span');b.className='bd pku';nv.appendChild(b)}b.textContent=N.length||'';b.style.display=N.length?'':'none'}
+ N.forEach(e=>{if(told.has(e.id))return;told.add(e.id);if(document.documentElement.classList.contains('lg-lock'))return;ICC.toast('📨 Nota pekerjaan baru dari '+(e.unitN||e.unit)+' masuk ke Pekerjaan Unit: '+(e.pk||'')+' · '+e.ruas,'y')})},3000)}
 window.PBids=()=>E.map(e=>e.id);
 window.PBgo=id=>{window.ICCshow('pb');bind();if(E.find(x=>x.id===id))S.eid=id;render();toPrev()};
 /* link the approval card back to its preview */

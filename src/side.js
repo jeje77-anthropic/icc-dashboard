@@ -13,11 +13,12 @@ const P={
  kr:'M5 21V4M5 4h11l-2 4 2 4H5',
  rv:'M4 4h16v16H4zM8 12l3 3 5-6',
  pb:'M3 11 21 3l-6 18-3-8z',
+ pu:'M12 3 6 20h12zM8.6 14h6.8M10 9h4M4 20h16',
  ca:'M4 20V10M10 20V4M16 20v-7M21 20H3',
  au:'M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z',
  pg:'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1-2 2-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V20h-3v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1-2-2 .1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H4v-3h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1 2-2 .1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V4h3v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1 2 2-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1h.1v3h-.1a1.7 1.7 0 0 0-1.5 1z'};
-const MAP=[['Command Center','home'],['Agen AI','ai'],['Operasional','ops'],['Social Listening','sl'],['Media &','mr'],['Percakapan Medsos','cv'],['Manajemen Aduan','ad'],['Penanganan Krisis','kr'],['Review','rv'],['Multichannel','pb'],['Communication Analytics','ca'],['Audit','au'],['Pengaturan','pg']];
-const GR=[['Utama',['Command Center','Agen AI']],['Pantau',['Operasional','Social Listening','Media &']],['Layanan',['Percakapan Medsos','Manajemen Aduan','Penanganan Krisis']],['Publikasi',['Multichannel','Review']],['Analitik',['Communication Analytics']],['Administrasi',['Pengaturan','Audit']]];
+const MAP=[['Command Center','home'],['Agen AI','ai'],['Operasional','ops'],['Social Listening','sl'],['Media &','mr'],['Percakapan Medsos','cv'],['Manajemen Aduan','ad'],['Penanganan Krisis','kr'],['Review','rv'],['Pekerjaan Unit','pu'],['Multichannel','pb'],['Communication Analytics','ca'],['Audit','au'],['Pengaturan','pg']];
+const GR=[['Utama',['Command Center','Agen AI']],['Pantau',['Operasional','Social Listening','Media &']],['Layanan',['Percakapan Medsos','Manajemen Aduan','Penanganan Krisis']],['Publikasi',['Pekerjaan Unit','Multichannel','Review']],['Analitik',['Communication Analytics']],['Administrasi',['Pengaturan','Audit']]];
 const find=k=>[...side.querySelectorAll('.nv')].find(n=>n.textContent.includes(k));
 function icon(n,key){const ic=n.querySelector('.ic');if(!ic||ic.dataset.sv)return;ic.dataset.sv=1;const g=ic.textContent;ic.innerHTML='<i class="sd-g">'+g+'</i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+P[key]+'"/></svg>'}
 function lay(){
