@@ -45,3 +45,4 @@ html.icc-light #mapbox > .wr-k.wr-ov>div{background:rgba(255,255,255,.92)}
 .cc-wall{grid-template-columns:minmax(0,1fr)!important}
 .cc-wall>.wl-side{display:none!important}
 .cc-wall>.mapw,.cc-wall>.mleg{grid-column:1/-1!important}
+.pm-av.pm-avi{background:#fff!important;padding:2px;overflow:hidden}.pm-av.pm-avi img{width:100%;height:100%;object-fit:contain;display:block;border-radius:50%}

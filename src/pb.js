@@ -84,7 +84,7 @@ const wrap=(t,m)=>{const a=[];let l='';for(const w of String(t||'').split(/\s+/)
 const ml=(x,y,t,m,s,f,w,max=3,a='start')=>{let L=wrap(t,m);if(L.length>max){L=L.slice(0,max);L[max-1]=L[max-1].replace(/\s*\S*$/,'')+'…'}return{s:L.map((l,i)=>tx(x,y+i*s*1.18,l,s,f,w,a)).join(''),h:L.length*s*1.18}};
 const svg=(W,H,b,l)=>`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(l)}">${b}</svg>`;
 const bg=(W,H,c)=>`<rect width="${W}" height="${H}" fill="#0B2A5C"/><path d="M${W*.66} 0H${W}V${H}H${W*.32}Z" fill="#06162D" opacity=".5"/><path d="M${W*.92} -60L${W*.56} ${H+60}" stroke="#fff" stroke-width="7" stroke-dasharray="44 38" opacity=".12"/><rect y="${H-16}" width="${W}" height="16" fill="${c}"/>`;
-const head=(W,e,y=48,s=1)=>`<rect x="${55*s}" y="${y}" width="${72*s}" height="${72*s}" rx="${18*s}" fill="#FFC928"/>${tx(91*s,y+47*s,INI,32*s,'#0B2A5C',800,'middle')}${tx(145*s,y+30*s,BRAND.toUpperCase(),25*s,'#fff',800)}${tx(145*s,y+58*s,'INFO RESMI · '+HANDLE,18*s,'#c4d8ed',500)}<rect x="${W-55*s-280*s}" y="${y+10*s}" width="${280*s}" height="${52*s}" rx="${26*s}" fill="#FFC928"/>${tx(W-55*s-140*s,y+44*s,'Diperbarui '+e.up.replace(':','.')+' WIB',21*s,'#0B2A5C',800,'middle')}`;
+const head=(W,e,y=48,s=1)=>`${(window.ICC_LOGOS&&ICC_LOGOS.wordDark)?`<image href="${ICC_LOGOS.wordDark}" x="${55*s}" y="${y-4*s}" width="${270*s}" height="${70*s}" preserveAspectRatio="xMinYMid meet"/>${tx(55*s,y+86*s,'INFO RESMI · '+HANDLE,18*s,'#c4d8ed',500)}`:`<rect x="${55*s}" y="${y}" width="${72*s}" height="${72*s}" rx="${18*s}" fill="#FFC928"/>${tx(91*s,y+47*s,INI,32*s,'#0B2A5C',800,'middle')}${tx(145*s,y+30*s,BRAND.toUpperCase(),25*s,'#fff',800)}${tx(145*s,y+58*s,'INFO RESMI · '+HANDLE,18*s,'#c4d8ed',500)}`}<rect x="${W-55*s-280*s}" y="${y+10*s}" width="${280*s}" height="${52*s}" rx="${26*s}" fill="#FFC928"/>${tx(W-55*s-140*s,y+44*s,'Diperbarui '+e.up.replace(':','.')+' WIB',21*s,'#0B2A5C',800,'middle')}`;
 const tag=(x,y,c,t,s=1)=>`<rect x="${x}" y="${y}" width="${(t.length*15.5+52)*s}" height="${50*s}" rx="${25*s}" fill="${c}"/>${tx(x+26*s,y+34*s,t,22*s,'#06162D',800)}`;
 const row=(x,y,l,v,m=40,s=30)=>{const r=ml(x,y+34,v,m,s,'#0B2A5C',800,2);return{s:tx(x,y,l,19,'#667b92',700)+r.s,h:r.h+40}};
 function artFeed(e,W=1080,H=1080){const C=CAT[e.cat];let b=bg(W,H,C.c)+head(W,e)+tag(55,160,C.c,C.tag),y=280;
@@ -116,7 +116,8 @@ const txs=(x,y,t,s,f,w,a='middle')=>`<text x="${x}" y="${Math.round(y)}" font-si
 const LG=()=>window.ICC_LOGOS||null;let KID=0;
 function korTop(W,s=1,o=0){const L=LG();let b='';
  if(L&&L.mitra)b+=`<image href="${L.mitra}" x="${48*s}" y="${44*s+o}" width="${230*s}" height="${58*s}" preserveAspectRatio="xMinYMid meet"/>`;
- if(L&&L.brand)b+=`<image href="${L.brand}" x="${W-48*s-64*s}" y="${40*s+o}" width="${64*s}" height="${64*s}"/>`+tx(W-48*s-76*s,82*s+o,BRAND.replace(/\s+/g,'').toUpperCase(),30*s,'#0B2A5C',900,'end');
+ if(L&&L.word)b+=`<image href="${L.word}" x="${W-48*s-247*s}" y="${40*s+o}" width="${247*s}" height="${64*s}" preserveAspectRatio="xMaxYMid meet"/>`;
+ else if(L&&L.brand)b+=`<image href="${L.brand}" x="${W-48*s-64*s}" y="${40*s+o}" width="${64*s}" height="${64*s}"/>`+tx(W-48*s-76*s,82*s+o,BRAND.replace(/\s+/g,'').toUpperCase(),30*s,'#0B2A5C',900,'end');
  else b+=`<circle cx="${W-48*s-32*s}" cy="${72*s+o}" r="${32*s}" fill="#0B2A5C"/>`+tx(W-48*s-32*s,84*s+o,INI,28*s,'#FFC928',900,'middle')+tx(W-48*s-76*s,82*s+o,BRAND.toUpperCase(),28*s,'#0B2A5C',900,'end');
  return b}
 const korBg=(W,H,u)=>`<defs><linearGradient id="kg${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#eef4fb"/><stop offset="1" stop-color="#dbe7f5"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#kg${u})"/><circle cx="${W*.12}" cy="${H*.62}" r="${W*.28}" fill="#cfe0f3" opacity=".45"/><circle cx="${W*.9}" cy="${H*.48}" r="${W*.22}" fill="#fff3c4" opacity=".55"/>`;
@@ -149,7 +150,7 @@ const FRN={ig_story:['1 · Peringatan','2 · Dampak','3 · Tindakan'],tt:['Scene
 
 /* ---------- device chrome ---------- */
 const capH=(t,n)=>esc(t.length>n?t.slice(0,n).replace(/\s\S*$/,'')+'…':t).replace(/(#\w+)/g,'<i class="ht">$1</i>').replace(/\n/g,'<br>').replace(/\*([^*\n]+)\*/g,'<b>$1</b>').replace(/_([^_\n]+)_/g,'<i>$1</i>');
-const av=`<span class="pm-av">${INI}</span>`,bar=`<div class="pm-bar">${hm(new Date())}<span>5G ▮▮▮</span></div>`;
+const av=(window.ICC_LOGOS&&ICC_LOGOS.brand)?`<span class="pm-av pm-avi"><img src="${ICC_LOGOS.brand}" alt=""></span>`:`<span class="pm-av">${INI}</span>`,bar=`<div class="pm-bar">${hm(new Date())}<span>5G ▮▮▮</span></div>`;
 function device(e,k){const o=oc(e,k),cap=o.cap,f=S.fr,img=`<div class="pm-img pb-svgw">${art(e,k,f)}</div>`;
  if(k==='ig_story')return `<div class="pm-ph dk">${img}<div class="pm-sth"><div class="pm-pr">${[0,1,2].map(i=>`<i class="${i<=f?'on':''}"></i>`).join('')}</div><div class="pm-stu">${av}<b>${HN}</b><small>resmi · ${f===2?'baru saja':'2 mnt'}</small><span class="pm-r">✕</span></div></div><div class="pm-tap l" data-f="-1"></div><div class="pm-tap r" data-f="1"></div><div class="pm-stb"><span>Kirim pesan</span>♡ ➤</div></div>`;
  if(k==='tt')return `<div class="pm-ph dk">${img}<div class="pm-ttr">${av}<span>♥<small>0</small></span><span>💬<small>0</small></span><span>↗<small>Bagikan</small></span></div><div class="pm-ttb"><b>@${HN}</b><p>${capH(cap,90)}</p><small>♫ suara asli · ${esc(BRAND)}</small></div></div>`;
