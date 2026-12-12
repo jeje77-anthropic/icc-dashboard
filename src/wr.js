@@ -1,0 +1,84 @@
+/* ===== War room: angka di atas peta, pilihan periode, jumlah laporan per ruas, pekerjaan berlangsung. DEMO ===== */
+(function(){
+const box=document.getElementById('mapbox'),svg=document.getElementById('imap');if(!box||!svg)return;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const NS='http://www.w3.org/2000/svg';
+const RU={merak:'Tangerang–Merak',jakci:'Jakarta–Cikampek',jago:'Jagorawi',jorr:'JORR',cipu:'Cipularang',palik:'Palikanci',pant:'Pejagan–Pemalang',smgsolo:'Semarang–Solo',solong:'Solo–Ngawi',ngsby:'Ngawi–Kertosono',sbyprob:'Surabaya–Gempol',mlg:'Pandaan–Malang',bali:'Bali Mandara',medan:'Belmera',kual:'Medan–Kualanamu',balsam:'Balikpapan–Samarinda',manbit:'Manado–Bitung'};
+/* jumlah laporan per ruas per periode (DEMO). "hari" ditambah otomatis setiap ada laporan live */
+const C={
+ hari:{jakci:16,jorr:9,jago:5,cipu:4,palik:6,pant:3,smgsolo:4,solong:2,ngsby:3,sbyprob:7,merak:4,mlg:2,bali:1,medan:2,kual:1,balsam:1,manbit:0},
+ kmrn:{jakci:22,jorr:12,jago:7,cipu:6,palik:4,pant:5,smgsolo:3,solong:3,ngsby:2,sbyprob:5,merak:6,mlg:3,bali:2,medan:3,kual:1,balsam:2,manbit:1},
+ m7:{jakci:131,jorr:78,jago:44,cipu:39,palik:41,pant:27,smgsolo:30,solong:18,ngsby:21,sbyprob:46,merak:37,mlg:16,bali:11,medan:19,kual:8,balsam:12,manbit:5},
+ bln:{jakci:162,jorr:97,jago:55,cipu:47,palik:52,pant:33,smgsolo:38,solong:22,ngsby:26,sbyprob:58,merak:45,mlg:20,bali:14,medan:23,kual:10,balsam:15,manbit:6}};
+const K={hari:{resp:'8,5',sel:'92,4%'},kmrn:{resp:'9,8',sel:'97,1%'},m7:{resp:'10,4',sel:'96,4%'},bln:{resp:'11,2',sel:'96,2%'}};
+const WORK=[
+ {rd:'palik',f:.55,ruas:'Palikanci',km:'KM 188',x:'Preservasi rigid · lajur 1 ditutup',jam:'21.00–04.00',st:'berlangsung'},
+ {rd:'jakci',f:.3,ruas:'Jakarta–Cikampek',km:'KM 35–37',x:'Preservasi · lajur 2 ditutup',jam:'21.00–04.00',st:'berlangsung'},
+ {rd:'smgsolo',f:.4,ruas:'Semarang–Solo',km:'KM 452',x:'Perbaikan sambungan siar muai',jam:'09.00–15.00',st:'berlangsung'},
+ {rd:'jorr',f:.6,ruas:'JORR',km:'KM 27',x:'Pembersihan saluran · bahu jalan',jam:'22.00–03.00',st:'nanti malam'}];
+let P='hari';
+const BL=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+function tgl(){const t=(document.querySelector('.clock small')||{}).textContent||'';const m=t.match(/(\d{1,2})\s+(\w{3})\s+(\d{4})/);return m?{d:+m[1],b:m[2],y:m[3]}:{d:8,b:'Des',y:'2026'}}
+function jam(){return((document.querySelector('.clock b')||{}).textContent||'').slice(0,5).replace(':','.')}
+function rng(){const t=tgl(),H=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+ const dt=new Date(+t.y,BL.indexOf(t.b),t.d),day=x=>{const d=new Date(dt);d.setDate(d.getDate()-x);return d};
+ const f=d=>H[d.getDay()]+' '+d.getDate()+' '+BL[d.getMonth()]+' '+d.getFullYear();
+ if(P==='hari')return f(dt)+' · 00.00–'+jam()+' WIB';
+ if(P==='kmrn')return f(day(1))+' · 00.00–23.59 WIB';
+ if(P==='m7'){const a=day(6);return a.getDate()+' '+BL[a.getMonth()]+' – '+dt.getDate()+' '+BL[dt.getMonth()]+' '+t.y+' · 7 hari'}
+ return '1 – '+dt.getDate()+' '+BL[dt.getMonth()]+' '+t.y+' · bulan ini'}
+const sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
+function belum(){let n=0;(window.CVdata||[]).forEach(t=>{if(t.st!=='selesai'&&!(t.msgs||[]).some(m=>m.w==='us'))n++});(window.ADdata||[]).forEach(o=>{if(o.st==='belum')n++});return n}
+function insiden(){const S=(window.CC2&&CC2.SEG)||[];return S.filter(s=>s.st==='ambang'||s.st==='cek').length}
+
+/* ---------- HUD di atas peta ---------- */
+const hud=document.createElement('div');hud.className='wr-hud';box.appendChild(hud);
+const hint=box.querySelector('.mhint');if(hint)hint.style.display='none';
+const kp=document.querySelector('.main > .kpis');if(kp)kp.style.display='none';
+const LAB={hari:'Hari ini',kmrn:'Kemarin',m7:'7 hari',bln:'Bulan ini'};
+function hudDraw(){const c=C[P],k=K[P],pl=LAB[P].toLowerCase();
+ hud.innerHTML=`<div class="wr-top"><div class="wr-seg">${Object.keys(LAB).map(x=>`<button type="button" data-p="${x}" class="${x===P?'on':''}">${LAB[x]}</button>`).join('')}</div>
+ <div class="wr-rng"><b>Data: ${esc(rng())}</b><span>diperbarui ${esc(((document.querySelector('.clock b')||{}).textContent||'').slice(0,8))}</span></div></div>
+ <div class="wr-k">
+  <div><span>Laporan masuk <em>${pl}</em></span><b>${sum(c)}</b></div>
+  <div><span>Rata-rata respons <em>${pl}</em></span><b>${k.resp}<small> mnt</small></b></div>
+  <div><span>Selesai <em>${pl}</em></span><b>${k.sel}</b></div>
+  <div class="now r" data-go="ad"><span>Belum ditangani <em class="n">sekarang</em></span><b>${belum()}</b></div>
+  <div class="now y" data-go="pre"><span>Insiden perlu verifikasi <em class="n">sekarang</em></span><b>${insiden()}</b></div>
+  <div class="now b"><span>Pekerjaan berlangsung <em class="n">sekarang</em></span><b>${WORK.filter(w=>w.st==='berlangsung').length}</b></div>
+ </div>`;
+ hud.querySelectorAll('[data-p]').forEach(b=>b.onclick=e=>{e.stopPropagation();P=b.dataset.p;hudDraw();bub()});
+ const ad=hud.querySelector('[data-go="ad"]');if(ad)ad.onclick=e=>{e.stopPropagation();window.ICCshow&&ICCshow('ad')};
+ const pr=hud.querySelector('[data-go="pre"]');if(pr)pr.onclick=e=>{e.stopPropagation();if(window.WLexit)WLexit();const el=document.getElementById('cc2Pre');el&&el.scrollIntoView({behavior:'smooth'})};
+ ['pointerdown','mousedown','wheel','touchstart'].forEach(ev=>hud.addEventListener(ev,e=>e.stopPropagation(),{passive:true}))}
+
+/* ---------- jumlah laporan per ruas di peta ---------- */
+const G=document.createElementNS(NS,'g');G.setAttribute('class','wr-g');svg.appendChild(G);
+const pathOf=rd=>svg.querySelector('.rd[data-k="'+rd+'"] path.vis');
+function bub(){const c=C[P],mx=Math.max(...Object.values(c),1);G.innerHTML='';
+ Object.keys(RU).forEach(rd=>{const p=pathOf(rd);if(!p)return;const n=c[rd]||0;const q=p.getPointAtLength(p.getTotalLength()*.5);
+  const g=document.createElementNS(NS,'g');g.setAttribute('class','wr-b '+(n/mx>.55?'h':n/mx>.25?'m':'l'));g.dataset.x=q.x;g.dataset.y=q.y;
+  g.innerHTML=`<title>${esc(RU[rd])} · ${n} laporan · ${LAB[P].toLowerCase()} (${esc(rng())})</title><circle></circle><text>${n}</text>`;G.appendChild(g)});
+ WORK.forEach(w=>{const p=pathOf(w.rd);if(!p)return;const q=p.getPointAtLength(p.getTotalLength()*w.f);const g=document.createElementNS(NS,'g');g.setAttribute('class','wr-w'+(w.st==='berlangsung'?'':' nx'));g.dataset.x=q.x;g.dataset.y=q.y;
+  g.innerHTML=`<title>${esc(w.ruas)} ${esc(w.km)} · ${esc(w.x)} · ${esc(w.jam)} · ${esc(w.st)}</title><rect></rect><text>⚒</text>`;G.appendChild(g)});
+ scale(true)}
+let lastK=0;
+function scale(force){const m=svg.getScreenCTM(),k=m&&m.a?m.a:1;if(!force&&Math.abs(k-lastK)<1e-4)return;lastK=k;
+ const OFF=[[14,-14],[14,14],[-14,-14],[-14,14],[30,0],[-30,0],[0,-30],[0,30],[28,-24],[-28,24],[28,24],[-28,-24]],done=[];
+ [...G.querySelectorAll('.wr-b')].sort((A,B)=>+B.querySelector('text').textContent-+A.querySelector('text').textContent).forEach(g=>{const x=+g.dataset.x,y=+g.dataset.y,r=11/k,c=g.querySelector('circle'),t=g.querySelector('text');
+  let cx=x+14/k,cy=y-14/k;for(const o of OFF){const X=x+o[0]/k,Y=y+o[1]/k;if(done.every(d=>Math.hypot(d[0]-X,d[1]-Y)>2.15*r)){cx=X;cy=Y;break}}done.push([cx,cy]);
+  c.setAttribute('cx',cx);c.setAttribute('cy',cy);c.setAttribute('r',r);c.setAttribute('stroke-width',1.5/k);t.setAttribute('x',cx);t.setAttribute('y',cy+4/k);t.setAttribute('font-size',11/k)});
+ G.querySelectorAll('.wr-w').forEach(g=>{const x=+g.dataset.x,y=+g.dataset.y,s=16/k,r=g.querySelector('rect'),t=g.querySelector('text');
+  r.setAttribute('x',x-s/2);r.setAttribute('y',y-s/2);r.setAttribute('width',s);r.setAttribute('height',s);r.setAttribute('rx',3/k);r.setAttribute('stroke-width',1.5/k);t.setAttribute('x',x);t.setAttribute('y',y+4/k);t.setAttribute('font-size',11/k)})}
+(function loop(){scale();requestAnimationFrame(loop)})();
+
+/* ---------- daftar pekerjaan berlangsung ---------- */
+const wk=document.createElement('div');wk.className='wr-wk';box.appendChild(wk);
+function wkDraw(){wk.innerHTML=`<h5>⚒ Pekerjaan <em>sekarang</em></h5>`+WORK.map(w=>`<div class="${w.st==='berlangsung'?'':'nx'}"><b>${esc(w.ruas)} · ${esc(w.km)}</b><span>${esc(w.x)}</span><i>${esc(w.jam)} · ${esc(w.st)}</i></div>`).join('');
+ ['pointerdown','mousedown','wheel','touchstart'].forEach(ev=>wk.addEventListener(ev,e=>e.stopPropagation(),{passive:true}))}
+
+/* ---------- laporan live menambah angka "hari ini" ---------- */
+document.addEventListener('lv:new',e=>{const d=e.detail||{};if(d.rd&&C.hari[d.rd]!=null){C.hari[d.rd]++;if(P==='hari'){bub();const g=[...G.querySelectorAll('.wr-b')].find(x=>x.querySelector('title').textContent.startsWith(RU[d.rd]));if(g){g.classList.add('up');setTimeout(()=>g.classList.remove('up'),1600)}}}hudDraw()});
+hudDraw();bub();wkDraw();setInterval(hudDraw,5000);
+window.WR={C,setP:p=>{P=p;hudDraw();bub()}};
+})();

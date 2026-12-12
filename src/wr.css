@@ -1,0 +1,30 @@
+/* war room di atas peta */
+.wr-hud{position:absolute;left:10px;right:58px;top:10px;z-index:6;pointer-events:none}
+.wr-hud>*{pointer-events:auto}
+.wr-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.wr-seg{display:inline-flex;background:rgba(6,20,43,.88);border:1px solid rgba(124,192,255,.3);border-radius:9px;padding:3px;gap:2px}
+.wr-seg button{border:0;background:transparent;color:#b9cde8;font:inherit;font-size:12px;font-weight:700;padding:5px 11px;border-radius:7px;cursor:pointer}
+.wr-seg button.on{background:#FFC928;color:#06162D}
+.wr-rng{background:rgba(6,20,43,.88);border:1px solid rgba(124,192,255,.22);border-radius:9px;padding:5px 10px;font-size:11.5px;color:#9fb3d1}
+.wr-rng b{color:#e7eefb;margin-right:8px}
+.wr-k{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.wr-k>div{background:rgba(6,20,43,.86);border:1px solid rgba(124,192,255,.22);border-radius:9px;padding:6px 10px;backdrop-filter:blur(2px)}
+.wr-k span{display:block;font-size:10.5px;color:#9fb3d1;line-height:1.3}
+.wr-k em{display:inline-block;white-space:nowrap;font-style:normal;font-weight:700;color:#06162D;background:#7cc0ff;border-radius:4px;padding:0 4px;margin-left:3px;font-size:9.5px}
+.wr-k em.n{background:#ff8a95}
+.wr-k b{font-size:21px;line-height:1.15;color:#fff}.wr-k b small{font-size:11px;color:#9fb3d1;font-weight:600}
+.wr-k .now{cursor:default}.wr-k .now[data-go]{cursor:pointer}.wr-k .now.r{border-color:rgba(255,100,115,.45)}.wr-k .now.y{border-color:rgba(255,201,40,.45)}.wr-k .now.b{border-color:rgba(124,192,255,.45)}
+.wr-k .now.r b{color:#ff8a95}.wr-k .now.y b{color:#FFC928}
+.wr-b circle{fill:#1d4f8f;stroke:#cfe3ff}.wr-b.m circle{fill:#b7791f;stroke:#ffe29a}.wr-b.h circle{fill:#c53045;stroke:#ffd0d6}
+.wr-b text{fill:#fff;font-weight:800;text-anchor:middle;font-family:inherit;pointer-events:none}
+.wr-b{cursor:default}.wr-b.up circle{animation:wrUp 1.6s ease-out}
+@keyframes wrUp{0%{fill:#FFC928}100%{}}
+.wr-w rect{fill:#FFC928;stroke:#06162D}.wr-w.nx rect{fill:#5d6f8c}
+.wr-w text{fill:#06162D;text-anchor:middle;font-weight:800;pointer-events:none}
+.wr-wk{position:absolute;right:10px;bottom:34px;z-index:6;width:250px;background:rgba(6,20,43,.88);border:1px solid rgba(255,201,40,.35);border-radius:10px;padding:8px 10px;max-height:46%;overflow:auto}
+.wr-wk h5{margin:0 0 5px;font-size:12px;color:#FFC928}.wr-wk h5 em{font-style:normal;font-size:9.5px;font-weight:700;background:#ff8a95;color:#06162D;border-radius:4px;padding:0 4px;margin-left:4px}
+.wr-wk div{border-top:1px solid rgba(124,192,255,.15);padding:5px 0;font-size:11px;line-height:1.35}.wr-wk div b{display:block;color:#e7eefb;font-size:11.5px}.wr-wk div span{color:#b8c8e2;display:block}.wr-wk div i{font-style:normal;color:#FFC928;font-size:10.5px}
+.wr-wk div.nx i{color:#9fb3d1}
+.cc-wall .wr-k b{font-size:28px}.cc-wall .wr-k span{font-size:12px}.cc-wall .wr-wk{width:300px}
+.icc-light .wr-seg,.icc-light .wr-rng,.icc-light .wr-k>div,.icc-light .wr-wk{background:rgba(255,255,255,.94);border-color:#d5deea}
+.icc-light .wr-k b,.icc-light .wr-rng b,.icc-light .wr-wk div b{color:#0b1b3a}.icc-light .wr-seg button{color:#33476a}
