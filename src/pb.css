@@ -180,3 +180,12 @@ details.st-more{margin-top:8px}details.st-more summary{cursor:pointer;font-size:
 .pm-hc>b{display:block;font-size:13px;padding:9px 10px 0}.pm-hc p{font-size:11.5px;color:#41526d;margin:3px 0 0;padding:0 10px;line-height:1.4}
 .pm-hc .pm-btns{padding:8px 10px 10px}
 .pm-hg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 12px}.pm-hg span{background:#f3f6fb;border-radius:9px;padding:10px;font-size:11.5px;font-weight:600;color:#13233f}
+
+/* nota pekerjaan dari anak usaha */
+.pku-in{margin-bottom:14px;padding:14px 16px}
+.pku-h{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}.pku-h b{font-size:14px}.pku-h span{font-size:12px;opacity:.7}
+.pku-r{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:9px;border:1px solid rgba(143,179,232,.18);margin-top:6px}
+.pku-r.on{border-color:#FFC928;background:rgba(255,201,40,.07)}
+.pku-id{font-weight:800;font-size:12px;color:#FFC928;min-width:54px}.pku-x{flex:1;display:flex;flex-direction:column;gap:2px}.pku-x b{font-size:13px}.pku-x em{font-style:normal;font-size:11.5px;opacity:.75}
+.pku-nw{font-style:normal;font-size:10.5px;font-weight:800;background:#FF6473;color:#fff;padding:2px 7px;border-radius:9px}
+.side .nv .bd.pku{background:#FFC928;color:#0b2a5c}

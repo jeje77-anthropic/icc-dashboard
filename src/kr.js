@@ -86,7 +86,8 @@ function render(){const e=cur(),l=e.lv||e.ai,L=LV[l],R=rek(e,l),now=clk(),el=now
  $$('[data-lv]',sec).forEach(b=>b.onclick=()=>{const v=+b.dataset.lv;e.lv=v;e.lvBy='Supervisor CC (DEMO)';e.lvAt=clk();audit('Penetapan level krisis',e.id+' · '+LV[v].n+(v!==e.ai?' (berbeda dari usulan AI '+LV[e.ai].n+')':'')+' · '+e.lvBy);toast(LV[v].n+' ditetapkan. SOP berjalan.',v===3?'r':'y');render();badge()});
  $$('[data-st]',sec).forEach(b=>b.onclick=()=>{const k=b.dataset.st;if(e.done[k])delete e.done[k];else{e.done[k]=clk();audit('SOP krisis',e.id+' · '+k+' selesai')}render()});
  const s=$('#krSend');if(s)s.onclick=()=>{if(window.ICC&&ICC.addAp)try{ICC.addAp('KRITIS','kr','Penanganan Krisis · '+e.id,'Holding statement · '+e.judul,R.nar)}catch(x){}audit('Draf krisis ke approval',e.id+' · '+LV[l].n);e.done.hold=e.done.hold||0;toast('Draf masuk Review & Approval jalur Krisis','y');window.ICCshow('rv')};
- $('#krPb').onclick=()=>window.ICCshow('pb')}
+ $('#krPb').onclick=()=>{if(!window.PBfromRuas)return window.ICCshow('pb');const ar=(e.judul.match(/arah ([^·]+)$/)||[])[1]||'',lj=(e.lajur.match(/(\d)\D+(\d)/)||[]),j=e.judul.split(' · ')[0],d=new Date(Date.now()-(clk()-e.t0)*1000),p=n=>String(n).padStart(2,'0');
+ window.PBfromRuas({key:e.id,ruas:e.ruas,km:String(e.km).replace(/^KM\s*/,''),s:'Gangguan',jenis:j,arah:ar.trim(),lajur:lj.length?'Lajur '+lj[1]+' dan '+lj[2]:e.lajur,mulai:p(d.getHours())+'.'+p(d.getMinutes()),alt:'kurangi kecepatan · ikuti arahan petugas',from:'Penanganan Krisis'});audit('Info gangguan dari krisis',e.id+' → Multichannel')}}
 window.KRrender=render;
 setInterval(()=>{if(!sec.hidden)render()},15000);
 badge();
