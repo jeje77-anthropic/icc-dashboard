@@ -1523,6 +1523,49 @@ body.no-balas .ad-rp label::after{content:" · peran Anda hanya bisa melihat";op
 .wr-k b small{font-size:11px;font-weight:600;opacity:.75;margin-left:4px}
 .wr-wkm div{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-bottom:1px solid rgba(143,176,216,.18)}
 .wr-wkm span{font-size:13px;color:var(--muted)}.wr-wkm em{font-size:12px;font-style:normal;color:#ffd451}
+/* ---- tata letak ala Satgas: angka di atas peta, kolom samping ---- */
+.wr-hud{position:static;left:auto;right:auto;top:auto;pointer-events:auto;margin:0}
+.wr-top{justify-content:space-between;border-bottom:1px solid var(--line);margin:0 0 12px;padding:0;gap:16px}
+.wr-seg{background:transparent;border:0;border-radius:0;padding:0;gap:4px}
+.wr-seg button{border-radius:0;padding:8px 12px 10px;font-size:13px;font-weight:600;color:#9fb3d1;border-bottom:2px solid transparent;margin-bottom:-1px}
+.wr-seg button.on{background:transparent;color:#ffd451;border-bottom-color:#f6c21c}
+.wr-rng{background:transparent;border:0;padding:0 0 6px;font-size:12px}
+.wr-k{gap:10px;margin-bottom:12px}
+.wr-k>div{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:12px;padding:12px 14px;backdrop-filter:none}
+.wr-k span{font-size:12px;margin-bottom:4px}
+.wr-k b{font-size:26px}
+.wr-k em{font-size:10px;padding:1px 5px;border-radius:5px}
+.wr-row{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:12px;align-items:stretch}
+.wr-sd{display:flex;flex-direction:column;gap:12px;min-height:0}
+.wr-pr,.wr-sd .wr-wk{position:static;width:auto;max-height:none;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:12px;padding:12px 14px;overflow:auto}
+.wr-sd .wr-wk{flex:1}
+.wr-sd h5{margin:0 0 8px;font-size:13.5px;font-weight:700;color:#e7eefb;display:flex;align-items:baseline;gap:6px}
+.wr-sd h5 span{font-size:11px;font-weight:600;color:#9fb3d1}
+.wr-pi{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}
+.wr-pi:hover b{text-decoration:underline}
+.wr-pi b{display:block;font-size:13px;color:#e7eefb}.wr-pi span{font-size:11.5px;color:#9fb3d1}
+.wr-pi em{font-style:normal;font-size:11px;font-weight:700;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.wr-pi em.h{background:rgba(255,100,115,.16);color:#ff8a95;border:1px solid rgba(255,100,115,.35)}
+.wr-pi em.m{background:rgba(255,201,40,.14);color:#ffd451;border:1px solid rgba(255,201,40,.35)}
+.wr-pi em.l{background:rgba(39,216,154,.12);color:#5fe3b0;border:1px solid rgba(39,216,154,.3)}
+.wr-e{font-size:12px;color:#9fb3d1}
+.wr-b{cursor:pointer}
+.cc-wall .wr-row{flex:1;min-height:0}
+.cc-wall .wr-row #mapbox{height:100%!important}
+.cc-wall .wr-sd{display:none}
+html.icc-light .wr-seg,html.icc-light .wr-rng{background:transparent}
+html.icc-light .wr-seg button{color:#5a6b85}
+html.icc-light .wr-seg button.on{color:#1d3fb8;border-bottom-color:#1f4fff}
+html.icc-light .wr-k>div,html.icc-light .wr-pr,html.icc-light .wr-sd .wr-wk{background:#fff;border-color:#dde4ef}
+html.icc-light .wr-sd h5,html.icc-light .wr-pi b{color:#10223f}
+html.icc-light .wr-pi em.h{color:#b42318;background:#fdecec}html.icc-light .wr-pi em.m{color:#8a5a00;background:#fff4d1}html.icc-light .wr-pi em.l{color:#16794a;background:#e3f6ea}
+/* ---- mode gelap dibuat serupa mode terang: kartu datar, tanpa gradasi ---- */
+html:not(.icc-light) .card{background:#0d2345;border-color:rgba(143,176,216,.16);border-radius:14px}
+html:not(.icc-light) body{background:#081a33}
+.wr-row{height:470px}
+.wr-row #mapbox{height:100%!important}
+.wr-row #imap{height:100%!important;width:100%!important;display:block}
+.cc-wall .wr-row{height:auto}
 /* Penanganan Krisis */
 .kr-g{display:grid;grid-template-columns:330px minmax(0,1fr);gap:14px}
 .kr-list h3,.krv .s-c h3{margin:0 0 10px;font-size:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -4101,6 +4144,22 @@ CV.forEach(t=>{const m=META[t.id];if(!m)return;t.kat=t.kat||m[0];t.ruas=t.ruas||
  if(t.id==='MS-0380')t.closeType='tuntas';});
 /* aduan from other channels (handled at their own desk) */
 const O=[
+ {"id": "AD-5090S", "ch": "X", "u": "@dimas_demo", "x": "Lajur 2 KM 39 arah Cikampek ada ceceran oli, hati-hati.", "kat": "Kondisi jalan", "ruas": "Japek · KM 39", "day": 0, "jam": "13.48", "st": "selesai", "ct": "tuntas", "resp": 5, "by": "Sari", "log": [{"t": "13.53", "x": "Dibalas Sari → Sedang ditangani", "k": "y"}, {"t": "14.48", "x": "Ditandai selesai · tuntas", "k": "g"}]},
+ {"id": "AD-5089S", "ch": "IG", "u": "@lina.demo", "x": "Jam operasional rest area KM 88 Cipularang sampai jam berapa?", "kat": "Fasilitas rest area", "ruas": "Cipularang · KM 88", "day": 0, "jam": "13.30", "st": "selesai", "ct": "tuntas", "resp": 4, "by": "Dimas", "log": [{"t": "13.34", "x": "Dibalas Dimas → Sedang ditangani", "k": "y"}, {"t": "14.30", "x": "Ditandai selesai · tuntas", "k": "g"}]},
+ {"id": "AD-5088S", "ch": "WA", "u": "+62 8xx-xxxx-4410", "x": "Saldo terpotong dua kali di GT Cibubur.", "kat": "Transaksi / saldo", "ruas": "Jagorawi · GT Cibubur", "day": 0, "jam": "13.05", "st": "selesai", "ct": "tiket", "resp": 6, "by": "Agen WA · Rudi", "log": [{"t": "13.11", "x": "Dibalas Agen WA · Rudi → Sedang ditangani", "k": "y"}, {"t": "14.05", "x": "Ditandai selesai · lewat tiket unit", "k": "g"}], "anon": 1},
+ {"id": "AD-5087S", "ch": "CC", "u": "Penelepon (demo)", "x": "Minta info derek, mobil mogok di bahu jalan KM 22.", "kat": "Layanan derek", "ruas": "JORR · KM 22", "day": 0, "jam": "12.40", "st": "selesai", "ct": "tuntas", "resp": 2, "by": "Call center · Wati", "log": [{"t": "12.42", "x": "Dibalas Call center · Wati → Sedang ditangani", "k": "y"}, {"t": "13.40", "x": "Ditandai selesai · tuntas", "k": "g"}], "anon": 1},
+ {"id": "AD-5086S", "ch": "X", "u": "@agus_demo", "x": "Ada pekerjaan jalan di Palikanci malam ini?", "kat": "Info lalu lintas", "ruas": "Palikanci · KM 188", "day": 0, "jam": "12.22", "st": "selesai", "ct": "tuntas", "resp": 3, "by": "Sari", "log": [{"t": "12.25", "x": "Dibalas Sari → Sedang ditangani", "k": "y"}, {"t": "13.22", "x": "Ditandai selesai · tuntas", "k": "g"}]},
+ {"id": "AD-5085S", "ch": "FB", "u": "Rina Demo", "x": "Rambu petunjuk arah Semarang tertutup pohon di KM 432.", "kat": "Rambu & marka", "ruas": "Semarang–Solo · KM 432", "day": 0, "jam": "11.58", "st": "selesai", "ct": "tiket", "resp": 9, "by": "Dimas", "log": [{"t": "12.07", "x": "Dibalas Dimas → Sedang ditangani", "k": "y"}, {"t": "12.58", "x": "Ditandai selesai · lewat tiket unit", "k": "g"}]},
+ {"id": "AD-5084S", "ch": "TT", "u": "@jalanjalan_demo", "x": "Antrean GT Kalikangkung pagi ini panjang banget.", "kat": "Antrean gerbang", "ruas": "Semarang–Solo · GT Kalikangkung", "day": 0, "jam": "11.10", "st": "selesai", "ct": "tuntas", "resp": 7, "by": "Sari", "log": [{"t": "11.17", "x": "Dibalas Sari → Sedang ditangani", "k": "y"}, {"t": "12.10", "x": "Ditandai selesai · tuntas", "k": "g"}]},
+ {"id": "AD-5083S", "ch": "APP", "u": "Pengguna aplikasi (demo)", "x": "CCTV Surabaya–Gempol di aplikasi tidak bisa dibuka.", "kat": "Aplikasi", "ruas": "Surabaya–Gempol", "day": 0, "jam": "10.44", "st": "selesai", "ct": "tiket", "resp": 12, "by": "Tim Aplikasi", "log": [{"t": "10.56", "x": "Dibalas Tim Aplikasi → Sedang ditangani", "k": "y"}, {"t": "11.44", "x": "Ditandai selesai · lewat tiket unit", "k": "g"}]},
+ {"id": "AD-5082S", "ch": "X", "u": "@nanda_demo", "x": "Lubang di lajur 1 KM 112 Cipularang arah Jakarta.", "kat": "Kondisi jalan", "ruas": "Cipularang · KM 112", "day": 0, "jam": "10.20", "st": "selesai", "ct": "tiket", "resp": 8, "by": "Dimas", "log": [{"t": "10.28", "x": "Dibalas Dimas → Sedang ditangani", "k": "y"}, {"t": "11.20", "x": "Ditandai selesai · lewat tiket unit", "k": "g"}]},
+ {"id": "AD-5081S", "ch": "WA", "u": "+62 8xx-xxxx-7781", "x": "Info tarif tol Jakarta ke Bandung golongan 1?", "kat": "Info tarif", "ruas": "Cipularang", "day": 0, "jam": "09.52", "st": "selesai", "ct": "tuntas", "resp": 3, "by": "Agen WA · Rudi", "log": [{"t": "09.55", "x": "Dibalas Agen WA · Rudi → Sedang ditangani", "k": "y"}, {"t": "10.52", "x": "Ditandai selesai · tuntas", "k": "g"}], "anon": 1},
+ {"id": "AD-5080S", "ch": "IG", "u": "@tari.demo", "x": "Terima kasih petugas PJR cepat bantu ban pecah di KM 47.", "kat": "Apresiasi", "ruas": "Japek · KM 47", "day": 0, "jam": "09.31", "st": "selesai", "ct": "tuntas", "resp": 4, "by": "Sari", "log": [{"t": "09.35", "x": "Dibalas Sari → Sedang ditangani", "k": "y"}, {"t": "10.31", "x": "Ditandai selesai · tuntas", "k": "g"}]},
+ {"id": "AD-5079S", "ch": "CC", "u": "Penelepon (demo)", "x": "Barang tertinggal di rest area KM 207 Palikanci.", "kat": "Fasilitas rest area", "ruas": "Palikanci · KM 207", "day": 0, "jam": "08.48", "st": "selesai", "ct": "tiket", "resp": 5, "by": "Call center · Wati", "log": [{"t": "08.53", "x": "Dibalas Call center · Wati → Sedang ditangani", "k": "y"}, {"t": "09.48", "x": "Ditandai selesai · lewat tiket unit", "k": "g"}], "anon": 1},
+ {"id": "AD-5078S", "ch": "X", "u": "@budi_demo", "x": "Contraflow Japek pagi ini dibuka jam berapa?", "kat": "Info lalu lintas", "ruas": "Japek · KM 47", "day": 0, "jam": "07.55", "st": "selesai", "ct": "tuntas", "resp": 2, "by": "Dimas", "log": [{"t": "07.57", "x": "Dibalas Dimas → Sedang ditangani", "k": "y"}, {"t": "08.55", "x": "Ditandai selesai · tuntas", "k": "g"}]},
+ {"id": "AD-5077S", "ch": "TH", "u": "@sekar_demo", "x": "PJU di GT Malang mati semalam.", "kat": "Penerangan jalan", "ruas": "Pandaan–Malang · GT Malang", "day": 0, "jam": "07.20", "st": "selesai", "ct": "tiket", "resp": 10, "by": "Sari", "log": [{"t": "07.30", "x": "Dibalas Sari → Sedang ditangani", "k": "y"}, {"t": "08.20", "x": "Ditandai selesai · lewat tiket unit", "k": "g"}]},
+ {"id": "AD-5076S", "ch": "WA", "u": "+62 8xx-xxxx-2290", "x": "Genangan air di KM 15 Bali Mandara?", "kat": "Kondisi jalan", "ruas": "Bali Mandara · KM 6", "day": 0, "jam": "06.45", "st": "selesai", "ct": "tuntas", "resp": 6, "by": "Agen WA · Rudi", "log": [{"t": "06.51", "x": "Dibalas Agen WA · Rudi → Sedang ditangani", "k": "y"}, {"t": "07.45", "x": "Ditandai selesai · tuntas", "k": "g"}], "anon": 1},
+ {"id": "AD-5075S", "ch": "X", "u": "@raka_demo", "x": "Kendaraan berhenti di bahu jalan KM 31 Surabaya–Gempol.", "kat": "Info lalu lintas", "ruas": "Surabaya–Gempol · KM 31", "day": 0, "jam": "06.10", "st": "selesai", "ct": "tuntas", "resp": 4, "by": "Dimas", "log": [{"t": "06.14", "x": "Dibalas Dimas → Sedang ditangani", "k": "y"}, {"t": "07.10", "x": "Ditandai selesai · tuntas", "k": "g"}]},
  {id:'AD-5104',ch:'CC',u:'Penelepon (demo)',anon:1,x:'CCTV di KM 21 JORR arah Pondok Indah mati, di aplikasi gambarnya hitam sejak pagi.',kat:'Perangkat CCTV / ITS',ruas:'JORR · KM 21',day:0,jam:'14.20',st:'belum',resp:0,by:'—',log:[]},
  {id:'AD-5103',ch:'X',u:'@putri_demo',x:'Petugas MCS di Cawang–Tomang–Pluit kurang ramah waktu saya minta bantuan ban pecah.',kat:'Layanan petugas',ruas:'Cawang–Tomang–Pluit · KM 8',day:0,jam:'14.15',st:'belum',resp:0,by:'—',log:[]},
  {id:'AD-5102',ch:'WA',u:'+62 8xx-xxxx-5530',anon:1,x:'Lampu PJU KM 12 Kunciran–Cengkareng mati, rawan malam hari.',kat:'Penerangan jalan',ruas:'Kunciran–Cengkareng · KM 12',day:0,jam:'14.11',st:'belum',resp:0,by:'—',log:[]},
@@ -5577,7 +5636,10 @@ function belumOld(){let n=0;(window.CVdata||[]).forEach(t=>{if(t.st!=='selesai'&
 function insiden(){const S=(window.CC2&&CC2.SEG)||[];return S.filter(s=>s.st==='ambang'||s.st==='cek').length}
 
 /* ---------- HUD di atas peta ---------- */
-const hud=document.createElement('div');hud.className='wr-hud';box.appendChild(hud);
+const hud=document.createElement('div');hud.className='wr-hud';
+const mapw=box.closest('.mapw')||box.parentElement;mapw.insertBefore(hud,mapw.firstChild);
+const row=document.createElement('div');row.className='wr-row';box.parentElement.insertBefore(row,box);row.appendChild(box);
+const sd=document.createElement('aside');sd.className='wr-sd';row.appendChild(sd);
 const hint=box.querySelector('.mhint');if(hint)hint.style.display='none';
 const LAB={hari:'Hari ini',kmrn:'Kemarin',m7:'7 hari',bln:'Bulan ini'};
 const ST=()=>window.ADstats?ADstats(P):null;
@@ -5593,7 +5655,7 @@ function hudDraw(){const c=C[P],k=K[P],pl=LAB[P].toLowerCase(),S=ST();
   <div class="now y" data-go="pre"><span>Insiden perlu verifikasi <em class="n">sekarang</em></span><b>${insiden()}</b></div>
   <div class="now b go" data-go="wk" title="Lihat pekerjaan yang sedang berlangsung"><span>Pekerjaan berlangsung <em class="n">sekarang</em></span><b>${WORK.filter(w=>w.st==='berlangsung').length}</b></div>
  </div>`;
- hud.querySelectorAll('[data-p]').forEach(b=>b.onclick=e=>{e.stopPropagation();P=b.dataset.p;hudDraw();bub()});
+ hud.querySelectorAll('[data-p]').forEach(b=>b.onclick=e=>{e.stopPropagation();P=b.dataset.p;hudDraw();bub();prDraw()});
  const go=(sel,fn)=>{const el=hud.querySelector('[data-go="'+sel+'"]');if(el)el.onclick=e=>{e.stopPropagation();if(window.WLexit)WLexit();fn()}};
  go('masuk',()=>window.ADgo&&ADgo({p:P,lab:'Laporan masuk · '+LAB[P]}));
  go('resp',()=>{const S=ST();window.ADgo&&ADgo({p:P,lab:'Rata-rata respons · '+LAB[P],note:S&&S.resp!=null?'rata-rata '+f1(S.resp)+' mnt dari '+S.nResp+' aduan yang sudah dibalas':'belum ada aduan yang dibalas'})});
@@ -5606,10 +5668,11 @@ function hudDraw(){const c=C[P],k=K[P],pl=LAB[P].toLowerCase(),S=ST();
 /* ---------- jumlah laporan per ruas di peta ---------- */
 const G=document.createElementNS(NS,'g');G.setAttribute('class','wr-g');svg.appendChild(G);
 const pathOf=rd=>svg.querySelector('.rd[data-k="'+rd+'"] path.vis');
+G.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('.wr-b');if(!g)return;e.stopPropagation();if(window.WLexit)WLexit();window.ADgo&&ADgo({p:P,rd:g.dataset.rd,lab:'Ruas '+RU[g.dataset.rd]+' · '+LAB[P]})});
 function bub(){const S=ST(),c=S?Object.fromEntries(Object.keys(RU).map(k=>[k,S.perRuas[k]||0])):C[P],mx=Math.max(...Object.values(c),1);G.innerHTML='';
- Object.keys(RU).forEach(rd=>{const p=pathOf(rd);if(!p)return;const n=c[rd]||0;const q=p.getPointAtLength(p.getTotalLength()*.5);
+ Object.keys(RU).forEach(rd=>{const p=pathOf(rd);if(!p)return;const n=c[rd]||0;if(!n)return;const q=p.getPointAtLength(p.getTotalLength()*.5);
   const g=document.createElementNS(NS,'g');g.setAttribute('class','wr-b '+(n/mx>.55?'h':n/mx>.25?'m':'l'));g.dataset.x=q.x;g.dataset.y=q.y;
-  g.innerHTML=`<title>${esc(RU[rd])} · ${n} laporan · ${LAB[P].toLowerCase()} (${esc(rng())})</title><circle></circle><text>${n}</text>`;G.appendChild(g)});
+  g.dataset.rd=rd;g.innerHTML=`<title>${esc(RU[rd])} · ${n} laporan · klik untuk membuka daftar · ${LAB[P].toLowerCase()} (${esc(rng())})</title><circle></circle><text>${n}</text>`;G.appendChild(g)});
  WORK.forEach(w=>{const p=pathOf(w.rd);if(!p)return;const q=p.getPointAtLength(p.getTotalLength()*w.f);const g=document.createElementNS(NS,'g');g.setAttribute('class','wr-w'+(w.st==='berlangsung'?'':' nx'));g.dataset.x=q.x;g.dataset.y=q.y;
   g.innerHTML=`<title>${esc(w.ruas)} ${esc(w.km)} · ${esc(w.x)} · ${esc(w.jam)} · ${esc(w.st)}</title><rect></rect><text>⚒</text>`;G.appendChild(g)});
  scale(true)}
@@ -5624,13 +5687,17 @@ function scale(force){const m=svg.getScreenCTM(),k=m&&m.a?m.a:1;if(!force&&Math.
 (function loop(){scale();requestAnimationFrame(loop)})();
 
 /* ---------- daftar pekerjaan berlangsung ---------- */
-const wk=document.createElement('div');wk.className='wr-wk';box.appendChild(wk);
-function wkDraw(){wk.innerHTML=`<h5>⚒ Pekerjaan <em>sekarang</em></h5>`+WORK.map(w=>`<div class="${w.st==='berlangsung'?'':'nx'}"><b>${esc(w.ruas)} · ${esc(w.km)}</b><span>${esc(w.x)}</span><i>${esc(w.jam)} · ${esc(w.st)}</i></div>`).join('');
+const pr=document.createElement('div');pr.className='wr-pr';sd.appendChild(pr);
+const wk=document.createElement('div');wk.className='wr-wk';sd.appendChild(wk);
+function prDraw(){const S=ST();if(!S){pr.innerHTML='';return}const L=Object.entries(S.perRuas).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ pr.innerHTML=`<h5>Ruas prioritas <span>${esc(LAB[P].toLowerCase())}</span></h5>`+(L.length?L.map(([k,n])=>{const lv=n>=4?['Tinggi','h']:n>=2?['Sedang','m']:['Rendah','l'];return`<div class="wr-pi" data-rd="${k}" title="Buka aduan ruas ini"><div><b>${esc(RU[k])}</b><span>${n} aduan</span></div><em class="${lv[1]}">${lv[0]}</em></div>`}).join(''):'<p class="wr-e">Belum ada aduan di periode ini.</p>');
+ pr.querySelectorAll('[data-rd]').forEach(x=>x.onclick=()=>{if(window.WLexit)WLexit();window.ADgo&&ADgo({p:P,rd:x.dataset.rd,lab:'Ruas '+RU[x.dataset.rd]+' · '+LAB[P]})})}
+function wkDraw(){wk.innerHTML=`<h5>Pekerjaan <span>sekarang</span></h5>`+WORK.map(w=>`<div class="${w.st==='berlangsung'?'':'nx'}"><b>${esc(w.ruas)} · ${esc(w.km)}</b><span>${esc(w.x)}</span><i>${esc(w.jam)} · ${esc(w.st)}</i></div>`).join('');
  ['pointerdown','mousedown','wheel','touchstart'].forEach(ev=>wk.addEventListener(ev,e=>e.stopPropagation(),{passive:true}))}
 
 /* ---------- laporan live menambah angka "hari ini" ---------- */
 document.addEventListener('lv:new',e=>{const d=e.detail||{};if(d.rd&&C.hari[d.rd]!=null){C.hari[d.rd]++;if(P==='hari'){bub();const g=[...G.querySelectorAll('.wr-b')].find(x=>x.querySelector('title').textContent.startsWith(RU[d.rd]));if(g){g.classList.add('up');setTimeout(()=>g.classList.remove('up'),1600)}}}hudDraw()});
-hudDraw();bub();wkDraw();const bdg=()=>{const S=window.ADstats&&ADstats('bln');const n=[...document.querySelectorAll('.side .nv')].find(x=>x.textContent.includes('Manajemen Aduan'));const b=n&&n.querySelector('.bd');if(S&&b){b.textContent=S.proses;n.title='Manajemen Aduan Publik · '+S.proses+' aduan masih diproses ('+S.belum+' belum ditangani)'}};bdg();setInterval(()=>{hudDraw();bub();bdg()},5000);document.addEventListener("lv:new",()=>setTimeout(()=>{hudDraw();bub()},600));
+hudDraw();bub();wkDraw();const bdg=()=>{const S=window.ADstats&&ADstats('bln');const n=[...document.querySelectorAll('.side .nv')].find(x=>x.textContent.includes('Manajemen Aduan'));const b=n&&n.querySelector('.bd');if(S&&b){b.textContent=S.proses;n.title='Manajemen Aduan Publik · '+S.proses+' aduan masih diproses ('+S.belum+' belum ditangani)'}};bdg();setInterval(()=>{hudDraw();bub();bdg();prDraw()},5000);prDraw();document.addEventListener("lv:new",()=>setTimeout(()=>{hudDraw();bub()},600));
 window.WR={C,setP:p=>{P=p;hudDraw();bub()}};
 })();
 

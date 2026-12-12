@@ -33,3 +33,46 @@
 .wr-k b small{font-size:11px;font-weight:600;opacity:.75;margin-left:4px}
 .wr-wkm div{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-bottom:1px solid rgba(143,176,216,.18)}
 .wr-wkm span{font-size:13px;color:var(--muted)}.wr-wkm em{font-size:12px;font-style:normal;color:#ffd451}
+/* ---- tata letak ala Satgas: angka di atas peta, kolom samping ---- */
+.wr-hud{position:static;left:auto;right:auto;top:auto;pointer-events:auto;margin:0}
+.wr-top{justify-content:space-between;border-bottom:1px solid var(--line);margin:0 0 12px;padding:0;gap:16px}
+.wr-seg{background:transparent;border:0;border-radius:0;padding:0;gap:4px}
+.wr-seg button{border-radius:0;padding:8px 12px 10px;font-size:13px;font-weight:600;color:#9fb3d1;border-bottom:2px solid transparent;margin-bottom:-1px}
+.wr-seg button.on{background:transparent;color:#ffd451;border-bottom-color:#f6c21c}
+.wr-rng{background:transparent;border:0;padding:0 0 6px;font-size:12px}
+.wr-k{gap:10px;margin-bottom:12px}
+.wr-k>div{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:12px;padding:12px 14px;backdrop-filter:none}
+.wr-k span{font-size:12px;margin-bottom:4px}
+.wr-k b{font-size:26px}
+.wr-k em{font-size:10px;padding:1px 5px;border-radius:5px}
+.wr-row{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:12px;align-items:stretch}
+.wr-sd{display:flex;flex-direction:column;gap:12px;min-height:0}
+.wr-pr,.wr-sd .wr-wk{position:static;width:auto;max-height:none;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:12px;padding:12px 14px;overflow:auto}
+.wr-sd .wr-wk{flex:1}
+.wr-sd h5{margin:0 0 8px;font-size:13.5px;font-weight:700;color:#e7eefb;display:flex;align-items:baseline;gap:6px}
+.wr-sd h5 span{font-size:11px;font-weight:600;color:#9fb3d1}
+.wr-pi{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}
+.wr-pi:hover b{text-decoration:underline}
+.wr-pi b{display:block;font-size:13px;color:#e7eefb}.wr-pi span{font-size:11.5px;color:#9fb3d1}
+.wr-pi em{font-style:normal;font-size:11px;font-weight:700;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.wr-pi em.h{background:rgba(255,100,115,.16);color:#ff8a95;border:1px solid rgba(255,100,115,.35)}
+.wr-pi em.m{background:rgba(255,201,40,.14);color:#ffd451;border:1px solid rgba(255,201,40,.35)}
+.wr-pi em.l{background:rgba(39,216,154,.12);color:#5fe3b0;border:1px solid rgba(39,216,154,.3)}
+.wr-e{font-size:12px;color:#9fb3d1}
+.wr-b{cursor:pointer}
+.cc-wall .wr-row{flex:1;min-height:0}
+.cc-wall .wr-row #mapbox{height:100%!important}
+.cc-wall .wr-sd{display:none}
+html.icc-light .wr-seg,html.icc-light .wr-rng{background:transparent}
+html.icc-light .wr-seg button{color:#5a6b85}
+html.icc-light .wr-seg button.on{color:#1d3fb8;border-bottom-color:#1f4fff}
+html.icc-light .wr-k>div,html.icc-light .wr-pr,html.icc-light .wr-sd .wr-wk{background:#fff;border-color:#dde4ef}
+html.icc-light .wr-sd h5,html.icc-light .wr-pi b{color:#10223f}
+html.icc-light .wr-pi em.h{color:#b42318;background:#fdecec}html.icc-light .wr-pi em.m{color:#8a5a00;background:#fff4d1}html.icc-light .wr-pi em.l{color:#16794a;background:#e3f6ea}
+/* ---- mode gelap dibuat serupa mode terang: kartu datar, tanpa gradasi ---- */
+html:not(.icc-light) .card{background:#0d2345;border-color:rgba(143,176,216,.16);border-radius:14px}
+html:not(.icc-light) body{background:#081a33}
+.wr-row{height:470px}
+.wr-row #mapbox{height:100%!important}
+.wr-row #imap{height:100%!important;width:100%!important;display:block}
+.cc-wall .wr-row{height:auto}
