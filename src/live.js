@@ -27,7 +27,7 @@ const POOL=[
  {pf:'IG',u:'@bali.demo',rd:'bali',f:.5,ruas:'Nusa Dua–Benoa · GT Ngurah Rai',kat:'Transaksi / saldo',type:'Keluhan',sent:'neg',x:'Kartu ditolak di GT Ngurah Rai padahal saldo cukup.'},
  {pf:'X',u:'@bitung_demo',rd:'manbit',f:.5,ruas:'Manado–Bitung · KM 25',kat:'Fasilitas rest area',type:'Pertanyaan',sent:'neu',x:'Tol Manado–Bitung sudah ada rest area belum ya?'},
  {pf:'TH',u:'@surabaya_demo',rd:'ngsby',f:.85,ruas:'Surabaya–Mojokerto · GT Waru',kat:'Antrean gerbang',type:'Apresiasi',sent:'pos',x:'GT Waru pagi ini lancar, petugasnya sigap. Terima kasih!'}];
-let i=0,on=true,timer=null,n=0;const MAX=60;
+let i=0,on=true,timer=null,n=0;const MAX=30;
 const lay=document.createElement('div');lay.className='lv-lay';box.appendChild(lay);const NS='http://www.w3.org/2000/svg',G=document.createElementNS(NS,'g');G.setAttribute('class','lv-g');svg.appendChild(G);
 /* toggle chip in the map header */
 const head=box.closest('.card')&&box.closest('.card').querySelector('.ch .r');

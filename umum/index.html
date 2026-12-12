@@ -1789,6 +1789,24 @@ html.icc-light .pr-t>div{background:#fff}
 @media(max-width:1600px){.mapw .wr-k:not(.x){grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 .cc-wall .wr-k{grid-template-columns:minmax(0,.85fr) minmax(0,.9fr) minmax(0,.85fr) minmax(0,1.7fr) minmax(0,1.45fr) minmax(0,1fr)!important}
 .cc-wall .wr-k .wr-mc{grid-column:auto}
+/* kotak angka melayang di dalam peta; peta jadi lebih tinggi */
+#mapbox{position:relative}
+.wr-row{height:620px!important}
+#mapbox > .wr-k.wr-ov{position:absolute;left:10px;right:58px;top:10px;z-index:7;margin:0;gap:6px;pointer-events:none}
+#mapbox > .wr-k.wr-ov>div{pointer-events:auto;background:rgba(8,26,51,.84);backdrop-filter:blur(3px);padding:6px 10px;border-radius:9px}
+#mapbox > .wr-k.wr-ov span{font-size:10.5px}
+#mapbox > .wr-k.wr-ov b{font-size:19px}
+#mapbox > .wr-k.wr-ov .wr-mtb{font-size:13px!important}
+html.icc-light #mapbox > .wr-k.wr-ov>div{background:rgba(255,255,255,.92)}
+@media(max-width:1600px){#mapbox > .wr-k.wr-ov{grid-template-columns:repeat(3,minmax(0,1fr))!important;right:auto;width:min(640px,calc(100% - 70px))}}
+.cc-wall #mapbox > .wr-k.wr-ov{grid-template-columns:minmax(0,.85fr) minmax(0,.9fr) minmax(0,.85fr) minmax(0,1.7fr) minmax(0,1.45fr) minmax(0,1fr)!important;right:58px;width:auto}
+.cc-wall .wr-row{height:auto!important}
+/* angka di dalam peta: ukuran huruf */
+#mapbox > .wr-k.wr-ov b{font-size:inherit}
+#mapbox > .wr-k.wr-ov > div > b{font-size:20px;line-height:1.1}
+#mapbox > .wr-k.wr-ov .wr-ml b{font-size:10.5px!important}
+#mapbox > .wr-k.wr-ov .wr-mtb{font-size:13px!important}
+.cc-wall #mapbox > .wr-k.wr-ov > div > b{font-size:26px}
 
 </style>
 </head>
@@ -4591,10 +4609,10 @@ if(T&&O){
  const F=['id','st','ct','resp','by','disp','escTo','log','rating','rtDue','kdSent','kode'];
  const adRec=o=>{const r={};F.forEach(k=>{if(o[k]!==undefined)r[k]=o[k]});return r};
  const refresh=()=>{window.CVrefresh&&window.CVrefresh()};
- /* aduan simulasi "live" hanya berlaku hari ini & dibatasi 40 terbaru, supaya angka tidak menumpuk dari kunjungan sebelumnya */
+ /* aduan simulasi "live" hanya berlaku hari ini & dibatasi 12 terbaru, supaya angka tidak menumpuk dari kunjungan sebelumnya */
  const day0=()=>{const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Jakarta'}));d.setHours(0,0,0,0);return Date.now()-(new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Jakarta'}))-d)};
  const stale=v=>v&&v.live&&(!v.born||v.born<day0());
- const prune=()=>{for(let i=T.length-1;i>=0;i--)if(stale(T[i]))T.splice(i,1);const lv=T.filter(t=>t.live).sort((a,b)=>(b.born||0)-(a.born||0));lv.slice(40).forEach(t=>{const k=T.indexOf(t);if(k>-1)T.splice(k,1)})};
+ const prune=()=>{for(let i=T.length-1;i>=0;i--)if(stale(T[i]))T.splice(i,1);const lv=T.filter(t=>t.live).sort((a,b)=>(b.born||0)-(a.born||0));lv.slice(12).forEach(t=>{const k=T.indexOf(t);if(k>-1)T.splice(k,1)})};
  const isWeb=/^https?:$/.test(location.protocol);
  let mode='local',ver=null,busy=false;const sent={cv:{},ad:{}};
  /* ---- local fallback ---- */
@@ -5479,7 +5497,7 @@ const POOL=[
  {pf:'IG',u:'@bali.demo',rd:'bali',f:.5,ruas:'Nusa Dua–Benoa · GT Ngurah Rai',kat:'Transaksi / saldo',type:'Keluhan',sent:'neg',x:'Kartu ditolak di GT Ngurah Rai padahal saldo cukup.'},
  {pf:'X',u:'@bitung_demo',rd:'manbit',f:.5,ruas:'Manado–Bitung · KM 25',kat:'Fasilitas rest area',type:'Pertanyaan',sent:'neu',x:'Tol Manado–Bitung sudah ada rest area belum ya?'},
  {pf:'TH',u:'@surabaya_demo',rd:'ngsby',f:.85,ruas:'Surabaya–Mojokerto · GT Waru',kat:'Antrean gerbang',type:'Apresiasi',sent:'pos',x:'GT Waru pagi ini lancar, petugasnya sigap. Terima kasih!'}];
-let i=0,on=true,timer=null,n=0;const MAX=60;
+let i=0,on=true,timer=null,n=0;const MAX=30;
 const lay=document.createElement('div');lay.className='lv-lay';box.appendChild(lay);const NS='http://www.w3.org/2000/svg',G=document.createElementNS(NS,'g');G.setAttribute('class','lv-g');svg.appendChild(G);
 /* toggle chip in the map header */
 const head=box.closest('.card')&&box.closest('.card').querySelector('.ch .r');
@@ -5830,7 +5848,7 @@ function mkTiles(){const M=window.MKcalc?MKcalc(P):null,pl=LAB[P].toLowerCase();
  return`<div class="go wr-mc" data-go="kanal" title="Lihat aduan per saluran"><span>Aduan per saluran <em>${pl}</em></span><div class="wr-mb">${M.ch.map(c=>`<i style="width:${c.p}%;background:${c.c}" title="${esc(c.nm)} ${c.p}%"></i>`).join('')}</div><div class="wr-ml">${M.ch.slice(0,3).map(c=>`<span><i style="background:${c.c}"></i>${esc(c.nm)} <b>${c.p}%</b></span>`).join('')}</div><small class="wr-ms">Medsos ${M.soc}% · ${esc(M.appNm)} ${M.app}%</small></div>
   <div class="go wr-mt" data-go="topik" title="Buka aduan topik teratas"><span>Topik terbanyak <em>${pl}</em></span>${t.length?`<b class="wr-mtb">${t[0].p}%<small> · </small>${esc(t[0].k)}</b><div class="wr-ml">${t.slice(1).map(x=>`<span>${esc(x.k)} <b>${x.p}%</b></span>`).join('')}</div>`:'<b>–</b>'}</div>
   <div class="go" data-go="sen" title="Buka Social Listening"><span>Sentimen positif <em>${pl}</em></span><b>${s?Math.round(s.pos*100):'–'}<small>%</small></b>${d==null?'':`<small class="wr-md ${d>0?'up':d<0?'dn':''}">${d>0?'▲':d<0?'▼':''} ${Math.abs(d)} poin vs ${esc(M.sent.vs)}</small>`}</div>`}
-function hudDraw(){const c=C[P],k=K[P],pl=LAB[P].toLowerCase(),S=ST();
+function hudDraw(){box.querySelectorAll(':scope > .wr-k').forEach(x=>x.remove());const c=C[P],k=K[P],pl=LAB[P].toLowerCase(),S=ST();
  hud.innerHTML=`<div class="wr-top"><div class="wr-seg">${Object.keys(LAB).map(x=>`<button type="button" data-p="${x}" class="${x===P?'on':''}">${LAB[x]}</button>`).join('')}</div>
  <div class="wr-rng"><b>Data: ${esc(rng())}</b><span>diperbarui ${esc(((document.querySelector('.clock b')||{}).textContent||'').slice(0,8))}</span></div></div>
  <div class="wr-k">
@@ -5852,7 +5870,9 @@ function hudDraw(){const c=C[P],k=K[P],pl=LAB[P].toLowerCase(),S=ST();
  go('sen',()=>window.ICCshow&&ICCshow('sl'));
  go('wk',()=>{const W=WORK.filter(w=>w.st==='berlangsung');ICC.modal('<h2>Pekerjaan berlangsung · '+W.length+'</h2><div class="wr-wkm">'+W.map(w=>'<div><b>'+esc(w.ruas)+' · '+esc(w.km)+'</b><span>'+esc(w.x)+'</span><em>'+esc(w.jam)+' · berlangsung</em></div>').join('')+'</div>')});
  const pr=hud.querySelector('[data-go="pre"]');if(pr)pr.onclick=e=>{e.stopPropagation();if(window.WLexit)WLexit();const el=document.getElementById('cc2Pre');el&&el.scrollIntoView({behavior:'smooth'})};
- ['pointerdown','mousedown','wheel','touchstart'].forEach(ev=>hud.addEventListener(ev,e=>e.stopPropagation(),{passive:true}))}
+ ['pointerdown','mousedown','wheel','touchstart'].forEach(ev=>hud.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
+ /* kotak angka ditaruh di dalam peta (melayang di atas peta) */
+ const kk=hud.querySelector('.wr-k');if(kk){kk.classList.add('wr-ov');box.appendChild(kk);['pointerdown','mousedown','wheel','touchstart','dblclick'].forEach(ev=>kk.addEventListener(ev,e=>e.stopPropagation(),{passive:true}))}}
 
 /* ---------- jumlah laporan per ruas di peta ---------- */
 const G=document.createElementNS(NS,'g');G.setAttribute('class','wr-g');svg.appendChild(G);

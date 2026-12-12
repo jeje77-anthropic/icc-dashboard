@@ -44,7 +44,7 @@ function mkTiles(){const M=window.MKcalc?MKcalc(P):null,pl=LAB[P].toLowerCase();
  return`<div class="go wr-mc" data-go="kanal" title="Lihat aduan per saluran"><span>Aduan per saluran <em>${pl}</em></span><div class="wr-mb">${M.ch.map(c=>`<i style="width:${c.p}%;background:${c.c}" title="${esc(c.nm)} ${c.p}%"></i>`).join('')}</div><div class="wr-ml">${M.ch.slice(0,3).map(c=>`<span><i style="background:${c.c}"></i>${esc(c.nm)} <b>${c.p}%</b></span>`).join('')}</div><small class="wr-ms">Medsos ${M.soc}% · ${esc(M.appNm)} ${M.app}%</small></div>
   <div class="go wr-mt" data-go="topik" title="Buka aduan topik teratas"><span>Topik terbanyak <em>${pl}</em></span>${t.length?`<b class="wr-mtb">${t[0].p}%<small> · </small>${esc(t[0].k)}</b><div class="wr-ml">${t.slice(1).map(x=>`<span>${esc(x.k)} <b>${x.p}%</b></span>`).join('')}</div>`:'<b>–</b>'}</div>
   <div class="go" data-go="sen" title="Buka Social Listening"><span>Sentimen positif <em>${pl}</em></span><b>${s?Math.round(s.pos*100):'–'}<small>%</small></b>${d==null?'':`<small class="wr-md ${d>0?'up':d<0?'dn':''}">${d>0?'▲':d<0?'▼':''} ${Math.abs(d)} poin vs ${esc(M.sent.vs)}</small>`}</div>`}
-function hudDraw(){const c=C[P],k=K[P],pl=LAB[P].toLowerCase(),S=ST();
+function hudDraw(){box.querySelectorAll(':scope > .wr-k').forEach(x=>x.remove());const c=C[P],k=K[P],pl=LAB[P].toLowerCase(),S=ST();
  hud.innerHTML=`<div class="wr-top"><div class="wr-seg">${Object.keys(LAB).map(x=>`<button type="button" data-p="${x}" class="${x===P?'on':''}">${LAB[x]}</button>`).join('')}</div>
  <div class="wr-rng"><b>Data: ${esc(rng())}</b><span>diperbarui ${esc(((document.querySelector('.clock b')||{}).textContent||'').slice(0,8))}</span></div></div>
  <div class="wr-k">
@@ -66,7 +66,9 @@ function hudDraw(){const c=C[P],k=K[P],pl=LAB[P].toLowerCase(),S=ST();
  go('sen',()=>window.ICCshow&&ICCshow('sl'));
  go('wk',()=>{const W=WORK.filter(w=>w.st==='berlangsung');ICC.modal('<h2>Pekerjaan berlangsung · '+W.length+'</h2><div class="wr-wkm">'+W.map(w=>'<div><b>'+esc(w.ruas)+' · '+esc(w.km)+'</b><span>'+esc(w.x)+'</span><em>'+esc(w.jam)+' · berlangsung</em></div>').join('')+'</div>')});
  const pr=hud.querySelector('[data-go="pre"]');if(pr)pr.onclick=e=>{e.stopPropagation();if(window.WLexit)WLexit();const el=document.getElementById('cc2Pre');el&&el.scrollIntoView({behavior:'smooth'})};
- ['pointerdown','mousedown','wheel','touchstart'].forEach(ev=>hud.addEventListener(ev,e=>e.stopPropagation(),{passive:true}))}
+ ['pointerdown','mousedown','wheel','touchstart'].forEach(ev=>hud.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
+ /* kotak angka ditaruh di dalam peta (melayang di atas peta) */
+ const kk=hud.querySelector('.wr-k');if(kk){kk.classList.add('wr-ov');box.appendChild(kk);['pointerdown','mousedown','wheel','touchstart','dblclick'].forEach(ev=>kk.addEventListener(ev,e=>e.stopPropagation(),{passive:true}))}}
 
 /* ---------- jumlah laporan per ruas di peta ---------- */
 const G=document.createElementNS(NS,'g');G.setAttribute('class','wr-g');svg.appendChild(G);

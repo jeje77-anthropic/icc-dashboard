@@ -6,10 +6,10 @@ if(T&&O){
  const F=['id','st','ct','resp','by','disp','escTo','log','rating','rtDue','kdSent','kode'];
  const adRec=o=>{const r={};F.forEach(k=>{if(o[k]!==undefined)r[k]=o[k]});return r};
  const refresh=()=>{window.CVrefresh&&window.CVrefresh()};
- /* aduan simulasi "live" hanya berlaku hari ini & dibatasi 40 terbaru, supaya angka tidak menumpuk dari kunjungan sebelumnya */
+ /* aduan simulasi "live" hanya berlaku hari ini & dibatasi 12 terbaru, supaya angka tidak menumpuk dari kunjungan sebelumnya */
  const day0=()=>{const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Jakarta'}));d.setHours(0,0,0,0);return Date.now()-(new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Jakarta'}))-d)};
  const stale=v=>v&&v.live&&(!v.born||v.born<day0());
- const prune=()=>{for(let i=T.length-1;i>=0;i--)if(stale(T[i]))T.splice(i,1);const lv=T.filter(t=>t.live).sort((a,b)=>(b.born||0)-(a.born||0));lv.slice(40).forEach(t=>{const k=T.indexOf(t);if(k>-1)T.splice(k,1)})};
+ const prune=()=>{for(let i=T.length-1;i>=0;i--)if(stale(T[i]))T.splice(i,1);const lv=T.filter(t=>t.live).sort((a,b)=>(b.born||0)-(a.born||0));lv.slice(12).forEach(t=>{const k=T.indexOf(t);if(k>-1)T.splice(k,1)})};
  const isWeb=/^https?:$/.test(location.protocol);
  let mode='local',ver=null,busy=false;const sent={cv:{},ad:{}};
  /* ---- local fallback ---- */

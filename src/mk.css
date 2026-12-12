@@ -18,3 +18,21 @@
 @media(max-width:1600px){.mapw .wr-k:not(.x){grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 .cc-wall .wr-k{grid-template-columns:minmax(0,.85fr) minmax(0,.9fr) minmax(0,.85fr) minmax(0,1.7fr) minmax(0,1.45fr) minmax(0,1fr)!important}
 .cc-wall .wr-k .wr-mc{grid-column:auto}
+/* kotak angka melayang di dalam peta; peta jadi lebih tinggi */
+#mapbox{position:relative}
+.wr-row{height:620px!important}
+#mapbox > .wr-k.wr-ov{position:absolute;left:10px;right:58px;top:10px;z-index:7;margin:0;gap:6px;pointer-events:none}
+#mapbox > .wr-k.wr-ov>div{pointer-events:auto;background:rgba(8,26,51,.84);backdrop-filter:blur(3px);padding:6px 10px;border-radius:9px}
+#mapbox > .wr-k.wr-ov span{font-size:10.5px}
+#mapbox > .wr-k.wr-ov b{font-size:19px}
+#mapbox > .wr-k.wr-ov .wr-mtb{font-size:13px!important}
+html.icc-light #mapbox > .wr-k.wr-ov>div{background:rgba(255,255,255,.92)}
+@media(max-width:1600px){#mapbox > .wr-k.wr-ov{grid-template-columns:repeat(3,minmax(0,1fr))!important;right:auto;width:min(640px,calc(100% - 70px))}}
+.cc-wall #mapbox > .wr-k.wr-ov{grid-template-columns:minmax(0,.85fr) minmax(0,.9fr) minmax(0,.85fr) minmax(0,1.7fr) minmax(0,1.45fr) minmax(0,1fr)!important;right:58px;width:auto}
+.cc-wall .wr-row{height:auto!important}
+/* angka di dalam peta: ukuran huruf */
+#mapbox > .wr-k.wr-ov b{font-size:inherit}
+#mapbox > .wr-k.wr-ov > div > b{font-size:20px;line-height:1.1}
+#mapbox > .wr-k.wr-ov .wr-ml b{font-size:10.5px!important}
+#mapbox > .wr-k.wr-ov .wr-mtb{font-size:13px!important}
+.cc-wall #mapbox > .wr-k.wr-ov > div > b{font-size:26px}
