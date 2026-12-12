@@ -20,7 +20,7 @@ const EV=[
   ai:2,lv:null,why:'Ada indikasi korban luka, lajur tertutup, mention naik > 3×, dan sudah diliput media online. Belum ada konfirmasi korban jiwa, jadi belum Level 3.',done:{}},
  {id:'KR-02',t0:clk()-1500,judul:'Kecelakaan · Jakarta–Cikampek KM 47 arah Cikampek',ruas:'Jakarta–Cikampek',km:'KM 47',lajur:'Lajur 3–4 ditutup',verif:'Terverifikasi CCTV · Operator '+OPS+' · 14.05',
   sinyal:[['Laporan medsos','6 laporan dari 6 akun','y'],['Kata kunci','"tabrakan", "derek"','y'],['Sentimen negatif','naik 1,8×','y'],['Media online','belum ada','g'],['Korban','tidak ada (konfirmasi petugas)','g']],
-  ai:1,lv:1,lvBy:'Supervisor CC (DEMO)',lvAt:clk()-1380,why:'Tanpa korban, belum diliput media, kenaikan mention di bawah 3×.',done:{hold:1,int:1}}];
+  ai:1,lv:1,lvBy:'Supervisor CC (DEMO)',lvAt:clk()-1380,why:'Tanpa korban, belum diliput media, kenaikan mention di bawah 3×.',done:{hold:clk()-1020,int:clk()-900}}];
 let sel='KR-01';
 const cur=()=>EV.find(e=>e.id===sel);
 

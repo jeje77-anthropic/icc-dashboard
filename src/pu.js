@@ -26,7 +26,7 @@ function std(e){const r=[],nl=+e.nl,cl=String(e.cl||'').split(/\D+/).filter(Bool
  r.push(['Label','ok','Info resmi · diperbarui otomatis saat versi aktif','']);
  r.push(['Tautan','ok','Detail & CCTV di '+APP+' · dibuat otomatis','']);return r}
 const kmN=k=>{const m=String(k||'').match(/^(\d+)/);return m?+m[1]:null};
-function clash(e){const A=(window.PKUall?PKUall():[]).concat((window.PBids?[]:[]));return A.filter(o=>o!==e&&o.ruas===e.ruas&&(o.arah||'')===(e.arah||'')&&kmN(o.km)!=null&&kmN(e.km)!=null&&Math.abs(kmN(o.km)-kmN(e.km))<=3&&o.mu&&e.mu&&Math.abs(pd(o.mu)-pd(e.mu))<6*36e5)}
+function clash(e){return []} /* jadwal dikoordinasikan pusat kendali, bukan diperiksa CC */
 const verified=e=>e.src===6;
 function stage(e){const S=std(e),full=S.every(x=>x[1]==='ok'),cl=clash(e).length&&!e.clashOk;
  return{full,cl,t1:verified(e),t2:full&&verified(e)&&!cl,v1:!!e.v1,t3:e.stt==='Info diterbitkan'}}
@@ -63,7 +63,7 @@ function render(){const A=window.PKUall?PKUall():[];if(!A.length){sec.innerHTML=
    <div class="pu-stg">${[['T0','Diterima',true,e.t0],['T1','Verif. '+OPS,g.t1],['T2','Siap & setuju',g.t2],['V1','Versi aktif',g.v1],['T3','Terbit',g.t3]].map(([k,n,d])=>`<div class="${d?'d':''}"><b>${k}</b><span>${n}</span></div>`).join('')}</div>
    <div class="pu-act">${g.t1?'':`<button type="button" class="s-btn" id="puVer" ${/Menunggu verifikasi/.test(e.stt||'')?'disabled':''}>${/Menunggu verifikasi/.test(e.stt||'')?'Menunggu '+OPS+'…':'Minta verifikasi '+OPS}</button>`}
 </div>
-   <p class="pu-nt">${g.t2?'Nota lengkap dan terverifikasi. Informasinya dibuat di menu Multichannel.':'Nota dianggap lengkap jika 8 isian terisi, diverifikasi '+OPS+', dan tidak bentrok jadwal.'}</p></div>
+   <p class="pu-nt">${g.t2?'Nota lengkap dan terverifikasi. Informasinya dibuat di menu Multichannel.':'Nota dianggap lengkap jika 8 isian terisi dan diverifikasi '+OPS+'.'}</p></div>
   <div class="s-c"><div class="pu-hh"><b>Riwayat dengan ${esc(e.unitN||'unit')}</b></div>
    <div class="pu-th">${(e.th||[]).map(m=>`<div class="pu-m ${m.dr}"><span>${m.dr==='unit'?esc(e.unitN||'Unit'):m.dr==='icc'?'Corporate Communication':'Sistem'}${m.t?' · '+esc(m.t):''}</span><p>${esc(m.x)}</p></div>`).join('')}</div></div>
  </div></div>`;

@@ -71,6 +71,7 @@ function stat(r){
  if(r.stRaw==='selesai')return{g:'dn',k:'selesai',lab:'Selesai',c:'g',sub:CT[r.ct]||'tuntas'};
  if(r.escTo)return{g:'op',k:'disp',lab:'Dieskalasi',c:'p',sub:'ke '+r.escTo};
  if(r.disp.some(d=>d.st!=='selesai'))return{g:'op',k:'disp',lab:'Didisposisi',c:'p',sub:r.disp.filter(d=>d.st!=='selesai').map(d=>d.to.replace('Anak usaha · ','Anak usaha · ')).join(', ')};
+ if(r.disp.length&&r.disp.every(d=>d.st==='selesai'))return{g:'op',k:'sedang',lab:'Unit sudah melapor',c:'y',sub:'tinggal kabari pelapor lalu tutup tiket'};
  if(r.stRaw==='belum')return{g:'op',k:'belum',lab:'Belum ditangani',c:'r',sub:'belum ada petugas'};
  return{g:'op',k:'sedang',lab:'Sedang ditangani',c:'y',sub:(r.by||'')+(r.cv?.st==='lanjut'?' · ada lanjutan':r.cv?.st==='tunggu'?' · menunggu pengguna':r.cv?.st==='dm'?' · di DM':'')};
 }

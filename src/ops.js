@@ -90,7 +90,7 @@ let flyT=0;function fly(to,anim){if(!anim||!S.vb){S.vb=to;return setVB()}const f
 const fitAll=a=>fit(60,40,960,460,.02,a);
 const fitRuas=(r,a)=>{const xs=r.g.pts.map(p=>p[0]),ys=r.g.pts.map(p=>p[1]);const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);const m=Math.max(x1-x0,y1-y0,1.2);fit((x0+x1)/2-m/2,(y0+y1)/2-m/2,(x0+x1)/2+m/2,(y0+y1)/2+m/2,.12,a)};
 const fitKm=(r,km,a)=>{const p=at(r,km),m=Math.max(1.4,r.g.T*.22);fit(p[0]-m/2,p[1]-m/2,p[0]+m/2,p[1]+m/2,0,a)};
-function zoom(f,cx,cy){size();const v=S.vb;const nw=Math.max(.8,Math.min(1300,v[2]*f)),k=nw/v[2];if(cx==null){cx=v[0]+v[2]/2;cy=v[1]+v[3]/2}S.vb=[cx-(cx-v[0])*k,cy-(cy-v[1])*k,nw,v[3]*k];flyT++;setVB()}
+function zoom(f,cx,cy){size();if(!S.vb)return;const v=S.vb;const nw=Math.max(.8,Math.min(1300,v[2]*f)),k=nw/v[2];if(cx==null){cx=v[0]+v[2]/2;cy=v[1]+v[3]/2}S.vb=[cx-(cx-v[0])*k,cy-(cy-v[1])*k,nw,v[3]*k];flyT++;setVB()}
 
 /* ---------- map overlay ---------- */
 const pth=pts=>'M'+pts.map(p=>p[0].toFixed(3)+','+p[1].toFixed(3)).join('L');
