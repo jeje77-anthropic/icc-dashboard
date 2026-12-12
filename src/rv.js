@@ -5,7 +5,10 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const clock=()=>($('.clock b')?.textContent||'14:32').slice(0,5).replace(':','.');
 const card=()=>$$('.card').find(c=>/Draf AI Menunggu/.test($('.ch h3',c)?.textContent||''));
 const audit=(a,d)=>window.PBaudit&&window.PBaudit(a,d);
-const DONE=[],ESC=new Set();
+const DONE=[],ESC=new Set(),CHS={};
+const CHN={Wz:'Waze',WZ:'Waze',GM:'Google Maps',TV:'TV/Media',IG:'Instagram',X:'X',WA:'WhatsApp',f:'Facebook',TT:'TikTok','📰':'Media',TH:'Threads','@':'Threads',YT:'YouTube',APP:'Aplikasi'};
+const chOf=a=>[...new Set($$('.chs .chi',a).map(c=>c.dataset.ik||c.title||c.textContent.trim()).filter(Boolean))];
+const chSt=(tt,c)=>(CHS[tt]||{})[c]||'ok';
 const src=m=>/Multichannel/i.test(m)?'Multichannel':/hak jawab|klarifikasi|media/i.test(m)?'Media & Reputasi':/rekomendasi|pengalihan/i.test(m)?'Rekomendasi AI':'Command Center';
 const items=()=>{const c=card();return c?$$('.ap',c).filter(a=>!a.classList.contains('gone')):[]};
 const metaOf=a=>{const h=$('.h',a);return [...h.childNodes].filter(n=>!(n.nodeType===1&&(n.classList.contains('tag')||n.classList.contains('aib')))).map(n=>n.textContent).join('').trim()};
@@ -22,8 +25,8 @@ let showS=false;
 function row(a,i){const tg=$('.tag',a),meta=metaOf(a),fc=$('.fc',a),btns=$$('.ft button',a),tt=$('.tt',a)?.textContent||'';
  const fcC=fc?(fc.classList.contains('w')?'w':/✕|tidak sesuai|beda/i.test(fc.textContent)?'x':'ok'):'',p=fcC==='x'?null:pen(tt,meta),k=tierOf(a);
  return`<div class="rv-it" data-i="${i}"><span class="tg"><span class="rv-tag ${tg?esc(tg.className.replace('tag','').trim()):''}">${esc(tg?tg.textContent:'')}</span><em>${esc(src(meta+' '+tt))}</em></span>
-  <span class="bd"><b data-t="1">${esc(tt)}</b><p>${esc(meta)} · ${esc($('.pv',a)?.textContent||'')}</p></span>
-  <span class="fc"><span class="${fcC}">${fcC==='x'?'✕':'✓'} Verifikasi: ${esc(fc?fc.textContent.replace(/^[✓✕⚠]\s*/,'').replace(/^Cek fakta AI:\s*/i,''):'sesuai')}</span>${p?`<span class="pn ${p[0]}">${esc(p[1])}</span>`:''}<small>${$$('.chs .chi',a).length} kanal tujuan</small></span>
+  <span class="bd"><b data-t="1">${esc(tt)}</b><p>${esc(meta)} · ${esc($('.pv',a)?.textContent||'')}</p>${chOf(a).length?`<span class="rv-ch">${chOf(a).map(c=>{const st=chSt(tt,c);return`<button type="button" class="rv-cb ${st}" data-ch="${esc(c)}" title="Klik untuk ${st==='ok'?'kembalikan kanal ini untuk revisi':'setujui kanal ini'}">${st==='ok'?'✓':'✕'} ${esc(CHN[c]||c)}${st==='ok'?'':' · revisi'}</button>`}).join('')}</span>`:''}</span>
+  <span class="fc"><span class="${fcC}">${fcC==='x'?'✕':'✓'} Verifikasi: ${esc(fc?fc.textContent.replace(/^[✓✕⚠]\s*/,'').replace(/^Cek fakta AI:\s*/i,''):'sesuai')}</span>${p?`<span class="pn ${p[0]}">${esc(p[1])}</span>`:''}</span>
   <span class="ac">${btns.map((b,j)=>`<button class="s-btn sm ${b.classList.contains('ok')?'y':''}" data-b="${j}">${esc(b.textContent)}</button>`).join('')}${k==='k'&&fcC!=='x'?`<button class="s-btn sm rv-up" data-up="1">${ESC.has(tt)?'✓ Dinaikkan':'Naik ke pimpinan'}</button>`:''}</span></div>`}
 function render(){
  const L=items();$('#rCnt').textContent=L.length?L.length+' konten':'';
@@ -36,7 +39,10 @@ function render(){
   $('[data-t]',el).onclick=()=>$('.tt',a).click();
   const up=$('[data-up]',el);if(up)up.onclick=()=>{if(ESC.has(title))return;ESC.add(title);audit('Eskalasi','Review & Approval · '+title+' → Pimpinan CC');window.ICC&&ICC.toast('⤴ Dinaikkan ke Pimpinan CC: '+title,'p');render()};
   $$('[data-b]',el).forEach(b=>b.onclick=()=>{const o=btns[+b.dataset.b];if(!o)return;const ok=o.classList.contains('ok');
-   o.click();if(ok&&!a.dataset.kt){DONE.unshift([clock(),'Disetujui',title]);audit('Disetujui',title)}setTimeout(render,500)})});
+   const rev=chOf(a).filter(c=>chSt(title,c)!=='ok'),okc=chOf(a).filter(c=>chSt(title,c)==='ok');
+   if(ok&&rev.length&&!okc.length){window.ICC&&ICC.toast('Semua kanal ditandai revisi. Konten dikembalikan ke penyusun.','w');audit('Revisi per kanal',title+' · '+rev.map(c=>CHN[c]||c).join(', '));DONE.unshift([clock(),'Revisi',title+' · semua kanal']);return}
+   o.click();if(ok&&!a.dataset.kt){const n=rev.length?' · terbit di '+okc.map(c=>CHN[c]||c).join(', ')+' · revisi: '+rev.map(c=>CHN[c]||c).join(', '):'';DONE.unshift([clock(),rev.length?'Disetujui sebagian':'Disetujui',title+n]);audit(rev.length?'Disetujui per kanal':'Disetujui',title+n);rev.length&&window.ICC&&ICC.toast('Terbit di '+okc.length+' kanal · '+rev.length+' kanal kembali ke penyusun untuk revisi','w')}setTimeout(render,500)});
+  $$('[data-ch]',el).forEach(b=>b.onclick=()=>{const c=b.dataset.ch;CHS[title]=CHS[title]||{};CHS[title][c]=chSt(title,c)==='ok'?'rev':'ok';audit('Persetujuan kanal',title+' · '+(CHN[c]||c)+': '+(CHS[title][c]==='ok'?'disetujui':'revisi'));render()});});
  const sm=$('#rSmp');if(sm)sm.onclick=()=>{showS=!showS;render()};
  $$('#rList [data-sm]').forEach(b=>b.onclick=()=>{const s=SAMPLE[+b.dataset.sm];if(s[4])return;s[4]=1;audit('Audit sampel',s[1]);render()});
  $('#rDone').innerHTML=DONE.map(d=>`<div class="rv-dn"><span>${esc(d[0])}</span><span><span class="rv-tag ok">${esc(d[1])}</span></span><span>${esc(d[2])}</span></div>`).join('')||'<p class="rv-emp">Belum ada keputusan di sesi ini.</p>';

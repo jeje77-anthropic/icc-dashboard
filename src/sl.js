@@ -11,7 +11,7 @@ const pctS=v=>String(v).replace('.',',')+'%';
 const gf=g=>g>=300?'×'+String(Math.round((g/100+1)*10)/10).replace('.',','):(g>0?'+':'')+g+'%';
 const BRAND='{{BRAND}}',HANDLE='{{HANDLE}}',OPS='{{OPS}}';
 const ICC=window.ICC;
-const NOW=new Date(2026,11,8,14,32).getTime(),H=36e5,D=864e5;
+const NOW=(()=>{const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Jakarta'}));d.setSeconds(0,0);return d.getTime()})(),H=36e5,D=864e5;
 let seed=20261208;const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const pick=a=>a[Math.floor(rnd()*a.length)];
 const wpick=(o)=>{let r=rnd()*Object.values(o).reduce((a,b)=>a+b,0);for(const k in o){r-=o[k];if(r<=0)return k}return Object.keys(o)[0]};
@@ -91,7 +91,7 @@ const IS=[
   impact:'Peluang amplifikasi konten positif (UGC).',rec:{type:'Amplifikasi konten positif',pri:'Rendah',time:'Minggu ini',coord:'Tidak perlu',txt:'Repost konten pengguna (dengan izin) dan buat konten "Rest area favorit" untuk menjaga sentimen positif.'},act:{st:'Belum ditindaklanjuti'}}];
 
 /* ---------- dataset generation ---------- */
-const DATA=[];let uid=0;
+const DATA=[];let uid=0;window.SLdata=DATA;window.SLmeta={NOW,PL,CAT};
 const users=['rkur','dian','budi_s','sari.d','traveler','nanda','rina_p','andi.r','mobilmudik','ojol_bks','arief','mamah.dede','kangdadang','dimas','ayu','jogja.trip','bang_ucok','mbak.rani'];
 const mask=u=>'@'+u.slice(0,3)+'***';
 function fill(t){return t.replace(/\{r\}/g,()=>pick(RUAS)).replace(/\{k\}/g,()=>Math.floor(rnd()*180+10)).replace(/\{g\}/g,()=>pick(GTS)).replace(/\{a\}/g,()=>pick(RAS)).replace(/\{H\}/g,HANDLE).replace(/\{B\}/g,BRAND)}
@@ -417,7 +417,7 @@ function renderRp(){const el=$('#p-rp');el.innerHTML=`<div class="s-g"><div clas
 function genReport(type,issue){const days=issue?7:RT[type][2];const r=SocialDataService.query({...F,days,s:'',q:''});const s=cnt(r,'s'),tot=r.length||1,ist=issueStats(r);const pc=cnt(r,'p');
  const negC={};r.filter(c=>c.s==='neg').forEach(c=>{const k=c.issue?IS.find(i=>i.id===c.issue).n:CAT[c.cat];negC[k]=(negC[k]||0)+1});
  const title=issue?'Laporan Isu: '+issue.n:RT[type][0]+' Social Listening & Sentiment';const no='SL/'+(issue?'ISU':type.slice(0,3).toUpperCase())+'/2612/'+String(100+REPS.length+1);
- const body=`<p class="per">Periode: ${days===1?'8 Des 2026 (24 jam)':days+' hari hingga 8 Des 2026'} · Platform: ${[...F.pl].map(p=>PL[p].n).join(', ')} · <b>DEMO DATA</b></p>
+ const body=`<p class="per">Periode: ${(()=>{const t=new Date(NOW),B=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'],f=t.getDate()+' '+B[t.getMonth()]+' '+t.getFullYear();return days===1?f+' (24 jam)':days+' hari hingga '+f})()} · Platform: ${[...F.pl].map(p=>PL[p].n).join(', ')} · <b>DEMO DATA</b></p>
  <h4>1. Ringkasan eksekutif</h4><p>${issue?`Isu “${issue.n}” mencatat ${fmt(issue.vol)} percakapan dengan pertumbuhan ${gf(issue.growth)} dalam 24 jam dan risiko ${issue.risk}. ${issue.impact}`:`Tercatat ${fmt(r.length)} percakapan relevan. Sentimen negatif ${pctS(pct(s.neg||0,tot))}, didorong terutama oleh ${Object.entries(negC).sort((a,b)=>b[1]-a[1])[0]?.[0]||'-'}. ${ist.filter(i=>i.risk==='CRITICAL'||i.risk==='HIGH').length} isu berisiko tinggi memerlukan perhatian.`}</p>
  <h4>2. Total interaksi</h4><table class="rt"><tr><td>Total percakapan</td><td>${fmt(issue?issue.vol:r.length)}</td><td>Total engagement</td><td>${fmt((issue?issue.all:r).reduce((a,c)=>a+c.eng,0))}</td></tr></table>
  <h4>3. Distribusi sentimen</h4><table class="rt">${(()=>{const q=issue?issue.s:s,t=issue?issue.vol:tot;return `<tr><td>Positif</td><td>${pctS(pct(q.pos||0,t))}</td><td>Netral</td><td>${pctS(pct(q.neu||0,t))}</td></tr><tr><td>Negatif</td><td>${pctS(pct(q.neg||0,t))}</td><td>Tidak relevan</td><td>${pctS(pct(q.irr||0,t))}</td></tr>`})()}</table>

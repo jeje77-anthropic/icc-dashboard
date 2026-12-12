@@ -1064,6 +1064,9 @@ html.icc-light .ad-go-n{color:#fff;background:#1f4fff}
 .icc-light .rv-it{border-color:#d5deea;background:#fff}
 /* kolom tiap kartu memakai lebar tetap supaya label, judul, hasil cek, dan tombol sejajar antar kartu */
 .rv-g{grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:stretch}.rv-it{grid-template-columns:96px minmax(0,1fr) 220px 250px}.rv-it .ac{justify-content:flex-end}.rv-g>div:first-child{display:flex;flex-direction:column}.rv-g>div:first-child>.s-c:last-child{flex:1}
+.rv-ch{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.rv-cb{border:1px solid rgba(34,197,94,.45);background:rgba(34,197,94,.12);color:inherit;border-radius:999px;padding:2px 9px;font-size:11px;cursor:pointer}
+.rv-cb.rev{border-color:rgba(239,68,68,.5);background:rgba(239,68,68,.12)}
 .agv .s-top{display:flex;align-items:center;gap:12px}
 .ga-tr{margin-left:auto;display:flex;gap:8px}
 .ga-stop{background:#4a1820;border-color:#7a2a35;color:#ffb3ba}.ga-stop.on{background:#0d3b2c;border-color:#1f6b4d;color:#27D89A}
@@ -1687,6 +1690,84 @@ html.icc-light .s-btn.pri{background:#1f4fff;color:#fff;border-color:#1f4fff}
 .unv .s-btn{border:1px solid var(--line);background:rgba(255,255,255,.05);color:inherit;border-radius:9px;padding:9px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
 html.icc-light .unv .s-btn{background:#fff}
 #lgv .lg-hide{display:none!important}
+.pr{margin-top:14px}
+.pr-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);margin-bottom:12px}
+.pr-seg{display:flex;gap:4px}
+.pr-seg button,.pr-ks button{background:transparent;border:0;font:inherit;color:var(--muted);cursor:pointer}
+.pr-seg button{padding:8px 12px 10px;font-size:13px;font-weight:600;border-bottom:2px solid transparent;margin-bottom:-1px}
+.pr-seg button.on{color:#ffd451;border-bottom-color:#f6c21c}
+.pr-ks{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:8px}
+.pr-ks button{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px}
+.pr-ks button.on{border-color:#f6c21c;color:#ffd451;background:rgba(246,194,28,.1)}
+.pr-ik{width:13px;height:13px;vertical-align:-2px}
+.pr-app{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:4px;background:#0ea5e9;color:#fff;font-size:9.5px;font-weight:800;vertical-align:-3px}
+.pr-t{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.pr-t>div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.03)}
+.pr-t span{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.pr-t b{font-size:24px}
+.pr-ch{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.pr-cl{font-size:12px;color:var(--muted);margin-bottom:6px}
+.pr-bs{display:flex;align-items:flex-end;gap:4px;height:110px}
+.pr-bs>div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.pr-bs i{display:block;width:100%;max-width:38px;border-radius:5px 5px 0 0;background:#3b82f6}
+.pr-bs span{font-size:10.5px;color:var(--muted);height:13px}
+.pr-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px;margin-bottom:12px}
+.pr h4{font-size:13.5px;margin:0 0 8px}.pr h4 small{font-weight:500;color:var(--muted);font-size:11.5px;margin-left:4px}
+.pr-tb{width:100%;font-size:12.5px}
+.pr-tb td,.pr-tb th{white-space:nowrap}
+.pr-tb td:nth-child(3){white-space:normal}
+.pr-hb{position:relative;min-width:110px}
+.pr-hb i{position:absolute;left:0;top:50%;height:8px;margin-top:-4px;border-radius:4px;background:rgba(59,130,246,.35)}
+.pr-hb span{position:relative}
+.pr-mx{width:100%;font-size:12px;text-align:center}
+.pr-mx td:first-child,.pr-mx th:first-child{text-align:left;white-space:nowrap}
+.pr-mx td{background:rgba(39,216,154,calc(var(--a,0)*.28))}
+.pr-mx td.best{outline:2px solid #27d89a;outline-offset:-2px;font-weight:700}
+.pr-mx td.na{color:var(--muted);background:transparent}
+.pr-n{font-size:12px;color:var(--muted);margin:6px 0 0}
+.pr-h{margin-top:4px!important}
+.pr-ls details{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}
+.pr-ls summary{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:10px 14px;cursor:pointer;list-style:none}
+.pr-ls summary::-webkit-details-marker{display:none}
+.pr-ls summary b{font-size:13.5px}.pr-ls summary span{font-size:12px;color:var(--muted)}
+.pr-ls details[open] summary{border-bottom:1px solid var(--line)}
+.pr-ls .pr-tb{margin:0}
+html.icc-light .pr-seg button.on{color:#1d3fb8;border-bottom-color:#1f4fff}
+html.icc-light .pr-ks button.on{color:#1d3fb8;border-color:#1f4fff;background:#eef3ff}
+html.icc-light .pr-t>div{background:#fff}
+.thd .th-days{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.thd .th-days button{border:1px solid rgba(143,176,216,.25);background:transparent;color:inherit;border-radius:999px;padding:5px 12px;font-size:12px;cursor:pointer}
+.thd .th-days button.on{background:#f6c21c;color:#0b1d3a;border-color:#f6c21c;font-weight:700}
+.thd .th-bar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin-bottom:14px;background:rgba(143,176,216,.12)}
+.thd .th-bar.sm{height:8px;margin:6px 0}
+.thd .th-bar i{display:block;height:100%}
+.thd .th-g{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
+.thd h4{margin:0 0 8px;font-size:13px}.thd h4 small{opacity:.6;font-weight:400;margin-left:6px}
+.thd .th-tb tr[data-cat]{cursor:pointer}.thd .th-tb tr[data-cat]:hover td{background:rgba(143,176,216,.08)}
+.thd .th-tb td,.thd .th-tb th{padding:6px 8px;text-align:left;border-bottom:1px solid rgba(143,176,216,.12)}
+.thd .th-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
+.thd .th-sm{display:flex;height:6px;width:90px;border-radius:3px;overflow:hidden;background:rgba(143,176,216,.15)}
+.thd .th-sm i.neg{background:#ef4444}.thd .th-sm i.neu{background:#94a3b8}.thd .th-sm i.pos{background:#22c55e}
+.thd .th-sm+small{font-size:10.5px;opacity:.7}
+.thd .th-pl{padding:8px 0;border-bottom:1px solid rgba(143,176,216,.12)}
+.thd .th-pn{display:flex;align-items:center;gap:6px;font-size:12.5px}.thd .th-pn span{margin-left:auto;opacity:.7}
+.thd .th-top{display:flex;gap:12px;font-size:11px;opacity:.85}
+.thd .th-ik{width:13px;height:13px;vertical-align:-2px}
+.thd .th-e{opacity:.7;font-size:13px}
+@media(max-width:1400px){.thd .th-g{grid-template-columns:1fr}}
+.ocd .oc-g{display:grid;grid-template-columns:1fr 1.15fr;gap:18px}
+.ocd .oc-tb tr[data-e]{cursor:pointer}.ocd .oc-tb tr.on td{background:rgba(246,194,28,.12)}
+.ocd .oc-tb td,.ocd .oc-tb th{padding:7px 8px;text-align:left;border-bottom:1px solid rgba(143,176,216,.12);vertical-align:top}
+.ocd .oc-tb small{display:block;opacity:.65;font-size:10.5px;margin-top:2px}
+.ocd .oc-l{border-radius:999px;padding:2px 8px;font-size:11px;white-space:nowrap}
+.ocd .oc-l.ok{background:rgba(34,197,94,.16);color:#16a34a}.ocd .oc-l.w{background:rgba(246,194,28,.18);color:#b45309}.ocd .oc-l.x{background:rgba(239,68,68,.15);color:#dc2626}
+.ocd .oc-w{font-size:11px;opacity:.65;margin:8px 0 0}
+.ocd .oc-tt{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;margin-bottom:4px;gap:10px}
+.ocd .oc-tt span{font-size:11px;opacity:.8;display:flex;align-items:center;gap:4px}
+.ocd .oc-tt i{display:inline-block;width:10px;height:3px;margin-left:8px}.ocd .oc-tt i.n{background:#ef4444}.ocd .oc-tt i.p{background:#22c55e}.ocd .oc-tt i.v{background:rgba(143,176,216,.45);height:8px}
+.ocd .oc-svg{width:100%;height:auto;display:block}.ocd .oc-svg text{font-size:10px;fill:currentColor;opacity:.65}.ocd .oc-svg .oc-h0{fill:#f6c21c;opacity:1}
+.ocd .oc-st{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}.ocd .oc-st small{display:block;font-size:10.5px;opacity:.65}.ocd .oc-st b{font-size:13px}
+@media(max-width:1400px){.ocd .oc-g{grid-template-columns:1fr}}
 
 </style>
 </head>
@@ -2564,7 +2645,7 @@ const pctS=v=>String(v).replace('.',',')+'%';
 const gf=g=>g>=300?'×'+String(Math.round((g/100+1)*10)/10).replace('.',','):(g>0?'+':'')+g+'%';
 const BRAND='Jasa Marga',HANDLE='@jasamarga',OPS='JMTC';
 const ICC=window.ICC;
-const NOW=new Date(2026,11,8,14,32).getTime(),H=36e5,D=864e5;
+const NOW=(()=>{const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Jakarta'}));d.setSeconds(0,0);return d.getTime()})(),H=36e5,D=864e5;
 let seed=20261208;const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const pick=a=>a[Math.floor(rnd()*a.length)];
 const wpick=(o)=>{let r=rnd()*Object.values(o).reduce((a,b)=>a+b,0);for(const k in o){r-=o[k];if(r<=0)return k}return Object.keys(o)[0]};
@@ -2644,7 +2725,7 @@ const IS=[
   impact:'Peluang amplifikasi konten positif (UGC).',rec:{type:'Amplifikasi konten positif',pri:'Rendah',time:'Minggu ini',coord:'Tidak perlu',txt:'Repost konten pengguna (dengan izin) dan buat konten "Rest area favorit" untuk menjaga sentimen positif.'},act:{st:'Belum ditindaklanjuti'}}];
 
 /* ---------- dataset generation ---------- */
-const DATA=[];let uid=0;
+const DATA=[];let uid=0;window.SLdata=DATA;window.SLmeta={NOW,PL,CAT};
 const users=['rkur','dian','budi_s','sari.d','traveler','nanda','rina_p','andi.r','mobilmudik','ojol_bks','arief','mamah.dede','kangdadang','dimas','ayu','jogja.trip','bang_ucok','mbak.rani'];
 const mask=u=>'@'+u.slice(0,3)+'***';
 function fill(t){return t.replace(/\{r\}/g,()=>pick(RUAS)).replace(/\{k\}/g,()=>Math.floor(rnd()*180+10)).replace(/\{g\}/g,()=>pick(GTS)).replace(/\{a\}/g,()=>pick(RAS)).replace(/\{H\}/g,HANDLE).replace(/\{B\}/g,BRAND)}
@@ -2970,7 +3051,7 @@ function renderRp(){const el=$('#p-rp');el.innerHTML=`<div class="s-g"><div clas
 function genReport(type,issue){const days=issue?7:RT[type][2];const r=SocialDataService.query({...F,days,s:'',q:''});const s=cnt(r,'s'),tot=r.length||1,ist=issueStats(r);const pc=cnt(r,'p');
  const negC={};r.filter(c=>c.s==='neg').forEach(c=>{const k=c.issue?IS.find(i=>i.id===c.issue).n:CAT[c.cat];negC[k]=(negC[k]||0)+1});
  const title=issue?'Laporan Isu: '+issue.n:RT[type][0]+' Social Listening & Sentiment';const no='SL/'+(issue?'ISU':type.slice(0,3).toUpperCase())+'/2612/'+String(100+REPS.length+1);
- const body=`<p class="per">Periode: ${days===1?'8 Des 2026 (24 jam)':days+' hari hingga 8 Des 2026'} · Platform: ${[...F.pl].map(p=>PL[p].n).join(', ')} · <b>DEMO DATA</b></p>
+ const body=`<p class="per">Periode: ${(()=>{const t=new Date(NOW),B=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'],f=t.getDate()+' '+B[t.getMonth()]+' '+t.getFullYear();return days===1?f+' (24 jam)':days+' hari hingga '+f})()} · Platform: ${[...F.pl].map(p=>PL[p].n).join(', ')} · <b>DEMO DATA</b></p>
  <h4>1. Ringkasan eksekutif</h4><p>${issue?`Isu “${issue.n}” mencatat ${fmt(issue.vol)} percakapan dengan pertumbuhan ${gf(issue.growth)} dalam 24 jam dan risiko ${issue.risk}. ${issue.impact}`:`Tercatat ${fmt(r.length)} percakapan relevan. Sentimen negatif ${pctS(pct(s.neg||0,tot))}, didorong terutama oleh ${Object.entries(negC).sort((a,b)=>b[1]-a[1])[0]?.[0]||'-'}. ${ist.filter(i=>i.risk==='CRITICAL'||i.risk==='HIGH').length} isu berisiko tinggi memerlukan perhatian.`}</p>
  <h4>2. Total interaksi</h4><table class="rt"><tr><td>Total percakapan</td><td>${fmt(issue?issue.vol:r.length)}</td><td>Total engagement</td><td>${fmt((issue?issue.all:r).reduce((a,c)=>a+c.eng,0))}</td></tr></table>
  <h4>3. Distribusi sentimen</h4><table class="rt">${(()=>{const q=issue?issue.s:s,t=issue?issue.vol:tot;return `<tr><td>Positif</td><td>${pctS(pct(q.pos||0,t))}</td><td>Netral</td><td>${pctS(pct(q.neu||0,t))}</td></tr><tr><td>Negatif</td><td>${pctS(pct(q.neg||0,t))}</td><td>Tidak relevan</td><td>${pctS(pct(q.irr||0,t))}</td></tr>`})()}</table>
@@ -4635,7 +4716,10 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const clock=()=>($('.clock b')?.textContent||'14:32').slice(0,5).replace(':','.');
 const card=()=>$$('.card').find(c=>/Draf AI Menunggu/.test($('.ch h3',c)?.textContent||''));
 const audit=(a,d)=>window.PBaudit&&window.PBaudit(a,d);
-const DONE=[],ESC=new Set();
+const DONE=[],ESC=new Set(),CHS={};
+const CHN={Wz:'Waze',WZ:'Waze',GM:'Google Maps',TV:'TV/Media',IG:'Instagram',X:'X',WA:'WhatsApp',f:'Facebook',TT:'TikTok','📰':'Media',TH:'Threads','@':'Threads',YT:'YouTube',APP:'Aplikasi'};
+const chOf=a=>[...new Set($$('.chs .chi',a).map(c=>c.dataset.ik||c.title||c.textContent.trim()).filter(Boolean))];
+const chSt=(tt,c)=>(CHS[tt]||{})[c]||'ok';
 const src=m=>/Multichannel/i.test(m)?'Multichannel':/hak jawab|klarifikasi|media/i.test(m)?'Media & Reputasi':/rekomendasi|pengalihan/i.test(m)?'Rekomendasi AI':'Command Center';
 const items=()=>{const c=card();return c?$$('.ap',c).filter(a=>!a.classList.contains('gone')):[]};
 const metaOf=a=>{const h=$('.h',a);return [...h.childNodes].filter(n=>!(n.nodeType===1&&(n.classList.contains('tag')||n.classList.contains('aib')))).map(n=>n.textContent).join('').trim()};
@@ -4652,8 +4736,8 @@ let showS=false;
 function row(a,i){const tg=$('.tag',a),meta=metaOf(a),fc=$('.fc',a),btns=$$('.ft button',a),tt=$('.tt',a)?.textContent||'';
  const fcC=fc?(fc.classList.contains('w')?'w':/✕|tidak sesuai|beda/i.test(fc.textContent)?'x':'ok'):'',p=fcC==='x'?null:pen(tt,meta),k=tierOf(a);
  return`<div class="rv-it" data-i="${i}"><span class="tg"><span class="rv-tag ${tg?esc(tg.className.replace('tag','').trim()):''}">${esc(tg?tg.textContent:'')}</span><em>${esc(src(meta+' '+tt))}</em></span>
-  <span class="bd"><b data-t="1">${esc(tt)}</b><p>${esc(meta)} · ${esc($('.pv',a)?.textContent||'')}</p></span>
-  <span class="fc"><span class="${fcC}">${fcC==='x'?'✕':'✓'} Verifikasi: ${esc(fc?fc.textContent.replace(/^[✓✕⚠]\s*/,'').replace(/^Cek fakta AI:\s*/i,''):'sesuai')}</span>${p?`<span class="pn ${p[0]}">${esc(p[1])}</span>`:''}<small>${$$('.chs .chi',a).length} kanal tujuan</small></span>
+  <span class="bd"><b data-t="1">${esc(tt)}</b><p>${esc(meta)} · ${esc($('.pv',a)?.textContent||'')}</p>${chOf(a).length?`<span class="rv-ch">${chOf(a).map(c=>{const st=chSt(tt,c);return`<button type="button" class="rv-cb ${st}" data-ch="${esc(c)}" title="Klik untuk ${st==='ok'?'kembalikan kanal ini untuk revisi':'setujui kanal ini'}">${st==='ok'?'✓':'✕'} ${esc(CHN[c]||c)}${st==='ok'?'':' · revisi'}</button>`}).join('')}</span>`:''}</span>
+  <span class="fc"><span class="${fcC}">${fcC==='x'?'✕':'✓'} Verifikasi: ${esc(fc?fc.textContent.replace(/^[✓✕⚠]\s*/,'').replace(/^Cek fakta AI:\s*/i,''):'sesuai')}</span>${p?`<span class="pn ${p[0]}">${esc(p[1])}</span>`:''}</span>
   <span class="ac">${btns.map((b,j)=>`<button class="s-btn sm ${b.classList.contains('ok')?'y':''}" data-b="${j}">${esc(b.textContent)}</button>`).join('')}${k==='k'&&fcC!=='x'?`<button class="s-btn sm rv-up" data-up="1">${ESC.has(tt)?'✓ Dinaikkan':'Naik ke pimpinan'}</button>`:''}</span></div>`}
 function render(){
  const L=items();$('#rCnt').textContent=L.length?L.length+' konten':'';
@@ -4666,7 +4750,10 @@ function render(){
   $('[data-t]',el).onclick=()=>$('.tt',a).click();
   const up=$('[data-up]',el);if(up)up.onclick=()=>{if(ESC.has(title))return;ESC.add(title);audit('Eskalasi','Review & Approval · '+title+' → Pimpinan CC');window.ICC&&ICC.toast('⤴ Dinaikkan ke Pimpinan CC: '+title,'p');render()};
   $$('[data-b]',el).forEach(b=>b.onclick=()=>{const o=btns[+b.dataset.b];if(!o)return;const ok=o.classList.contains('ok');
-   o.click();if(ok&&!a.dataset.kt){DONE.unshift([clock(),'Disetujui',title]);audit('Disetujui',title)}setTimeout(render,500)})});
+   const rev=chOf(a).filter(c=>chSt(title,c)!=='ok'),okc=chOf(a).filter(c=>chSt(title,c)==='ok');
+   if(ok&&rev.length&&!okc.length){window.ICC&&ICC.toast('Semua kanal ditandai revisi. Konten dikembalikan ke penyusun.','w');audit('Revisi per kanal',title+' · '+rev.map(c=>CHN[c]||c).join(', '));DONE.unshift([clock(),'Revisi',title+' · semua kanal']);return}
+   o.click();if(ok&&!a.dataset.kt){const n=rev.length?' · terbit di '+okc.map(c=>CHN[c]||c).join(', ')+' · revisi: '+rev.map(c=>CHN[c]||c).join(', '):'';DONE.unshift([clock(),rev.length?'Disetujui sebagian':'Disetujui',title+n]);audit(rev.length?'Disetujui per kanal':'Disetujui',title+n);rev.length&&window.ICC&&ICC.toast('Terbit di '+okc.length+' kanal · '+rev.length+' kanal kembali ke penyusun untuk revisi','w')}setTimeout(render,500)});
+  $$('[data-ch]',el).forEach(b=>b.onclick=()=>{const c=b.dataset.ch;CHS[title]=CHS[title]||{};CHS[title][c]=chSt(title,c)==='ok'?'rev':'ok';audit('Persetujuan kanal',title+' · '+(CHN[c]||c)+': '+(CHS[title][c]==='ok'?'disetujui':'revisi'));render()});});
  const sm=$('#rSmp');if(sm)sm.onclick=()=>{showS=!showS;render()};
  $$('#rList [data-sm]').forEach(b=>b.onclick=()=>{const s=SAMPLE[+b.dataset.sm];if(s[4])return;s[4]=1;audit('Audit sampel',s[1]);render()});
  $('#rDone').innerHTML=DONE.map(d=>`<div class="rv-dn"><span>${esc(d[0])}</span><span><span class="rv-tag ok">${esc(d[1])}</span></span><span>${esc(d[2])}</span></div>`).join('')||'<p class="rv-emp">Belum ada keputusan di sesi ini.</p>';
@@ -5578,7 +5665,8 @@ pre.innerHTML=`<div class="ch"><h3>Deteksi dini per segmen KM <span>(dari hashta
   <li>Membaca mention, memetakan lokasi dari hashtag <b>#Tol&lt;Ruas&gt;KM&lt;angka&gt;</b> ke segmen ${RULE.seg} KM</li>
   <li><b>≥${RULE.n} laporan dari ≥${RULE.akun} akun</b> di segmen yang sama dalam ${RULE.mnt} mnt → buat klaster insiden, <b>buka CCTV segmen</b>, notifikasi operator ${OPS} &amp; supervisor CC</li>
   <li><b>≥${RULE.esc} laporan</b> atau kata <i>korban / terguling / terbakar</i> → <b>eskalasi otomatis ke Pimpinan CC</b></li>
-  <li>Menyusun draf balasan "sedang kami cek" dan draf info publik</li></ul></div>
+  <li>Menyusun draf balasan "sedang kami cek" dan draf info publik</li>
+  <li><b>Holding statement jalur cepat:</b> bila tiga sumber cocok (CCTV menandai kendaraan berhenti + ≥${RULE.n} laporan + kejadian tercatat di ${OPS}), AI langsung mengisi template holding statement yang sudah disetujui dan menaruhnya paling atas di Review &amp; Approval. <b>Tetap tidak terbit tanpa 1 klik manusia.</b></li></ul></div>
  <div><h5>👤 Keputusan manusia</h5><ul>
   <li><b>Verifikasi kejadian</b> lewat CCTV · Operator ${OPS} (cadangan: petugas patroli/PJR)</li>
   <li>Mengirim balasan &amp; menyetujui info publik · Petugas/Supervisor CC</li>
@@ -5984,6 +6072,133 @@ function enterUnit(u){U=u;window.ICC_UNIT=u;document.documentElement.classList.a
 /* masuk: tunggu halaman login tertutup */
 const tryEnter=()=>{const lg=$('#lgv');const open=lg&&lg.style.display!=='none'&&document.documentElement.classList.contains('lg-lock');if(open)return false;const r=getRole();if(r&&r!=='pusat'){if(!window.ADunit)return false;enterUnit(r)}return true};
 let n=0;const t=setInterval(()=>{if(tryEnter()||++n>600)clearInterval(t)},250);
+})();
+
+/* Laporan hasil post di bagian bawah Multichannel Publishing: per hari, 7 hari, 30 hari.
+   DATA DEMO yang dibuat tetap (seed), tanggalnya mengikuti hari ini. */
+(function(){
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sec=$('#pbv');if(!sec)return;
+const APPN='Travoy';
+const KN=[['X','X','X'],['IGF','Instagram Feed','IG'],['IGS','Instagram Story','IG'],['FB','Facebook','FB'],['TT','TikTok','TT'],['TH','Threads','TH'],['WA','WhatsApp Channel','WA'],['APP',APPN+' (notifikasi)','']];
+const JN=[['ins','Kecelakaan / insiden'],['pkj','Pekerjaan / preservasi'],['lal','Kepadatan & rekayasa lalin'],['lay','Tarif & layanan'],['edu','Edukasi & kampanye']];
+/* kekuatan kanal per jenis info (pengali tingkat interaksi), dipakai untuk membuat pola yang masuk akal */
+const FIT={ins:{X:1.5,APP:1.6,WA:1.2,IGS:1.1,IGF:.7,FB:.9,TT:.6,TH:.8},pkj:{TT:1.5,WA:1.4,APP:1.3,IGF:1.0,FB:1.1,X:.8,IGS:.9,TH:.7},lal:{X:1.4,APP:1.5,IGS:1.2,WA:1.1,FB:.8,TT:.7,IGF:.6,TH:.8},lay:{IGF:1.3,FB:1.3,WA:1.2,X:.9,TT:1.0,APP:1.1,IGS:.8,TH:.9},edu:{TT:1.6,IGF:1.4,IGS:1.2,FB:1.0,TH:1.0,X:.7,WA:.8,APP:.5}};
+const BASE={X:9000,IGF:14000,IGS:11000,FB:8000,TT:22000,TH:3000,WA:16000,APP:26000};
+const TT={ins:['Kecelakaan KM 47 Japek arah Cikampek','Kendaraan terbakar di bahu jalan JORR','Truk mogok lajur 1 Cipularang KM 92'],pkj:['Preservasi Palikanci KM 188 malam ini','Pekerjaan rigid Japek KM 35–37','Perbaikan sambungan Semarang–Solo KM 452'],lal:['Contraflow Japek arah Cikampek dibuka','Antrean GT Cikampek Utama','One way arus balik libur panjang'],lay:['Penyesuaian tarif ruas Jakarta–Cikampek','Cara top-up kartu tol','Layanan derek gratis sampai exit tol terdekat'],edu:['Lapor dengan hashtag lokasi #TolRuasKM','Istirahat setiap 4 jam perjalanan','Cek saldo sebelum masuk tol']};
+let seed=20261212;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
+const now=()=>new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Jakarta'}));
+const HR=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],BL=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const POSTS=[];
+(function build(){const T=now();for(let d=0;d<30;d++){const n=d===0?Math.max(2,Math.round(T.getHours()/3)):4+Math.floor(rnd()*4);
+ for(let i=0;i<n;i++){const jn=JN[Math.floor(rnd()*JN.length)][0],title=TT[jn][Math.floor(rnd()*3)];const h=d===0?Math.floor(rnd()*Math.max(1,T.getHours())):6+Math.floor(rnd()*16),m=Math.floor(rnd()*60);
+  const ks=KN.map(k=>k[0]).filter(()=>rnd()<.55);if(!ks.length)ks.push('X');
+  ks.forEach(k=>{const fit=FIT[jn][k]||1,age=d===0?Math.max(.25,(T.getHours()-h)/12):1,reach=Math.round(BASE[k]*(.6+rnd()*.8)*Math.min(1,age+.2));const er=(.018+rnd()*.03)*fit;const inter=Math.round(reach*er);const klik=k==='APP'||k==='WA'?Math.round(reach*(.02+rnd()*.03)*fit):Math.round(inter*(.1+rnd()*.2));
+   POSTS.push({d,h,m,jn,title,k,reach,inter,klik})})}}})();
+const dayLab=d=>{const t=now();t.setDate(t.getDate()-d);return (d===0?'Hari ini · ':d===1?'Kemarin · ':'')+HR[t.getDay()]+', '+t.getDate()+' '+BL[t.getMonth()]+' '+t.getFullYear()};
+const nf=n=>n>=1e6?String(Math.round(n/1e5)/10).replace('.',',')+' jt':n>=1e4?String(Math.round(n/100)/10).replace('.',',')+' rb':String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const pc=x=>String(Math.round(x*1000)/10).replace('.',',')+'%';
+const kIc=k=>{const c=(KN.find(x=>x[0]===k)||[])[2];return c&&window.ICCik?ICCik(c,'pr-ik'):`<span class="pr-app">A</span>`};
+const kNm=k=>(KN.find(x=>x[0]===k)||[,k])[1];
+let P='d7',F='';
+const PER={d1:[0,0,'Hari ini'],d7:[0,6,'7 hari terakhir'],d30:[0,29,'30 hari terakhir']};
+function agg(L){const r=L.reduce((a,p)=>(a.reach+=p.reach,a.inter+=p.inter,a.klik+=p.klik,a),{reach:0,inter:0,klik:0});r.n=L.length;r.er=r.reach?r.inter/r.reach:0;return r}
+function render(){let box=$('#pbRep');if(!box){box=document.createElement('div');box.className='s-c pr';box.id='pbRep';sec.appendChild(box)}
+ const [a,b,lab]=PER[P],L=POSTS.filter(p=>p.d>=a&&p.d<=b&&(!F||p.k===F)),S=agg(L);
+ const byK=KN.map(([k])=>[k,agg(L.filter(p=>p.k===k))]).filter(x=>x[1].n);const mxR=Math.max(1,...byK.map(x=>x[1].reach));
+ const days=[];for(let d=a;d<=b;d++){const D=L.filter(p=>p.d===d);if(D.length)days.push([d,D])}
+ const grp=P==='d30'?[0,1,2,3,4].map(w=>[w,L.filter(p=>Math.floor(p.d/7)===w)]).filter(x=>x[1].length):null;
+ const bars=[];for(let d=b;d>=a;d--){bars.push([d,agg(L.filter(p=>p.d===d)).reach])}const mxB=Math.max(1,...bars.map(x=>x[1]));
+ box.innerHTML=`<div class="s-ch"><h3>Laporan hasil post</h3><div class="r">DATA DEMO · ${esc(lab)}</div></div>
+ <div class="pr-bar"><div class="pr-seg">${Object.keys(PER).map(k=>`<button type="button" data-p="${k}" class="${k===P?'on':''}">${PER[k][2].replace(' terakhir','')}</button>`).join('')}</div>
+ <div class="pr-ks"><button type="button" data-k="" class="${!F?'on':''}">Semua kanal</button>${KN.map(([k,n])=>`<button type="button" data-k="${k}" class="${F===k?'on':''}">${kIc(k)}${esc(n.replace(' (notifikasi)',''))}</button>`).join('')}</div></div>
+ <div class="pr-t"><div><span>Post terbit</span><b>${S.n}</b></div><div><span>Jangkauan</span><b>${nf(S.reach)}</b></div><div><span>Interaksi</span><b>${nf(S.inter)}</b></div><div><span>Tingkat interaksi</span><b>${pc(S.er)}</b></div><div><span>Klik ke info / aplikasi</span><b>${nf(S.klik)}</b></div></div>
+ ${bars.length>1?`<div class="pr-ch"><div class="pr-cl">Jangkauan per hari</div><div class="pr-bs">${bars.map(([d,v])=>{const t=now();t.setDate(t.getDate()-d);return`<div title="${esc(dayLab(d))} · ${nf(v)}"><i style="height:${Math.max(2,v/mxB*100)}%"></i><span>${bars.length>10?(d%5===0?t.getDate():''):HR[t.getDay()].slice(0,3)}</span></div>`}).join('')}</div></div>`:''}
+ <div class="pr-g"><div><h4>Per kanal</h4><table class="s-tbl pr-tb"><tr><th>Kanal</th><th>Post</th><th>Jangkauan</th><th>Interaksi</th><th>Tingkat</th></tr>${byK.sort((x,y)=>y[1].reach-x[1].reach).map(([k,s])=>`<tr><td>${kIc(k)} ${esc(kNm(k))}</td><td>${s.n}</td><td><div class="pr-hb"><i style="width:${s.reach/mxR*100}%"></i><span>${nf(s.reach)}</span></div></td><td>${nf(s.inter)}</td><td>${pc(s.er)}</td></tr>`).join('')}</table></div>
+ <div><h4>Kanal paling efektif per jenis info <small>tingkat interaksi</small></h4><table class="s-tbl pr-mx"><tr><th>Jenis info</th>${KN.map(([k])=>`<th title="${esc(kNm(k))}">${kIc(k)}</th>`).join('')}</tr>${JN.map(([j,n])=>{const row=KN.map(([k])=>{const s=agg(L.filter(p=>p.jn===j&&p.k===k));return s.n?s.er:null});const mx=Math.max(0,...row.filter(x=>x!=null));return`<tr><td>${esc(n)}</td>${row.map(v=>v==null?'<td class="na">–</td>':`<td class="${v===mx?'best':''}" style="--a:${mx?v/mx:0}">${pc(v)}</td>`).join('')}</tr>`}).join('')}</table><p class="pr-n">Kotak bergaris tebal = kanal dengan tingkat interaksi tertinggi untuk jenis info itu pada periode ini.</p></div></div>
+ <h4 class="pr-h">Daftar post ${P==='d30'?'per minggu':'per hari'}</h4>
+ <div class="pr-ls">${(grp||days).map(([x,D])=>{const s=agg(D);const lb=grp?('Minggu ke-'+(x+1)+' · '+dayLab(Math.min(b,x*7+6)).replace(/^(Hari ini|Kemarin) · /,'')+' s.d. '+dayLab(x*7).replace(/^(Hari ini|Kemarin) · /,'')):dayLab(x);
+  return`<details ${x===0||(!grp&&days[0]&&days[0][0]===x)?'open':''}><summary><b>${esc(lb)}</b><span>${s.n} post · jangkauan ${nf(s.reach)} · interaksi ${nf(s.inter)} · ${pc(s.er)}</span></summary><table class="s-tbl pr-tb"><tr><th>${grp?'Tanggal':'Jam'}</th><th>Kanal</th><th>Post</th><th>Jenis</th><th>Jangkauan</th><th>Interaksi</th><th>Tingkat</th><th>Klik</th></tr>${D.sort((p,q)=>p.d-q.d||q.h-p.h||q.m-p.m).map(p=>{const t=now();t.setDate(t.getDate()-p.d);return`<tr><td>${grp?t.getDate()+' '+BL[t.getMonth()]+' ':''}${String(p.h).padStart(2,'0')}.${String(p.m).padStart(2,'0')}</td><td>${kIc(p.k)} ${esc(kNm(p.k))}</td><td>${esc(p.title)}</td><td>${esc((JN.find(j=>j[0]===p.jn)||[])[1])}</td><td>${nf(p.reach)}</td><td>${nf(p.inter)}</td><td>${pc(p.inter/p.reach)}</td><td>${nf(p.klik)}</td></tr>`}).join('')}</table></details>`}).join('')||'<p class="pr-n">Belum ada post di periode ini.</p>'}</div>`;
+ $$('[data-p]',box).forEach(x=>x.onclick=()=>{P=x.dataset.p;render()});$$('[data-k]',box).forEach(x=>x.onclick=()=>{F=x.dataset.k;render()})}
+window.PBreport={posts:POSTS,agg,KN,JN};
+const orig=window.PBrender;if(orig&&!orig._pr){const w=function(){const r=orig.apply(this,arguments);render();return r};w._pr=1;window.PBrender=w;if(window.ICCV&&ICCV.pb)ICCV.pb[3]='PBrender'}
+render();
+})();
+
+/* Topik harian (masukan mentor): proporsi percakapan per topik dan per kanal untuk satu tanggal. Ada di Social Listening. */
+(function(){
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sec=$('#slv');if(!sec||!window.SLdata)return;
+const M=window.SLmeta,D=864e5,HR=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],BL=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const COL=['#3b82f6','#f6c21c','#ef4444','#22c55e','#a855f7','#06b6d4','#f97316','#ec4899','#84cc16','#94a3b8','#64748b'];
+const KC=Object.keys(M.CAT),cc=k=>COL[KC.indexOf(k)%COL.length];
+const PK={ig:'IG',x:'X',th:'TH',tt:'TT',fb:'FB',yt:'YT'};
+const ik=p=>window.ICCik?ICCik(PK[p]||p,'th-ik'):'';
+const start=()=>{const t=new Date(M.NOW);t.setHours(0,0,0,0);return t.getTime()};
+const dayOf=ts=>Math.floor((start()+D-1-ts)/D);
+let DAY=0;
+const card=document.createElement('div');card.className='s-c thd';card.id='thDay';
+const top=$('.s-top',sec);(top&&top.nextElementSibling?top.parentNode.insertBefore(card,top.nextElementSibling):sec.appendChild(card));
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+function render(){const L=SLdata.filter(c=>dayOf(c.ts)===DAY),n=L.length;
+ const t=new Date(start()-DAY*D),lab=(DAY===0?'Hari ini · ':DAY===1?'Kemarin · ':'')+HR[t.getDay()]+', '+t.getDate()+' '+BL[t.getMonth()]+' '+t.getFullYear();
+ const by={};L.forEach(c=>{(by[c.cat]=by[c.cat]||[]).push(c)});const T=Object.entries(by).sort((a,b)=>b[1].length-a[1].length);
+ const pls=Object.keys(M.PL).map(p=>[p,L.filter(c=>c.p===p)]).filter(x=>x[1].length).sort((a,b)=>b[1].length-a[1].length);
+ const chips=[];for(let i=0;i<7;i++){const d=new Date(start()-i*D);chips.push(`<button type="button" data-d="${i}" class="${i===DAY?'on':''}">${i===0?'Hari ini':i===1?'Kemarin':HR[d.getDay()].slice(0,3)+' '+d.getDate()}</button>`)}
+ card.innerHTML=`<div class="s-ch"><h3>Topik harian</h3><div class="r">${esc(lab)} · ${n} percakapan</div></div>
+ <div class="th-days">${chips.join('')}</div>
+ ${n?`<div class="th-bar">${T.map(([k,a])=>`<i style="width:${a.length/n*100}%;background:${cc(k)}" title="${esc(M.CAT[k])} · ${a.length} (${pct(a.length,n)}%)"></i>`).join('')}</div>
+ <div class="th-g"><div><h4>Per topik <small>urut terbanyak</small></h4><table class="s-tbl th-tb"><tr><th>Topik</th><th>Jumlah</th><th>Porsi</th><th>Sentimen</th><th>Kanal terbanyak</th></tr>${T.map(([k,a])=>{const s={neg:0,neu:0,pos:0};a.forEach(c=>s[c.s]=(s[c.s]||0)+1);const pc={};a.forEach(c=>pc[c.p]=(pc[c.p]||0)+1);const tp=Object.entries(pc).sort((x,y)=>y[1]-x[1])[0];
+  return`<tr data-cat="${k}" title="Tampilkan percakapan topik ini"><td><span class="th-dot" style="background:${cc(k)}"></span>${esc(M.CAT[k])}</td><td>${a.length}</td><td>${pct(a.length,n)}%</td><td><div class="th-sm"><i class="neg" style="width:${s.neg/a.length*100}%"></i><i class="neu" style="width:${s.neu/a.length*100}%"></i><i class="pos" style="width:${s.pos/a.length*100}%"></i></div><small>${pct(s.neg,a.length)}% negatif</small></td><td>${tp?ik(tp[0])+' '+esc(M.PL[tp[0]].n)+' · '+pct(tp[1],a.length)+'%':'–'}</td></tr>`}).join('')}</table></div>
+ <div><h4>Per kanal <small>porsi topik di tiap kanal</small></h4>${pls.map(([p,a])=>{const b={};a.forEach(c=>b[c.cat]=(b[c.cat]||0)+1);const S=Object.entries(b).sort((x,y)=>y[1]-x[1]);
+  return`<div class="th-pl"><div class="th-pn">${ik(p)} <b>${esc(M.PL[p].n)}</b><span>${a.length} · ${pct(a.length,n)}%</span></div><div class="th-bar sm">${S.map(([k,v])=>`<i style="width:${v/a.length*100}%;background:${cc(k)}" title="${esc(M.CAT[k])} · ${v}"></i>`).join('')}</div><div class="th-top">${S.slice(0,2).map(([k,v])=>`<span><span class="th-dot" style="background:${cc(k)}"></span>${esc(M.CAT[k])} ${pct(v,a.length)}%</span>`).join('')}</div></div>`}).join('')}</div></div>`:'<p class="th-e">Belum ada percakapan pada tanggal ini.</p>'}`;
+ $$('[data-d]',card).forEach(b=>b.onclick=()=>{DAY=+b.dataset.d;render()});
+ $$('tr[data-cat]',card).forEach(r=>r.onclick=()=>{const s=$('#sCat');if(s&&[...s.options].some(o=>o.value===r.dataset.cat)){s.value=r.dataset.cat;s.dispatchEvent(new Event('change',{bubbles:true}));const tb=$('#sTabs');tb&&tb.scrollIntoView({behavior:'smooth',block:'start'})}})}
+const orig=window.SLrender;if(orig&&!orig._th){const w=function(){const r=orig.apply(this,arguments);render();return r};w._th=1;window.SLrender=w}
+render();setInterval(()=>{if(!sec.hidden)render()},15000);
+})();
+
+/* Dampak komunikasi (masukan mentor): sentimen sebelum vs sesudah info disebar, H-1 s.d. H+7, skor berbobot. DATA DEMO. Ada di Communication Analytics. */
+(function(){
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sec=$('#cav');if(!sec)return;
+const APP='Travoy';
+const BL=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const today=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Jakarta'}));today.setHours(0,0,0,0);
+const dt=o=>{const d=new Date(today.getTime()+o*864e5);return d.getDate()+' '+BL[d.getMonth()]};
+/* tiap kejadian: hari info disebar (H0, relatif hari ini), jumlah percakapan per hari H-1..H+7, porsi negatif & positif per hari, info yang disebar */
+const EV=[
+ {id:'E1',nm:'Kecelakaan beruntun Japek KM 47',jen:'Kecelakaan',h0:-7,kel:100,info:50,kan:'X, IG Story, '+APP,
+  n:[40,100,72,48,30,22,18,15,14],neg:[.62,.78,.61,.44,.33,.27,.24,.22,.21],pos:[.08,.05,.10,.17,.24,.29,.31,.33,.33]},
+ {id:'E2',nm:'Preservasi Jagorawi KM 12–18 (3 malam)',jen:'Preservasi',h0:-8,kel:64,info:24,kan:'TikTok, media lokal, IG Feed',
+  n:[30,64,58,41,33,26,22,20,19],neg:[.48,.66,.52,.38,.29,.24,.22,.21,.20],pos:[.12,.08,.13,.20,.26,.30,.32,.33,.34]},
+ {id:'E3',nm:'Gangguan transaksi gerbang Cikunir',jen:'Transaksi',h0:-6,kel:88,info:12,kan:'X saja',
+  n:[25,88,80,66,51,40,33,29,27],neg:[.55,.81,.77,.70,.61,.55,.50,.47,.45],pos:[.07,.04,.05,.07,.10,.12,.14,.15,.16]}];
+/* skor dampak berbobot: 50% penurunan porsi negatif, 30% kenaikan porsi positif, 20% penurunan volume (H0 → H+3, H+5, H+7) */
+const W={neg:.5,pos:.3,vol:.2};
+const score=(e,k)=>{const a=1,b=1+k;const dn=(e.neg[a]-e.neg[b])/e.neg[a],up=(e.pos[b]-e.pos[a])/Math.max(.05,1-e.pos[a]),dv=(e.n[a]-e.n[b])/e.n[a];
+ return Math.round(100*(W.neg*Math.max(0,dn)+W.pos*Math.max(0,up)+W.vol*Math.max(0,dv)))};
+const lab=s=>s>=50?['Efektif','ok']:s>=30?['Cukup','w']:['Perlu evaluasi','x'];
+let sel='E1';
+const card=document.createElement('div');card.className='s-c ocd';card.id='ocDamp';sec.appendChild(card);
+function chart(e){const Wd=640,Ht=200,pl=34,pb=26,pt=12,X=i=>pl+i*(Wd-pl-12)/8,Y=v=>pt+(1-v)*(Ht-pt-pb);
+ const ln=(arr,c)=>`<polyline fill="none" stroke="${c}" stroke-width="2.5" points="${arr.map((v,i)=>X(i)+','+Y(v)).join(' ')}"/>`+arr.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="3" fill="${c}"><title>${Math.round(v*100)}%</title></circle>`).join('');
+ const mx=Math.max(...e.n);const bars=e.n.map((v,i)=>`<rect x="${X(i)-9}" y="${Y(v/mx*.6)}" width="18" height="${Ht-pb-Y(v/mx*.6)}" fill="rgba(143,176,216,.22)"><title>${v} percakapan</title></rect>`).join('');
+ const grid=[0,.25,.5,.75,1].map(v=>`<line x1="${pl}" x2="${Wd-12}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(143,176,216,.15)"/><text x="${pl-6}" y="${Y(v)+4}" text-anchor="end">${v*100}%</text>`).join('');
+ const xl=e.n.map((_,i)=>`<text x="${X(i)}" y="${Ht-8}" text-anchor="middle">${i===0?'H-1':i===1?'H0':'H+'+(i-1)}</text>`).join('');
+ return`<svg viewBox="0 0 ${Wd} ${Ht}" class="oc-svg">${grid}${bars}<line x1="${X(1)}" x2="${X(1)}" y1="${pt}" y2="${Ht-pb}" stroke="#f6c21c" stroke-dasharray="4 3"/><text x="${X(1)+5}" y="${pt+10}" class="oc-h0">info disebar</text>${ln(e.neg,'#ef4444')}${ln(e.pos,'#22c55e')}${xl}</svg>`}
+function render(){const e=EV.find(x=>x.id===sel);
+ card.innerHTML=`<div class="s-ch"><h3>Dampak komunikasi</h3><div class="r">Sentimen sebelum vs sesudah info disebar · H-1 s.d. H+7 · DEMO</div></div>
+ <div class="oc-g"><div><table class="s-tbl oc-tb"><tr><th>Kejadian</th><th>Info disebar</th><th>Skor H+3</th><th>Skor H+7</th></tr>${EV.map(x=>{const s3=score(x,3),s7=score(x,7),L=lab(s7);
+  return`<tr data-e="${x.id}" class="${x.id===sel?'on':''}"><td><b>${esc(x.nm)}</b><small>${esc(x.jen)} · ${dt(x.h0)} · ${x.kel} keluhan di H0</small></td><td>${x.info} info<small>${esc(x.kan)}</small></td><td>${s3}</td><td><span class="oc-l ${L[1]}">${s7} · ${L[0]}</span></td></tr>`}).join('')}</table>
+  <p class="oc-w">Skor 0–100 = 50% turunnya porsi negatif + 30% naiknya porsi positif + 20% turunnya jumlah percakapan, dihitung dari H0 (hari info disebar).</p></div>
+ <div><div class="oc-tt"><b>${esc(e.nm)}</b><span><i class="n"></i>Negatif <i class="p"></i>Positif <i class="v"></i>Jumlah percakapan</span></div>${chart(e)}
+ <div class="oc-st"><div><small>Negatif H0 → H+3 → H+7</small><b>${Math.round(e.neg[1]*100)}% → ${Math.round(e.neg[4]*100)}% → ${Math.round(e.neg[8]*100)}%</b></div><div><small>Positif H0 → H+7</small><b>${Math.round(e.pos[1]*100)}% → ${Math.round(e.pos[8]*100)}%</b></div><div><small>Percakapan H0 → H+7</small><b>${e.n[1]} → ${e.n[8]}</b></div></div></div></div>`;
+ $$('tr[data-e]',card).forEach(r=>r.onclick=()=>{sel=r.dataset.e;render()})}
+render();
 })();
 
 {const V=document.getElementById('lgv');if(V){const $l=i=>document.getElementById(i),msg=(t,info)=>{const m=$l('lgMsg');m.textContent=t;m.className='lg-msg'+(info?' lg-info':'');m.style.display=t?'block':'none'};

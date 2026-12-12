@@ -80,7 +80,8 @@ pre.innerHTML=`<div class="ch"><h3>Deteksi dini per segmen KM <span>(dari hashta
   <li>Membaca mention, memetakan lokasi dari hashtag <b>#Tol&lt;Ruas&gt;KM&lt;angka&gt;</b> ke segmen ${RULE.seg} KM</li>
   <li><b>≥${RULE.n} laporan dari ≥${RULE.akun} akun</b> di segmen yang sama dalam ${RULE.mnt} mnt → buat klaster insiden, <b>buka CCTV segmen</b>, notifikasi operator ${OPS} &amp; supervisor CC</li>
   <li><b>≥${RULE.esc} laporan</b> atau kata <i>korban / terguling / terbakar</i> → <b>eskalasi otomatis ke Pimpinan CC</b></li>
-  <li>Menyusun draf balasan "sedang kami cek" dan draf info publik</li></ul></div>
+  <li>Menyusun draf balasan "sedang kami cek" dan draf info publik</li>
+  <li><b>Holding statement jalur cepat:</b> bila tiga sumber cocok (CCTV menandai kendaraan berhenti + ≥${RULE.n} laporan + kejadian tercatat di ${OPS}), AI langsung mengisi template holding statement yang sudah disetujui dan menaruhnya paling atas di Review &amp; Approval. <b>Tetap tidak terbit tanpa 1 klik manusia.</b></li></ul></div>
  <div><h5>👤 Keputusan manusia</h5><ul>
   <li><b>Verifikasi kejadian</b> lewat CCTV · Operator ${OPS} (cadangan: petugas patroli/PJR)</li>
   <li>Mengirim balasan &amp; menyetujui info publik · Petugas/Supervisor CC</li>

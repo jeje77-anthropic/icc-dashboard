@@ -39,3 +39,6 @@
 .icc-light .rv-it{border-color:#d5deea;background:#fff}
 /* kolom tiap kartu memakai lebar tetap supaya label, judul, hasil cek, dan tombol sejajar antar kartu */
 .rv-g{grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:stretch}.rv-it{grid-template-columns:96px minmax(0,1fr) 220px 250px}.rv-it .ac{justify-content:flex-end}.rv-g>div:first-child{display:flex;flex-direction:column}.rv-g>div:first-child>.s-c:last-child{flex:1}
+.rv-ch{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.rv-cb{border:1px solid rgba(34,197,94,.45);background:rgba(34,197,94,.12);color:inherit;border-radius:999px;padding:2px 9px;font-size:11px;cursor:pointer}
+.rv-cb.rev{border-color:rgba(239,68,68,.5);background:rgba(239,68,68,.12)}
