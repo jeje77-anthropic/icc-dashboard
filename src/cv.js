@@ -205,7 +205,7 @@ window.CVfromSL=(c,topic)=>{let t=T.find(x=>x.slId===c.id);
  cur=t.id;tab=t.st;window.ICCshow('cv');ICC.toast('Utas #'+t.id+' dibuka di Percakapan Medsos','b')};window.CVrefresh=()=>{if(!$('#cvv').hidden)render();else badge();window.ADrefresh?window.ADrefresh():window.ADmini&&window.ADmini()};
 /* new incoming mention from the live stream on the Command Center map (DEMO) */
 window.CVnew=o=>{const neg=o.sent==='neg';
- const t={id:nid(),pf:o.pf,u:o.u,st:'baru',own:null,pub:0,sla:15,hist:'Belum pernah',sent:neg?'Negatif':'Netral',day:0,kat:o.kat,ruas:o.ruas,live:1,
+ const t={id:nid(),pf:o.pf,u:o.u,st:'baru',own:null,pub:0,sla:15,hist:'Belum pernah',sent:neg?'Negatif':'Netral',day:0,kat:o.kat,ruas:o.ruas,live:1,born:Date.now(),
   sum:'Masuk langsung dari <b>Command Center · live aduan</b> ('+esc(o.ruas)+'). Belum ada balasan.',
   msgs:[{w:'u',u:o.u,t:clock(),x:o.x,nw:1}],
   ask:[{h:o.type==='Pertanyaan'?'Pertanyaan baru':'Keluhan baru',tg:[[o.kat,'b'],[o.ruas,'b']],p:'AI hanya memakai fakta yang sudah terverifikasi data '+OPS+'.',a:neg?'Balas dengan empati, ajak ke DM bila butuh data pribadi':'Jawab singkat dengan info terkini ruas'}],

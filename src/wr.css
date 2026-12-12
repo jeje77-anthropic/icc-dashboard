@@ -62,7 +62,7 @@
 .wr-b{cursor:pointer}
 .cc-wall .wr-row{flex:1;min-height:0}
 .cc-wall .wr-row #mapbox{height:100%!important}
-.cc-wall .wr-sd{display:none}
+.cc-wall .wr-sd{display:flex}
 html.icc-light .wr-seg,html.icc-light .wr-rng{background:transparent}
 html.icc-light .wr-seg button{color:#5a6b85}
 html.icc-light .wr-seg button.on{color:#1d3fb8;border-bottom-color:#1f4fff}

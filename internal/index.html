@@ -1555,7 +1555,7 @@ body.no-balas .ad-rp label::after{content:" · peran Anda hanya bisa melihat";op
 .wr-b{cursor:pointer}
 .cc-wall .wr-row{flex:1;min-height:0}
 .cc-wall .wr-row #mapbox{height:100%!important}
-.cc-wall .wr-sd{display:none}
+.cc-wall .wr-sd{display:flex}
 html.icc-light .wr-seg,html.icc-light .wr-rng{background:transparent}
 html.icc-light .wr-seg button{color:#5a6b85}
 html.icc-light .wr-seg button.on{color:#1d3fb8;border-bottom-color:#1f4fff}
@@ -4243,7 +4243,7 @@ window.CVfromSL=(c,topic)=>{let t=T.find(x=>x.slId===c.id);
  cur=t.id;tab=t.st;window.ICCshow('cv');ICC.toast('Utas #'+t.id+' dibuka di Percakapan Medsos','b')};window.CVrefresh=()=>{if(!$('#cvv').hidden)render();else badge();window.ADrefresh?window.ADrefresh():window.ADmini&&window.ADmini()};
 /* new incoming mention from the live stream on the Command Center map (DEMO) */
 window.CVnew=o=>{const neg=o.sent==='neg';
- const t={id:nid(),pf:o.pf,u:o.u,st:'baru',own:null,pub:0,sla:15,hist:'Belum pernah',sent:neg?'Negatif':'Netral',day:0,kat:o.kat,ruas:o.ruas,live:1,
+ const t={id:nid(),pf:o.pf,u:o.u,st:'baru',own:null,pub:0,sla:15,hist:'Belum pernah',sent:neg?'Negatif':'Netral',day:0,kat:o.kat,ruas:o.ruas,live:1,born:Date.now(),
   sum:'Masuk langsung dari <b>Command Center · live aduan</b> ('+esc(o.ruas)+'). Belum ada balasan.',
   msgs:[{w:'u',u:o.u,t:clock(),x:o.x,nw:1}],
   ask:[{h:o.type==='Pertanyaan'?'Pertanyaan baru':'Keluhan baru',tg:[[o.kat,'b'],[o.ruas,'b']],p:'AI hanya memakai fakta yang sudah terverifikasi data '+OPS+'.',a:neg?'Balas dengan empati, ajak ke DM bila butuh data pribadi':'Jawab singkat dengan info terkini ruas'}],
@@ -4571,21 +4571,25 @@ if(T&&O){
  const F=['id','st','ct','resp','by','disp','escTo','log','rating','rtDue','kdSent','kode'];
  const adRec=o=>{const r={};F.forEach(k=>{if(o[k]!==undefined)r[k]=o[k]});return r};
  const refresh=()=>{window.CVrefresh&&window.CVrefresh()};
+ /* aduan simulasi "live" hanya berlaku hari ini & dibatasi 40 terbaru, supaya angka tidak menumpuk dari kunjungan sebelumnya */
+ const day0=()=>{const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Jakarta'}));d.setHours(0,0,0,0);return Date.now()-(new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Jakarta'}))-d)};
+ const stale=v=>v&&v.live&&(!v.born||v.born<day0());
+ const prune=()=>{for(let i=T.length-1;i>=0;i--)if(stale(T[i]))T.splice(i,1);const lv=T.filter(t=>t.live).sort((a,b)=>(b.born||0)-(a.born||0));lv.slice(40).forEach(t=>{const k=T.indexOf(t);if(k>-1)T.splice(k,1)})};
  const isWeb=/^https?:$/.test(location.protocol);
  let mode='local',ver=null,busy=false;const sent={cv:{},ad:{}};
  /* ---- local fallback ---- */
  const loadLocal=()=>{try{const d=JSON.parse(localStorage.getItem(KEY)||'null');
-   if(d&&Array.isArray(d.cv)){T.length=0;d.cv.forEach(t=>T.push(t));(d.ad||[]).forEach(s=>{const o=O.find(x=>x.id===s.id);if(o)Object.assign(o,s)})}}catch(e){}};
+   if(d&&Array.isArray(d.cv)){T.length=0;d.cv.forEach(t=>{if(!stale(t))T.push(t)});prune();(d.ad||[]).forEach(s=>{const o=O.find(x=>x.id===s.id);if(o)Object.assign(o,s)})}}catch(e){}};
  let last='';
  const saveLocal=()=>{try{const j=JSON.stringify({cv:T,ad:O.map(adRec)});if(j!==last){localStorage.setItem(KEY,j);last=j}}catch(e){}};
  /* ---- shared database ---- */
  const apply=d=>{let n=0;
   Object.entries(d.cv||{}).forEach(([id,j])=>{if(sent.cv[id]===j)return;const cur=T.find(t=>t.id===id);
    if(cur&&sent.cv[id]!==undefined&&JSON.stringify(cur)!==sent.cv[id])return; /* ada perubahan lokal yang belum terkirim */
-   const v=JSON.parse(j);if(cur){Object.keys(cur).forEach(k=>delete cur[k]);Object.assign(cur,v)}else T.unshift(v);sent.cv[id]=j;n++});
+   const v=JSON.parse(j);if(stale(v)){sent.cv[id]=j;return}if(cur){Object.keys(cur).forEach(k=>delete cur[k]);Object.assign(cur,v)}else T.unshift(v);sent.cv[id]=j;n++});
   Object.entries(d.ad||{}).forEach(([id,j])=>{if(sent.ad[id]===j)return;const o=O.find(x=>x.id===id);if(!o)return;
    if(sent.ad[id]!==undefined&&JSON.stringify(adRec(o))!==sent.ad[id])return;Object.assign(o,JSON.parse(j));sent.ad[id]=j;n++});
-  return n};
+  if(n)prune();return n};
  const snapshot=()=>{T.forEach(t=>sent.cv[t.id]=sent.cv[t.id]??JSON.stringify(t));O.forEach(o=>sent.ad[o.id]=sent.ad[o.id]??JSON.stringify(adRec(o)))};
  const push=async()=>{const body={cv:{},ad:{}};let n=0;
   T.forEach(t=>{const j=JSON.stringify(t);if(j!==sent.cv[t.id]){body.cv[t.id]=j;n++}});
@@ -5518,9 +5522,11 @@ card.append(side);
 const L=[];let tick=null;
 const ICO={Keluhan:'k-r',Pertanyaan:'k-y',Apresiasi:'k-g'};
 const draw=()=>{const el=document.getElementById('wlList');if(!el)return;
- el.innerHTML=L.length?L.slice(0,7).map(o=>`<div class="wl-it ${ICO[o.type]||'k-y'}" data-id="${o.t?o.t.id:''}"><i></i><div><div class="wl-h"><b>${esc(o.u)}</b><span>${o.pf} · ${o.jam}</span></div><div class="wl-r">${esc(o.ruas)} · ${esc(o.kat)}</div><p>${esc(o.x)}</p></div></div>`).join(''):'<p class="wl-empty">Menunggu aduan baru…</p>';
- el.querySelectorAll('.wl-it[data-id]').forEach(d=>{if(d.dataset.id)d.onclick=()=>{exit();window.CVopen(d.dataset.id)}});
- const k=L.filter(o=>o.type==='Keluhan').length,q=L.filter(o=>o.type==='Pertanyaan').length,a=L.filter(o=>o.type==='Apresiasi').length;
+ const F=(window.ADdata||[]).filter(r=>r.day===0&&r.st!=='selesai').sort((a,b)=>String(b.jam).localeCompare(String(a.jam))).map(r=>({u:r.u,pf:r.ch,jam:String(r.jam||'').replace('.',':'),ruas:r.ruas,kat:r.kat,x:r.x,type:/\?/.test(r.x)?'Pertanyaan':'Keluhan',ad:r.id}));
+ const LL=L.concat(F).slice(0,12);
+ el.innerHTML=LL.length?LL.map(o=>`<div class="wl-it ${ICO[o.type]||'k-y'}" data-id="${o.t?o.t.id:''}" data-ad="${o.ad||''}"><i></i><div><div class="wl-h"><b>${esc(o.u)}</b><span>${o.pf} · ${o.jam}</span></div><div class="wl-r">${esc(o.ruas)} · ${esc(o.kat)}</div><p>${esc(o.x)}</p></div></div>`).join(''):'<p class="wl-empty">Menunggu aduan baru…</p>';
+ el.querySelectorAll('.wl-it[data-id]').forEach(d=>{if(d.dataset.id)d.onclick=()=>{exit();window.CVopen(d.dataset.id)};else if(d.dataset.ad&&window.ADopen)d.onclick=()=>{exit();window.ICCshow&&ICCshow('ad');setTimeout(()=>ADopen(d.dataset.ad),300)}});
+ const k=LL.filter(o=>o.type==='Keluhan').length,q=LL.filter(o=>o.type==='Pertanyaan').length,a=LL.filter(o=>o.type==='Apresiasi').length;
  document.getElementById('wlSum').innerHTML=`<span class="k-r"><b>${k}</b>keluhan</span><span class="k-y"><b>${q}</b>pertanyaan</span><span class="k-g"><b>${a}</b>apresiasi</span>`};
 document.addEventListener('lv:new',e=>{const o=Object.assign({},e.detail);o.jam=(document.querySelector('.clock b')?.textContent||'').slice(0,5);L.unshift(o);if(L.length>40)L.pop();draw()});
 const clk=()=>{const c=document.querySelector('.clock b'),d=document.querySelector('.clock span, .clock small');const a=document.getElementById('wlClk');if(a&&c)a.textContent=c.textContent;const b=document.getElementById('wlDate');if(b&&d)b.textContent=d.textContent};
