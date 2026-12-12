@@ -235,7 +235,8 @@ function goBar(rows){let b=$('#aGo');if(!GO){if(b)b.remove();return}
  const n=rows.filter(r=>(!GO.days||GO.days.includes(r.day))&&pass(r)&&(!GO.rd||rdOf(r.ruas)===GO.rd)).length;
  b.innerHTML=`<span class="ad-go-l">Dari Command Center</span><b>${esc(GO.lab)}</b><span class="ad-go-n">${n} aduan</span>${GO.note?`<span class="ad-go-x">${esc(GO.note)}</span>`:''}<button type="button" id="aGoX">× Tampilkan semua aduan</button>`;
  $('#aGoX').onclick=()=>{GO=null;Object.assign(F,{ch:'',kat:'',st:'',ru:'',q:''});['#aKat','#aSt','#aRu'].forEach(x=>{const e=$(x);if(e)e.value=''});const q=$('#aQ');if(q)q.value='';filters();list()}}
-window.ADgo=o=>{o=o||{};Object.assign(F,{ch:'',kat:'',st:o.st||'',ru:'',q:''});const p=o.p||'hari';GO={days:PRD[p]===undefined?[0]:PRD[p],rd:o.rd||null,lab:o.lab||PLAB[p],note:o.note||''};
+window.ADrows=()=>all();
+window.ADgo=o=>{o=o||{};Object.assign(F,{ch:o.ch||'',kat:o.kat||'',st:o.st||'',ru:'',q:''});const p=o.p||'hari';GO={days:PRD[p]===undefined?[0]:PRD[p],rd:o.rd||null,lab:o.lab||PLAB[p],note:o.note||''};
  OPEN.clear();(GO.days||[0,1,2,3]).forEach(i=>OPEN.add(i));window.ICCshow&&window.ICCshow('ad');if(!built)bind();showList();
  const st=$('#aSt');if(st)st.value=F.st;filters();list();const v=$('#adv');v&&v.scrollIntoView({block:'start'})};
 window.ADrender=()=>{if(!built)bind();list();const id=history.state&&history.state.ad;if(id&&find(id))openDet(id);else showList()};

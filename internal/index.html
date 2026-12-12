@@ -1768,6 +1768,32 @@ html.icc-light .pr-t>div{background:#fff}
 .ocd .oc-svg{width:100%;height:auto;display:block}.ocd .oc-svg text{font-size:10px;fill:currentColor;opacity:.65}.ocd .oc-svg .oc-h0{fill:#f6c21c;opacity:1}
 .ocd .oc-st{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}.ocd .oc-st small{display:block;font-size:10.5px;opacity:.65}.ocd .oc-st b{font-size:13px}
 @media(max-width:1400px){.ocd .oc-g{grid-template-columns:1fr}}
+.mk{padding:16px 18px}
+.mk .ch{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.mk .mk-tabs{display:flex;gap:4px}
+.mk .mk-tabs button{border:0;background:transparent;color:inherit;opacity:.7;padding:5px 10px;border-bottom:2px solid transparent;cursor:pointer;font-size:12.5px}
+.mk .mk-tabs button.on{opacity:1;border-bottom-color:#f6c21c;font-weight:700}
+.mk .mk-g{display:grid;grid-template-columns:1.25fr 1.1fr .9fr;gap:12px}
+.mk .mk-b{border:1px solid rgba(143,176,216,.16);border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.025);min-width:0}
+.mk h4{margin:0 0 10px;font-size:13px;display:flex;justify-content:space-between}.mk h4 span{font-weight:400;opacity:.65;font-size:11.5px}
+.mk .mk-bar{display:flex;height:10px;border-radius:5px;overflow:hidden;margin-bottom:10px;background:rgba(143,176,216,.12)}.mk .mk-bar i{display:block;height:100%}
+.mk .mk-ls{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+.mk .mk-ls button,.mk .mk-tp button{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;font-size:12px;padding:3px 4px;border-radius:6px}
+.mk .mk-ls button:hover,.mk .mk-tp button:hover,.mk .mk-t:hover{background:rgba(143,176,216,.1)}
+.mk .mk-ls b{font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mk .mk-ls em{font-style:normal;font-weight:700}.mk .mk-ls small{opacity:.55;min-width:16px;text-align:right}
+.mk .mk-dot{width:8px;height:8px;border-radius:50%;flex:none}.mk .mk-ik{width:12px;height:12px}
+.mk .mk-gap{margin:10px 0 0;font-size:11.5px;opacity:.85;border-top:1px dashed rgba(143,176,216,.2);padding-top:8px}
+.mk .mk-tp button{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr 22px 34px;width:100%;box-sizing:border-box;margin-bottom:3px}
+.mk .mk-tp span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk .mk-tp i{height:7px;border-radius:4px;background:rgba(143,176,216,.15);overflow:hidden}.mk .mk-tp u{display:block;height:100%;background:#f6c21c;text-decoration:none}
+.mk .mk-tp b{text-align:right}.mk .mk-tp em{font-style:normal;opacity:.6;text-align:right;font-size:11px}
+.mk .mk-m{display:flex;flex-direction:column;gap:8px;padding:8px}
+.mk .mk-t{cursor:pointer;border-radius:8px;padding:6px 8px;flex:1}
+.mk .mk-t small{display:block;font-size:11.5px;opacity:.7}.mk .mk-t b{font-size:24px;line-height:1.2}.mk .mk-t b span{font-size:12px;font-weight:500;opacity:.7}.mk .mk-t b.mk-sm{font-size:15px}
+.mk .mk-t em{display:block;font-style:normal;font-size:11px;opacity:.75}.mk .mk-t em.up{color:#22c55e;opacity:1}.mk .mk-t em.dn{color:#ef4444;opacity:1}
+.mk .mk-e{opacity:.6;font-size:12px}
+html.icc-light .mk .mk-b{background:#fff;border-color:#dde4ef}
+@media(max-width:1300px){.mk .mk-g{grid-template-columns:1fr 1fr}}
 
 </style>
 </head>
@@ -4493,7 +4519,8 @@ function goBar(rows){let b=$('#aGo');if(!GO){if(b)b.remove();return}
  const n=rows.filter(r=>(!GO.days||GO.days.includes(r.day))&&pass(r)&&(!GO.rd||rdOf(r.ruas)===GO.rd)).length;
  b.innerHTML=`<span class="ad-go-l">Dari Command Center</span><b>${esc(GO.lab)}</b><span class="ad-go-n">${n} aduan</span>${GO.note?`<span class="ad-go-x">${esc(GO.note)}</span>`:''}<button type="button" id="aGoX">× Tampilkan semua aduan</button>`;
  $('#aGoX').onclick=()=>{GO=null;Object.assign(F,{ch:'',kat:'',st:'',ru:'',q:''});['#aKat','#aSt','#aRu'].forEach(x=>{const e=$(x);if(e)e.value=''});const q=$('#aQ');if(q)q.value='';filters();list()}}
-window.ADgo=o=>{o=o||{};Object.assign(F,{ch:'',kat:'',st:o.st||'',ru:'',q:''});const p=o.p||'hari';GO={days:PRD[p]===undefined?[0]:PRD[p],rd:o.rd||null,lab:o.lab||PLAB[p],note:o.note||''};
+window.ADrows=()=>all();
+window.ADgo=o=>{o=o||{};Object.assign(F,{ch:o.ch||'',kat:o.kat||'',st:o.st||'',ru:'',q:''});const p=o.p||'hari';GO={days:PRD[p]===undefined?[0]:PRD[p],rd:o.rd||null,lab:o.lab||PLAB[p],note:o.note||''};
  OPEN.clear();(GO.days||[0,1,2,3]).forEach(i=>OPEN.add(i));window.ICCshow&&window.ICCshow('ad');if(!built)bind();showList();
  const st=$('#aSt');if(st)st.value=F.st;filters();list();const v=$('#adv');v&&v.scrollIntoView({block:'start'})};
 window.ADrender=()=>{if(!built)bind();list();const id=history.state&&history.state.ad;if(id&&find(id))openDet(id);else showList()};
@@ -6205,6 +6232,60 @@ function render(){const e=EV.find(x=>x.id===sel);
  <div class="oc-st"><div><small>Negatif H0 → H+3 → H+7</small><b>${Math.round(e.neg[1]*100)}% → ${Math.round(e.neg[4]*100)}% → ${Math.round(e.neg[8]*100)}%</b></div><div><small>Positif H0 → H+7</small><b>${Math.round(e.pos[1]*100)}% → ${Math.round(e.pos[8]*100)}%</b></div><div><small>Percakapan H0 → H+7</small><b>${e.n[1]} → ${e.n[8]}</b></div></div></div></div>`;
  $$('tr[data-e]',card).forEach(r=>r.onclick=()=>{sel=r.dataset.e;render()})}
 render();
+})();
+
+/* Ukuran komunikasi di Command Center (arahan mentor): sebaran aduan per saluran, topik terbanyak, waktu respons, penyelesaian, sentimen. Menggantikan baris KPI lama. DATA DEMO. */
+(function(){
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const main=$('.main');if(!main||!window.ADrows)return;
+const APP='Travoy';
+const CHN={X:'X',IG:'Instagram',FB:'Facebook',TT:'TikTok',TH:'Threads',YT:'YouTube',WA:'WhatsApp',CC:'Call center',APP:APP};
+const IK={X:'X',IG:'IG',FB:'FB',TT:'TT',TH:'TH',YT:'YT',WA:'WA'};
+const SOC=['X','IG','FB','TT','TH','YT'];
+const COL={X:'#94a3b8',IG:'#d6249f',FB:'#1877f2',TT:'#25f4ee',TH:'#a78bfa',YT:'#ef4444',WA:'#22c55e',CC:'#f59e0b',APP:'#0ea5e9'};
+const PD={hari:[[0],'Hari ini',[1]],m7:[[0,1,2,3,4,5,6],'7 hari',[7,8,9,10,11,12,13]],bln:[null,'Bulan ini',null]};
+let P='hari';
+const pct=(a,b)=>b?Math.round(a/b*100):0,f1=x=>String(Math.round(x*10)/10).replace('.',',');
+const inP=(r,p)=>{const d=PD[p][0];return d?d.includes(r.day):true};
+const stOf=r=>String(r.st||'').toLowerCase();
+const card=document.createElement('div');card.className='card mk';card.id='mkCard';
+const old=main.querySelector(':scope > .kpis');
+function place(){const k=main.querySelector(':scope > .kpis');if(k){k.style.display='none';if(card.previousElementSibling!==k)k.after(card)}else if(!card.isConnected)main.appendChild(card)}
+function sent(p){const S=window.SLdata,M=window.SLmeta;if(!S||!M)return null;const D=864e5,s0=(()=>{const t=new Date(M.NOW);t.setHours(0,0,0,0);return t.getTime()})();
+ const dOf=ts=>Math.floor((s0+D-1-ts)/D);const cur=PD[p][0],prev=PD[p][2];
+ const pick=ds=>S.filter(c=>ds?ds.includes(dOf(c.ts)):dOf(c.ts)<30);const A=pick(cur),B=prev?pick(prev):S.filter(c=>{const d=dOf(c.ts);return d>=30&&d<60});
+ const r=L=>L.length?{neg:L.filter(c=>c.s==='neg').length/L.length,pos:L.filter(c=>c.s==='pos').length/L.length}:null;return{a:r(A),b:r(B),n:A.length}}
+function render(){place();const R=ADrows().filter(r=>inP(r,P)),n=R.length;
+ const byCh={};R.forEach(r=>{const k=r.ch||'CC';byCh[k]=(byCh[k]||0)+1});const CHS=Object.entries(byCh).sort((a,b)=>b[1]-a[1]);
+ const soc=R.filter(r=>SOC.includes(r.ch)).length,off=R.filter(r=>r.ch==='APP').length;
+ const byK={};R.forEach(r=>{const k=r.kat||'Lainnya';byK[k]=(byK[k]||0)+1});const KS=Object.entries(byK).sort((a,b)=>b[1]-a[1]).slice(0,5),kmax=KS.length?KS[0][1]:1;
+ const rs=R.filter(r=>+r.resp>0).map(r=>Object.assign({},r,{resp:+r.resp})),avg=rs.length?rs.reduce((a,r)=>a+r.resp,0)/rs.length:0,fast=rs.filter(r=>r.resp<=15).length;
+ const AS=window.ADstats?ADstats(P):null,done=AS?AS.selesai:R.filter(r=>stOf(r)==='selesai').length;
+ const S=sent(P),dp=S&&S.a&&S.b?Math.round((S.a.pos-S.b.pos)*100):null,dn=S&&S.a&&S.b?Math.round((S.a.neg-S.b.neg)*100):null;
+ const ik=k=>IK[k]&&window.ICCik?ICCik(IK[k],'mk-ik'):'';
+ card.innerHTML=`<div class="ch"><h3>Ukuran komunikasi</h3><div class="mk-tabs">${Object.entries(PD).map(([k,v])=>`<button type="button" data-p="${k}" class="${k===P?'on':''}">${v[1]}</button>`).join('')}</div></div>
+ <div class="mk-g">
+  <div class="mk-b mk-ch"><h4>Aduan per saluran <span>${n} aduan</span></h4>
+   <div class="mk-bar">${CHS.map(([k,v])=>`<i style="width:${v/n*100}%;background:${COL[k]||'#64748b'}" title="${esc(CHN[k]||k)} · ${v}"></i>`).join('')}</div>
+   <div class="mk-ls">${CHS.map(([k,v])=>`<button type="button" data-ch="${esc(k)}"><span class="mk-dot" style="background:${COL[k]||'#64748b'}"></span>${ik(k)}<b>${esc(CHN[k]||k)}</b><em>${pct(v,n)}%</em><small>${v}</small></button>`).join('')||'<p class="mk-e">Belum ada aduan.</p>'}</div>
+   <p class="mk-gap">Media sosial <b>${pct(soc,n)}%</b> · ${esc(APP)} <b>${pct(off,n)}%</b></p></div>
+  <div class="mk-b mk-tp"><h4>Topik keluhan terbanyak</h4>${KS.map(([k,v])=>`<button type="button" data-kat="${esc(k)}"><span>${esc(k)}</span><i><u style="width:${v/kmax*100}%"></u></i><b>${v}</b><em>${pct(v,n)}%</em></button>`).join('')||'<p class="mk-e">Belum ada aduan.</p>'}</div>
+  <div class="mk-b mk-m"><div class="mk-t" data-go="sl"><small>Sentimen positif publik</small><b>${S&&S.a?Math.round(S.a.pos*100):'–'}<span>%</span></b><em class="${dp>0?'up':dp<0?'dn':''}">${dp==null?'':(dp>0?'▲ ':dp<0?'▼ ':'')+Math.abs(dp)+' poin vs '+(P==='hari'?'kemarin':P==='m7'?'7 hari sebelumnya':'bulan lalu')}</em></div>
+   <div class="mk-t" data-go="sl"><small>Sentimen negatif publik</small><b>${S&&S.a?Math.round(S.a.neg*100):'–'}<span>%</span></b><em class="${dn<0?'up':dn>0?'dn':''}">${dn==null?'':(dn<0?'▼ ':dn>0?'▲ ':'')+Math.abs(dn)+' poin'}</em></div>
+   <div class="mk-t" data-go="ca"><small>Dampak setelah info disebar</small><b class="mk-sm">H+3 · H+7</b><em>Lihat Dampak komunikasi →</em></div></div>
+ </div>`;
+ $$('[data-p]',card).forEach(b=>b.onclick=()=>{P=b.dataset.p;render()});
+ const go=o=>window.ADgo&&ADgo(Object.assign({p:P},o));
+ $$('[data-ch]',card).forEach(b=>b.onclick=()=>go({ch:b.dataset.ch,lab:PD[P][1]+' · '+(CHN[b.dataset.ch]||b.dataset.ch)}));
+ $$('[data-kat]',card).forEach(b=>b.onclick=()=>go({kat:b.dataset.kat,lab:PD[P][1]+' · '+b.dataset.kat}));
+ $$('[data-go]',card).forEach(b=>b.onclick=()=>{const g=b.dataset.go;
+  if(g==='resp')go({lab:PD[P][1]+' · waktu respons',note:'Rata-rata dihitung dari aduan yang sudah dibalas'});
+  else if(g==='sel')go({st:'selesai',lab:PD[P][1]+' · selesai'});
+  else if(g==='sl')window.ICCshow&&ICCshow('sl');
+  else if(g==='ca'){window.ICCshow&&ICCshow('ca');setTimeout(()=>{const c=$('#ocDamp');c&&c.scrollIntoView({behavior:'smooth',block:'start'})},300)}})}
+render();setInterval(()=>{const v=$('#ccv');if(!document.hidden)render()},6000);
+document.addEventListener('lv:new',()=>setTimeout(render,700));
 })();
 
 {const V=document.getElementById('lgv');if(V){const $l=i=>document.getElementById(i),msg=(t,info)=>{const m=$l('lgMsg');m.textContent=t;m.className='lg-msg'+(info?' lg-info':'');m.style.display=t?'block':'none'};
