@@ -28,34 +28,40 @@ function rng(){const t=tgl(),H=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
  if(P==='m7'){const a=day(6);return a.getDate()+' '+BL[a.getMonth()]+' – '+dt.getDate()+' '+BL[dt.getMonth()]+' '+t.y+' · 7 hari'}
  return '1 – '+dt.getDate()+' '+BL[dt.getMonth()]+' '+t.y+' · bulan ini'}
 const sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
-function belum(){let n=0;(window.CVdata||[]).forEach(t=>{if(t.st!=='selesai'&&!(t.msgs||[]).some(m=>m.w==='us'))n++});(window.ADdata||[]).forEach(o=>{if(o.st==='belum')n++});return n}
+function belumOld(){let n=0;(window.CVdata||[]).forEach(t=>{if(t.st!=='selesai'&&!(t.msgs||[]).some(m=>m.w==='us'))n++});(window.ADdata||[]).forEach(o=>{if(o.st==='belum')n++});return n}
 function insiden(){const S=(window.CC2&&CC2.SEG)||[];return S.filter(s=>s.st==='ambang'||s.st==='cek').length}
 
 /* ---------- HUD di atas peta ---------- */
 const hud=document.createElement('div');hud.className='wr-hud';box.appendChild(hud);
 const hint=box.querySelector('.mhint');if(hint)hint.style.display='none';
-const kp=document.querySelector('.main > .kpis');if(kp)kp.style.display='none';
 const LAB={hari:'Hari ini',kmrn:'Kemarin',m7:'7 hari',bln:'Bulan ini'};
-function hudDraw(){const c=C[P],k=K[P],pl=LAB[P].toLowerCase();
+const ST=()=>window.ADstats?ADstats(P):null;
+const f1=x=>x==null?'–':String(Math.round(x*10)/10).replace('.',',');
+function hudDraw(){const c=C[P],k=K[P],pl=LAB[P].toLowerCase(),S=ST();
  hud.innerHTML=`<div class="wr-top"><div class="wr-seg">${Object.keys(LAB).map(x=>`<button type="button" data-p="${x}" class="${x===P?'on':''}">${LAB[x]}</button>`).join('')}</div>
  <div class="wr-rng"><b>Data: ${esc(rng())}</b><span>diperbarui ${esc(((document.querySelector('.clock b')||{}).textContent||'').slice(0,8))}</span></div></div>
  <div class="wr-k">
-  <div><span>Laporan masuk <em>${pl}</em></span><b>${sum(c)}</b></div>
-  <div><span>Rata-rata respons <em>${pl}</em></span><b>${k.resp}<small> mnt</small></b></div>
-  <div><span>Selesai <em>${pl}</em></span><b>${k.sel}</b></div>
-  <div class="now r" data-go="ad"><span>Belum ditangani <em class="n">sekarang</em></span><b>${belum()}</b></div>
+  <div class="go" data-go="masuk" title="Buka daftar aduan ${pl}"><span>Laporan masuk <em>${pl}</em></span><b>${S?S.masuk:sum(c)}</b></div>
+  <div class="go" data-go="resp" title="Dihitung dari aduan yang sudah dibalas"><span>Rata-rata respons <em>${pl}</em></span><b>${S?f1(S.resp):k.resp}<small> mnt</small></b></div>
+  <div class="go" data-go="sel" title="Buka aduan yang sudah selesai"><span>Selesai <em>${pl}</em></span><b>${S?(S.pct==null?'–':f1(S.pct)+'%'):k.sel}${S?`<small> ${S.selesai}/${S.masuk}</small>`:''}</b></div>
+  <div class="now r go" data-go="ad" title="Buka aduan yang belum ditangani"><span>Belum ditangani <em class="n">sekarang</em></span><b>${S?S.belum:belumOld()}</b></div>
   <div class="now y" data-go="pre"><span>Insiden perlu verifikasi <em class="n">sekarang</em></span><b>${insiden()}</b></div>
-  <div class="now b"><span>Pekerjaan berlangsung <em class="n">sekarang</em></span><b>${WORK.filter(w=>w.st==='berlangsung').length}</b></div>
+  <div class="now b go" data-go="wk" title="Lihat pekerjaan yang sedang berlangsung"><span>Pekerjaan berlangsung <em class="n">sekarang</em></span><b>${WORK.filter(w=>w.st==='berlangsung').length}</b></div>
  </div>`;
  hud.querySelectorAll('[data-p]').forEach(b=>b.onclick=e=>{e.stopPropagation();P=b.dataset.p;hudDraw();bub()});
- const ad=hud.querySelector('[data-go="ad"]');if(ad)ad.onclick=e=>{e.stopPropagation();window.ICCshow&&ICCshow('ad')};
+ const go=(sel,fn)=>{const el=hud.querySelector('[data-go="'+sel+'"]');if(el)el.onclick=e=>{e.stopPropagation();if(window.WLexit)WLexit();fn()}};
+ go('masuk',()=>window.ADgo&&ADgo({p:P,lab:'Laporan masuk · '+LAB[P]}));
+ go('resp',()=>{const S=ST();window.ADgo&&ADgo({p:P,lab:'Rata-rata respons · '+LAB[P],note:S&&S.resp!=null?'rata-rata '+f1(S.resp)+' mnt dari '+S.nResp+' aduan yang sudah dibalas':'belum ada aduan yang dibalas'})});
+ go('sel',()=>window.ADgo&&ADgo({p:P,st:'selesai',lab:'Selesai · '+LAB[P]}));
+ go('ad',()=>window.ADgo&&ADgo({p:'bln',st:'belum',lab:'Belum ditangani · sekarang'}));
+ go('wk',()=>{const W=WORK.filter(w=>w.st==='berlangsung');ICC.modal('<h2>Pekerjaan berlangsung · '+W.length+'</h2><div class="wr-wkm">'+W.map(w=>'<div><b>'+esc(w.ruas)+' · '+esc(w.km)+'</b><span>'+esc(w.x)+'</span><em>'+esc(w.jam)+' · berlangsung</em></div>').join('')+'</div>')});
  const pr=hud.querySelector('[data-go="pre"]');if(pr)pr.onclick=e=>{e.stopPropagation();if(window.WLexit)WLexit();const el=document.getElementById('cc2Pre');el&&el.scrollIntoView({behavior:'smooth'})};
  ['pointerdown','mousedown','wheel','touchstart'].forEach(ev=>hud.addEventListener(ev,e=>e.stopPropagation(),{passive:true}))}
 
 /* ---------- jumlah laporan per ruas di peta ---------- */
 const G=document.createElementNS(NS,'g');G.setAttribute('class','wr-g');svg.appendChild(G);
 const pathOf=rd=>svg.querySelector('.rd[data-k="'+rd+'"] path.vis');
-function bub(){const c=C[P],mx=Math.max(...Object.values(c),1);G.innerHTML='';
+function bub(){const S=ST(),c=S?Object.fromEntries(Object.keys(RU).map(k=>[k,S.perRuas[k]||0])):C[P],mx=Math.max(...Object.values(c),1);G.innerHTML='';
  Object.keys(RU).forEach(rd=>{const p=pathOf(rd);if(!p)return;const n=c[rd]||0;const q=p.getPointAtLength(p.getTotalLength()*.5);
   const g=document.createElementNS(NS,'g');g.setAttribute('class','wr-b '+(n/mx>.55?'h':n/mx>.25?'m':'l'));g.dataset.x=q.x;g.dataset.y=q.y;
   g.innerHTML=`<title>${esc(RU[rd])} · ${n} laporan · ${LAB[P].toLowerCase()} (${esc(rng())})</title><circle></circle><text>${n}</text>`;G.appendChild(g)});
@@ -79,6 +85,6 @@ function wkDraw(){wk.innerHTML=`<h5>⚒ Pekerjaan <em>sekarang</em></h5>`+WORK.m
 
 /* ---------- laporan live menambah angka "hari ini" ---------- */
 document.addEventListener('lv:new',e=>{const d=e.detail||{};if(d.rd&&C.hari[d.rd]!=null){C.hari[d.rd]++;if(P==='hari'){bub();const g=[...G.querySelectorAll('.wr-b')].find(x=>x.querySelector('title').textContent.startsWith(RU[d.rd]));if(g){g.classList.add('up');setTimeout(()=>g.classList.remove('up'),1600)}}}hudDraw()});
-hudDraw();bub();wkDraw();setInterval(hudDraw,5000);
+hudDraw();bub();wkDraw();const bdg=()=>{const S=window.ADstats&&ADstats('bln');const n=[...document.querySelectorAll('.side .nv')].find(x=>x.textContent.includes('Manajemen Aduan'));const b=n&&n.querySelector('.bd');if(S&&b){b.textContent=S.proses;n.title='Manajemen Aduan Publik · '+S.proses+' aduan masih diproses ('+S.belum+' belum ditangani)'}};bdg();setInterval(()=>{hudDraw();bub();bdg()},5000);document.addEventListener("lv:new",()=>setTimeout(()=>{hudDraw();bub()},600));
 window.WR={C,setP:p=>{P=p;hudDraw();bub()}};
 })();

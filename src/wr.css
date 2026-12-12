@@ -28,3 +28,8 @@
 .cc-wall .wr-k b{font-size:28px}.cc-wall .wr-k span{font-size:12px}.cc-wall .wr-wk{width:300px}
 .icc-light .wr-seg,.icc-light .wr-rng,.icc-light .wr-k>div,.icc-light .wr-wk{background:rgba(255,255,255,.94);border-color:#d5deea}
 .icc-light .wr-k b,.icc-light .wr-rng b,.icc-light .wr-wk div b{color:#0b1b3a}.icc-light .wr-seg button{color:#33476a}
+.wr-k .go{cursor:pointer;transition:border-color .15s,transform .15s}
+.wr-k .go:hover{border-color:#f6c21c;transform:translateY(-1px)}
+.wr-k b small{font-size:11px;font-weight:600;opacity:.75;margin-left:4px}
+.wr-wkm div{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-bottom:1px solid rgba(143,176,216,.18)}
+.wr-wkm span{font-size:13px;color:var(--muted)}.wr-wkm em{font-size:12px;font-style:normal;color:#ffd451}

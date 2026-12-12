@@ -138,3 +138,10 @@
 .ad-kdb{margin-left:6px;background:rgba(246,194,28,.14);border:1px solid rgba(246,194,28,.45);color:#ffd451;border-radius:999px;padding:3px 10px;font:600 11.5px inherit;cursor:pointer}
 .ad-kdb:hover{background:rgba(246,194,28,.24)}
 html.icc-light .ad-kdb{color:#8a5a00;background:#fff4d1}
+.ad-go{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:rgba(246,194,28,.10);border:1px solid rgba(246,194,28,.40);border-radius:10px;padding:10px 14px;margin:0 0 12px;font-size:13px}
+.ad-go-l{font-size:11px;letter-spacing:.04em;color:var(--dim);text-transform:uppercase}
+.ad-go b{font-size:14px}
+.ad-go-n{background:#f6c21c;color:#0b2244;font-weight:700;border-radius:999px;padding:2px 10px;font-size:12px}
+.ad-go-x{color:var(--muted);font-size:12.5px}
+.ad-go button{margin-left:auto;background:transparent;border:1px solid rgba(143,176,216,.4);color:inherit;border-radius:8px;padding:5px 10px;font:inherit;font-size:12.5px;cursor:pointer}
+html.icc-light .ad-go-n{color:#fff;background:#1f4fff}

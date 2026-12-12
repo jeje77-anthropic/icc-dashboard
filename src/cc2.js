@@ -50,10 +50,14 @@ const k0=kpis.children[0],k1=kpis.children[1];
 [k0,k1].forEach(k=>{const c=k.cloneNode(false);k.parentNode.replaceChild(c,k)});
 const K0=kpis.children[0],K1=kpis.children[1];
 K0.classList.add('cc2-k');K1.classList.add('cc2-k');
-K0.onclick=()=>window.ICCshow&&ICCshow('ad');K1.onclick=()=>$('#cc2Pre').scrollIntoView({behavior:'smooth',block:'start'});
-function kpi(){const b=belum(),need=SEG.filter(s=>s.st==='ambang'||s.st==='cek').length;
- K0.innerHTML=`<div class="kic" style="background:#4a1220;color:#ff8a95">📄</div><div><div class="l">Aduan belum ditangani <em>live</em></div><div class="v">${b.n}<small>aduan</small></div><div class="kx">${b.h} masuk hari ini · belum dibalas petugas</div></div>`;
- K1.innerHTML=`<div class="kic" style="background:${need?'#4a3a0a':'#12386e'};color:${need?'#FFC928':'#7cc0ff'}">⚠</div><div><div class="l">Insiden terdeteksi · perlu verifikasi <em>live</em></div><div class="v">${need}<small>segmen</small></div><div class="kx">${need?'CCTV sudah dibuka · menunggu operator':'laporan medsos ≥ ambang dalam '+RULE.mnt+' mnt'}</div></div>`}
+K0.onclick=()=>window.ADgo?ADgo({p:'bln',st:'belum',lab:'Belum ditangani · sekarang'}):window.ICCshow&&ICCshow('ad');K1.onclick=()=>$('#cc2Pre').scrollIntoView({behavior:'smooth',block:'start'});
+const f1=x=>x==null?'–':String(Math.round(x*10)/10).replace('.',',');
+function kpiDay(S){if(!S)return;const T=[...kpis.children],kr=T.find(k=>/Rata-rata Respons/i.test(k.textContent)),ks=T.find(k=>/Tingkat Penyelesaian/i.test(k.textContent));
+ if(kr){const v=kr.querySelector('.v');if(v)v.innerHTML=f1(S.resp)+'<small>menit</small>';kr.title='Dihitung dari '+S.nResp+' aduan yang sudah dibalas hari ini';if(!kr.dataset.go){kr.dataset.go=1;kr.classList.add('cc2-k');kr.onclick=()=>window.ADgo&&ADgo({p:'hari',lab:'Rata-rata respons · Hari ini',note:'dari '+S.nResp+' aduan yang sudah dibalas'})}}
+ if(ks){const v=ks.querySelector('.v');if(v)v.innerHTML=(S.pct==null?'–':f1(S.pct)+'%')+'<small>'+S.selesai+'/'+S.masuk+'</small>';if(!ks.dataset.go){ks.dataset.go=1;ks.classList.add('cc2-k');ks.onclick=()=>window.ADgo&&ADgo({p:'hari',st:'selesai',lab:'Selesai · Hari ini'})}}}
+function kpi(){const S=window.ADstats?ADstats('hari'):null,b=S?{n:S.belum,h:S.masuk,p:S.proses}:belum(),need=SEG.filter(s=>s.st==='ambang'||s.st==='cek').length;
+ K0.innerHTML=`<div class="kic" style="background:#4a1220;color:#ff8a95">📄</div><div><div class="l">Aduan belum ditangani <em>live</em></div><div class="v">${b.n}<small>aduan</small></div><div class="kx">${S?b.h+' masuk hari ini · '+b.p+' masih diproses':b.h+' masuk hari ini · belum dibalas petugas'}</div></div>`;
+ kpiDay(S);K1.innerHTML=`<div class="kic" style="background:${need?'#4a3a0a':'#12386e'};color:${need?'#FFC928':'#7cc0ff'}">⚠</div><div><div class="l">Insiden terdeteksi · perlu verifikasi <em>live</em></div><div class="v">${need}<small>segmen</small></div><div class="kx">${need?'CCTV sudah dibuka · menunggu operator':'laporan medsos ≥ ambang dalam '+RULE.mnt+' mnt'}</div></div>`}
 $$('.kpi .l',kpis).forEach(l=>{if(!/hari ini/.test(l.textContent))l.insertAdjacentHTML('beforeend',' <em>hari ini</em>')});
 
 /* ---------- alur & bingkai pra/pasca ---------- */
@@ -64,7 +68,7 @@ flow.insertAdjacentHTML('afterbegin','<div class="cc2-fl"><b>PRA-KEJADIAN</b> de
 const labPre=document.createElement('div');labPre.className='cc2-lab';labPre.id='cc2LabPre';labPre.innerHTML='<b>PRA-KEJADIAN</b> · Deteksi dari medsos → CCTV → verifikasi. Peta dan umpan medsos di bawah, lalu panel deteksi dini per segmen KM.';
 const labPost=document.createElement('div');labPost.className='cc2-lab po';labPost.id='cc2LabPost';labPost.innerHTML='<b>PASCA-KEJADIAN</b> · Eskalasi, balasan, dan info publik setelah kejadian terverifikasi.';
 const pre=document.createElement('div');pre.className='card cc2-pre';pre.id='cc2Pre';
-main.insertBefore(kpis,grids[0]);
+main.appendChild(kpis);
 grids[0].after(pre);
 
 

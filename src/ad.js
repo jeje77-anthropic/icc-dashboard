@@ -10,7 +10,9 @@ const ICC=window.ICC,ME='Sari';
 const audit=(a,d)=>window.PBaudit&&window.PBaudit(a,d);
 const clock=()=>($('.clock b')?.textContent||'14:32').slice(0,5).replace(':','.');
 const CH={X:['X','#111','X'],IG:['Instagram','#c13584','IG'],FB:['Facebook','#1877f2','FB'],TT:['TikTok','#000','TT'],TH:['Threads','#7c3aed','@'],YT:['YouTube','#dc2626','YT'],WA:['WhatsApp','#25d366','WA'],CC:['Call center','#555','CC'],APP:['Aplikasi','#0ea5e9','APP']};
-const DAYS=[['Hari ini','SELASA, 8 DESEMBER 2026 · HARI INI'],['Kemarin','SENIN, 7 DESEMBER 2026'],['Minggu','MINGGU, 6 DESEMBER 2026'],['Sabtu','SABTU, 5 DESEMBER 2026']];
+const DAYS=(()=>{const HR=['MINGGU','SENIN','SELASA','RABU','KAMIS','JUMAT','SABTU'],Hr=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],BL=['JANUARI','FEBRUARI','MARET','APRIL','MEI','JUNI','JULI','AGUSTUS','SEPTEMBER','OKTOBER','NOVEMBER','DESEMBER'];
+ const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Jakarta'}));
+ return [0,1,2,3].map(i=>{const d=new Date(now);d.setDate(d.getDate()-i);const f=HR[d.getDay()]+', '+d.getDate()+' '+BL[d.getMonth()]+' '+d.getFullYear();return [i===0?'Hari ini':i===1?'Kemarin':Hr[d.getDay()],i===0?f+' · HARI INI':f]})})();
 const CT={tuntas:'tuntas',tiket:'lewat tiket',nores:'tanpa respons',skip:'tidak perlu'};
 const RUAS_OF=['Japek', 'Japek II Selatan', 'MBZ', 'Jagorawi', 'JORR', 'Cawang–Tomang–Pluit', 'Jakarta–Tangerang', 'Sedyatmo', 'Ulujami–Serpong', 'Kebon Jeruk–Ulujami', 'Kunciran–Serpong', 'Kunciran–Cengkareng', 'Serpong–Cinere', 'Bogor Ring Road', 'Cipularang', 'Padaleunyi', 'Palikanci', 'Batang–Semarang', 'Semarang ABC', 'Semarang–Solo', 'Solo–Ngawi', 'Ngawi–Kertosono', 'Surabaya–Mojokerto', 'Surabaya–Gempol', 'Gempol–Pasuruan', 'Gempol–Pandaan', 'Pandaan–Malang', 'Solo–Jogja', 'Nusa Dua–Benoa', 'Belmera', 'Kualanamu–Tebing Tinggi', 'Balikpapan–Samarinda', 'Manado–Bitung'];
 const UNITS=['Unit Operasi Ruas','Unit Layanan Transaksi','Unit Layanan Digital','Unit Hukum & Klaim','Anak usaha · Operator Jalan Tol (Command Center, CCTV & layanan lalu lintas)','Anak usaha · Pemeliharaan Jalan','Anak usaha · Pengelola Rest Area','Anak usaha · Layanan Derek & Ambulans'];
@@ -79,7 +81,8 @@ let ORDERED=[];
 function list(){
  window.ADmini&&window.ADmini();
  const rows=all(),act=F.ch||F.kat||F.st||F.ru||F.q;ORDERED=[];if(JSON.stringify(F)!==pgSig){pgSig=JSON.stringify(F);for(const k in PG)delete PG[k]}
- $('#aDays').innerHTML=DAYS.map((d,i)=>{const R=rows.filter(r=>r.day===i&&pass(r));if(act&&!R.length)return'';
+ goBar(rows);
+ $('#aDays').innerHTML=DAYS.map((d,i)=>{if(GO&&GO.days&&!GO.days.includes(i))return'';const R=rows.filter(r=>r.day===i&&pass(r)&&(!GO||!GO.rd||rdOf(r.ruas)===GO.rd));if(act&&!R.length)return'';
   const op=R.filter(r=>stat(r).g==='op').sort((a,b)=>urg(a)-urg(b)),dn=R.filter(r=>stat(r).g==='dn').sort((a,b)=>hm(b.jam)-hm(a.jam));
   const open=OPEN.has(i)||act;op.concat(dn).forEach(r=>ORDERED.push({id:r.id,day:i,g:stat(r).g}));
   const cnt=k=>op.filter(r=>stat(r).k===k).length,top=(()=>{const m={};R.forEach(r=>m[r.kat]=(m[r.kat]||0)+1);return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,2).map(e=>`<b>${esc(e[0])} (${e[1]})</b>`).join(' · ')})();
@@ -202,6 +205,23 @@ function bind(){built=true;bindF();$('#aRst')&&($('#aRst').onclick=()=>{if(confi
  window.addEventListener('popstate',e=>{if(window.ICCcur()!=='ad')return;const id=e.state&&e.state.ad;if(id&&find(id))openDet(id);else showList()});
  const nv=[...document.querySelectorAll('.nv')].find(n=>n.textContent.includes('Manajemen Aduan'));
  nv&&nv.addEventListener('click',()=>{if(curId){history.pushState({ad:null},'');showList()}})}
+/* ---------- angka bersama untuk Command Center (peta & KPI) ---------- */
+const RDX=[['ngsby',/ngawi.?kertosono|kertosono/i],['solong',/solo.?ngawi|ngawi/i],['smgsolo',/semarang|salatiga|ungaran|solo/i],['jorr',/jorr|outer ring|pondok indah/i],['jago',/jagorawi|cibubur|bogor/i],['cipu',/cipularang|padaleunyi|purbaleunyi|cileunyi|bandung/i],['palik',/palikanci|cipali|cirebon/i],['pant',/pejagan|pemalang|batang/i],['jakci',/japek|jakarta.?cikampek|cikampek|cikatama|bekasi|cikunir/i],['sbyprob',/surabaya|gempol|sidoarjo|waru/i],['mlg',/pandaan|malang/i],['merak',/merak|tangerang|serang/i],['bali',/bali|mandara|nusa dua/i],['medan',/belmera|belawan/i],['kual',/kualanamu|medan/i],['balsam',/balikpapan|samarinda/i],['manbit',/manado|bitung/i]];
+const rdOf=s=>{s=String(s||'');for(const [k,re] of RDX)if(re.test(s))return k;return null};
+const PRD={hari:[0],kmrn:[1],m7:[0,1,2,3,4,5,6],bln:null};
+const PLAB={hari:'Hari ini',kmrn:'Kemarin',m7:'7 hari terakhir',bln:'Bulan ini'};
+window.ADstats=p=>{const d=PRD[p]===undefined?[0]:PRD[p];const A=all(),R=A.filter(r=>!d||d.includes(r.day));const dn=R.filter(r=>stat(r).g==='dn');const rs=R.map(r=>+r.resp).filter(x=>x>0);const ru={};R.forEach(r=>{const k=rdOf(r.ruas);if(k)ru[k]=(ru[k]||0)+1});
+ return {masuk:R.length,selesai:dn.length,pct:R.length?dn.length/R.length*100:null,resp:rs.length?rs.reduce((a,b)=>a+b,0)/rs.length:null,nResp:rs.length,belum:A.filter(r=>stat(r).k==='belum').length,proses:A.filter(r=>stat(r).g==='op').length,perRuas:ru}};
+window.ADrdOf=rdOf;
+let GO=null;
+function goBar(rows){let b=$('#aGo');if(!GO){if(b)b.remove();return}
+ if(!b){b=document.createElement('div');b.id='aGo';b.className='ad-go';$('#aDays').before(b)}
+ const n=rows.filter(r=>(!GO.days||GO.days.includes(r.day))&&pass(r)&&(!GO.rd||rdOf(r.ruas)===GO.rd)).length;
+ b.innerHTML=`<span class="ad-go-l">Dari Command Center</span><b>${esc(GO.lab)}</b><span class="ad-go-n">${n} aduan</span>${GO.note?`<span class="ad-go-x">${esc(GO.note)}</span>`:''}<button type="button" id="aGoX">× Tampilkan semua aduan</button>`;
+ $('#aGoX').onclick=()=>{GO=null;Object.assign(F,{ch:'',kat:'',st:'',ru:'',q:''});['#aKat','#aSt','#aRu'].forEach(x=>{const e=$(x);if(e)e.value=''});const q=$('#aQ');if(q)q.value='';filters();list()}}
+window.ADgo=o=>{o=o||{};Object.assign(F,{ch:'',kat:'',st:o.st||'',ru:'',q:''});const p=o.p||'hari';GO={days:PRD[p]===undefined?[0]:PRD[p],rd:o.rd||null,lab:o.lab||PLAB[p],note:o.note||''};
+ OPEN.clear();(GO.days||[0,1,2,3]).forEach(i=>OPEN.add(i));window.ICCshow&&window.ICCshow('ad');if(!built)bind();showList();
+ const st=$('#aSt');if(st)st.value=F.st;filters();list();const v=$('#adv');v&&v.scrollIntoView({block:'start'})};
 window.ADrender=()=>{if(!built)bind();list();const id=history.state&&history.state.ad;if(id&&find(id))openDet(id);else showList()};
 window.ADrefresh=()=>{const v=$('#adv');if(v&&!v.hidden&&built){if(!$('#adList').hidden)list();else if(curId)det()}else window.ADmini&&window.ADmini()};
 /* Simulasi unit/anak usaha: konfirmasi, pengingat otomatis, lalu laporan penyelesaian (waktu dipercepat untuk demo). */
