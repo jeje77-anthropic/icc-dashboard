@@ -5299,9 +5299,9 @@ flow.insertAdjacentHTML('afterbegin','<div class="cc2-fl"><b>PRA-KEJADIAN</b> de
 const labPre=document.createElement('div');labPre.className='cc2-lab';labPre.id='cc2LabPre';labPre.innerHTML='<b>PRA-KEJADIAN</b> · Deteksi dari medsos → CCTV → verifikasi. Peta dan umpan medsos di bawah, lalu panel deteksi dini per segmen KM.';
 const labPost=document.createElement('div');labPost.className='cc2-lab po';labPost.id='cc2LabPost';labPost.innerHTML='<b>PASCA-KEJADIAN</b> · Eskalasi, balasan, dan info publik setelah kejadian terverifikasi.';
 const pre=document.createElement('div');pre.className='card cc2-pre';pre.id='cc2Pre';
-main.insertBefore(flow,grids[0]);main.insertBefore(kpis,grids[0]);main.insertBefore(labPre,grids[0]);
-grids[0].after(pre);main.insertBefore(labPost,grids[1]);
-$$('[data-go]',flow).forEach(e=>e.onclick=()=>(e.dataset.go==='post'?labPost:pre).scrollIntoView({behavior:'smooth',block:'start'}));
+main.insertBefore(kpis,grids[0]);
+grids[0].after(pre);
+
 
 /* ---------- panel deteksi dini ---------- */
 pre.innerHTML=`<div class="ch"><h3>Deteksi dini per segmen KM <span>(dari hashtag laporan, dikelompokkan AI)</span></h3><div class="r"><span class="cc2-rule">Ambang: ≥${RULE.n} laporan · ≥${RULE.akun} akun · segmen ${RULE.seg} KM · ${RULE.mnt} mnt</span></div></div>
