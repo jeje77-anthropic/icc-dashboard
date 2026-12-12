@@ -1545,6 +1545,30 @@ body.no-balas .ad-rp label::after{content:" · peran Anda hanya bisa melihat";op
 .kr-ly{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.kr-ly>div{background:#0a2040;border-radius:10px;padding:10px 12px}.kr-ly h4{margin:0 0 6px;font-size:12.5px;color:#FFC928}.kr-ly ul{margin:0;padding-left:16px;font-size:12px;line-height:1.6}
 .icc-light .kr-sig div,.icc-light .kr-dr,.icc-light .kr-ly>div{background:#f3f7fd}.icc-light .kr-why{color:#33476a}
 .krv .kr-r table,.krv .kr-r tr,.krv .kr-r td{background:transparent!important;color:#e8eef7}.krv .kr-r td:last-child{color:var(--sm)}.icc-light .krv .kr-r td{color:#0b1b3a}
+body{width:auto!important;min-width:1280px}
+.top{position:sticky;top:0;z-index:60}
+.side.sd{width:256px;padding:14px 10px 18px;gap:1px;position:sticky;top:68px;height:calc(100vh - 68px);min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:rgba(143,176,216,.25) transparent}
+.side.sd .sd-h{font-size:10.5px;font-weight:600;letter-spacing:.04em;color:var(--dim);padding:14px 12px 5px}
+.side.sd .sd-h:first-child{padding-top:4px}
+.side.sd .nv{gap:10px;padding:8px 11px;border-radius:8px;font-size:13px;line-height:1.3;white-space:nowrap;min-height:36px;transition:background .15s}
+.side.sd .nv:not(.on):hover{background:rgba(143,176,216,.10)}
+.side.sd .nv>.ic{width:18px;height:18px;border:0;border-radius:0;font-size:0;color:currentColor;opacity:.85}
+.side.sd .nv>.ic svg{width:18px;height:18px;display:block}
+.side.sd .nv>.ic .sd-g{display:none}
+.side.sd .nv.on{background:rgba(246,194,28,.16);color:#ffd451;font-weight:700;box-shadow:inset 3px 0 0 #f6c21c}
+.side.sd .nv.on>.ic{opacity:1;color:#ffd451}
+.side.sd .nv .bd{font-size:10.5px;padding:1px 7px;min-width:20px;text-align:center}
+.side.sd .nv{overflow:hidden;text-overflow:ellipsis}
+.side.sd .sd-x{display:none!important}
+html.icc-light .side.sd .nv.on{background:rgba(31,79,255,.10);color:#1d3fb8;box-shadow:inset 3px 0 0 #1f4fff}
+html.icc-light .side.sd .nv.on>.ic{color:#1d3fb8}
+.side.sd .nv{overflow:visible}
+.side.sd .nv .sd-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.side.sd .nv .bd{margin-left:6px;flex:none}
+.top{min-width:0}
+@media (max-width:1600px){.top{gap:14px;padding:0 16px}.top .ttl span{display:none}.top .vsep{display:none}}
+@media (max-width:1500px){.top .sys{font-size:0;gap:0;padding:9px}.top .usr>div:not(.av){display:none}.top .usr>span{display:none}}
+@media (max-width:1400px){.top .askai{font-size:0;padding:8px 10px}.top .askai::before{content:"✦ AI";font-size:13px}}
 
 </style>
 </head>
@@ -5651,6 +5675,43 @@ badge();
 /* dari Command Center: eskalasi otomatis membuka usulan level */
 document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('[data-krgo]');if(t){sel=t.dataset.krgo||sel;window.ICCshow('kr')}});
 window.KR={EV,LV,open:id=>{if(id)sel=id;window.ICCshow('kr')}};
+})();
+
+/* Sidebar ala dashboard Satgas: kelompok ringkas, ikon garis, satu baris, menempel saat digulir.
+   Teks menu tidak diubah (modul lain mencari menu berdasarkan teksnya). */
+(function(){
+const side=document.querySelector('.side');if(!side)return;
+const P={
+ home:'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
+ ai:'M12 3v3M12 18v3M3 12h3M18 12h3M6.3 6.3l2.1 2.1M15.6 15.6l2.1 2.1M6.3 17.7l2.1-2.1M15.6 8.4l2.1-2.1M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
+ ops:'M4 21 9 3M20 21 15 3M12 6v2M12 11v2M12 16v2',
+ sl:'M12 3a9 9 0 1 0 9 9M12 7a5 5 0 1 0 5 5M12 11a1 1 0 1 0 1 1M16 8l5-5',
+ mr:'M4 5h13v14H5a1 1 0 0 1-1-1zM17 9h3v9a1 1 0 0 1-1 1h-2M7 9h7M7 13h7M7 16h4',
+ cv:'M4 5h16v11H9l-5 4z',
+ ad:'M3 7l9 6 9-6M3 6h18v12H3z',
+ kr:'M5 21V4M5 4h11l-2 4 2 4H5',
+ rv:'M4 4h16v16H4zM8 12l3 3 5-6',
+ pb:'M3 11 21 3l-6 18-3-8z',
+ ca:'M4 20V10M10 20V4M16 20v-7M21 20H3',
+ au:'M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z',
+ pg:'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1-2 2-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V20h-3v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1-2-2 .1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H4v-3h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1 2-2 .1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V4h3v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1 2 2-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1h.1v3h-.1a1.7 1.7 0 0 0-1.5 1z'};
+const MAP=[['Command Center','home'],['Agen AI','ai'],['Operasional','ops'],['Social Listening','sl'],['Media &','mr'],['Percakapan Medsos','cv'],['Manajemen Aduan','ad'],['Penanganan Krisis','kr'],['Review','rv'],['Multichannel','pb'],['Communication Analytics','ca'],['Audit','au'],['Pengaturan','pg']];
+const GR=[['Utama',['Command Center','Agen AI']],['Pantau',['Operasional','Social Listening','Media &']],['Layanan',['Percakapan Medsos','Manajemen Aduan','Penanganan Krisis']],['Publikasi',['Multichannel','Review']],['Analitik',['Communication Analytics']],['Administrasi',['Pengaturan','Audit']]];
+const find=k=>[...side.querySelectorAll('.nv')].find(n=>n.textContent.includes(k));
+function icon(n,key){const ic=n.querySelector('.ic');if(!ic||ic.dataset.sv)return;ic.dataset.sv=1;const g=ic.textContent;ic.innerHTML='<i class="sd-g">'+g+'</i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+P[key]+'"/></svg>'}
+function lay(){
+ const want=MAP.every(([k])=>find(k));if(!want)return false;
+ [...side.querySelectorAll('.sgrp')].forEach(g=>g.style.display='none');
+ const foot=side.querySelector('.foot');if(foot)foot.style.display='none';
+ const used=new Set();let ref=side.firstChild;
+ GR.forEach(([t,ks])=>{let h=side.querySelector('.sd-h[data-t="'+t+'"]');if(!h){h=document.createElement('div');h.className='sd-h';h.dataset.t=t;h.textContent=t}side.insertBefore(h,ref);ref=h.nextSibling;
+  ks.forEach(k=>{const n=find(k);if(!n)return;used.add(n);side.insertBefore(n,ref);ref=n.nextSibling})});
+ MAP.forEach(([k,key])=>{const n=find(k);if(n)icon(n,key)});
+ [...side.querySelectorAll('.nv')].forEach(n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3&&c.textContent.trim()){const sp=document.createElement('span');sp.className='sd-t';c.replaceWith(sp);sp.appendChild(c)}})});
+ [...side.querySelectorAll('.nv')].forEach(n=>{if(!used.has(n))n.classList.add('sd-x');n.title=n.textContent.replace(/\d+$/,'').replace(/^\S+\s*/,'').trim()});
+ side.classList.add('sd');return true}
+let tries=0;const t=setInterval(()=>{if(lay()||++tries>40)clearInterval(t)},150);
+new MutationObserver(()=>{if(side.classList.contains('sd'))MAP.forEach(([k,key])=>{const n=find(k);if(n)icon(n,key)})}).observe(side,{childList:true});
 })();
 
 {const V=document.getElementById('lgv');if(V){const $l=i=>document.getElementById(i),msg=(t,info)=>{const m=$l('lgMsg');m.textContent=t;m.className='lg-msg'+(info?' lg-info':'');m.style.display=t?'block':'none'};
