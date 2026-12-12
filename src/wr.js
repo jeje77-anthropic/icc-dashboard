@@ -40,16 +40,18 @@ const hint=box.querySelector('.mhint');if(hint)hint.style.display='none';
 const LAB={hari:'Hari ini',kmrn:'Kemarin',m7:'7 hari',bln:'Bulan ini'};
 const ST=()=>window.ADstats?ADstats(P):null;
 const f1=x=>x==null?'–':String(Math.round(x*10)/10).replace('.',',');
+function mkTiles(){const M=window.MKcalc?MKcalc(P):null,pl=LAB[P].toLowerCase();if(!M)return'';const t=M.kat.slice(0,3),s=M.sent&&M.sent.a,d=M.sent&&M.sent.dPos;
+ return`<div class="go wr-mc" data-go="kanal" title="Lihat aduan per saluran"><span>Aduan per saluran <em>${pl}</em></span><div class="wr-mb">${M.ch.map(c=>`<i style="width:${c.p}%;background:${c.c}" title="${esc(c.nm)} ${c.p}%"></i>`).join('')}</div><div class="wr-ml">${M.ch.slice(0,3).map(c=>`<span><i style="background:${c.c}"></i>${esc(c.nm)} <b>${c.p}%</b></span>`).join('')}</div><small class="wr-ms">Medsos ${M.soc}% · ${esc(M.appNm)} ${M.app}%</small></div>
+  <div class="go wr-mt" data-go="topik" title="Buka aduan topik teratas"><span>Topik terbanyak <em>${pl}</em></span>${t.length?`<b class="wr-mtb">${t[0].p}%<small> · </small>${esc(t[0].k)}</b><div class="wr-ml">${t.slice(1).map(x=>`<span>${esc(x.k)} <b>${x.p}%</b></span>`).join('')}</div>`:'<b>–</b>'}</div>
+  <div class="go" data-go="sen" title="Buka Social Listening"><span>Sentimen positif <em>${pl}</em></span><b>${s?Math.round(s.pos*100):'–'}<small>%</small></b>${d==null?'':`<small class="wr-md ${d>0?'up':d<0?'dn':''}">${d>0?'▲':d<0?'▼':''} ${Math.abs(d)} poin vs ${esc(M.sent.vs)}</small>`}</div>`}
 function hudDraw(){const c=C[P],k=K[P],pl=LAB[P].toLowerCase(),S=ST();
  hud.innerHTML=`<div class="wr-top"><div class="wr-seg">${Object.keys(LAB).map(x=>`<button type="button" data-p="${x}" class="${x===P?'on':''}">${LAB[x]}</button>`).join('')}</div>
  <div class="wr-rng"><b>Data: ${esc(rng())}</b><span>diperbarui ${esc(((document.querySelector('.clock b')||{}).textContent||'').slice(0,8))}</span></div></div>
  <div class="wr-k">
   <div class="go" data-go="masuk" title="Buka daftar aduan ${pl}"><span>Laporan masuk <em>${pl}</em></span><b>${S?S.masuk:sum(c)}</b></div>
-  <div class="go" data-go="resp" title="Dihitung dari aduan yang sudah dibalas"><span>Rata-rata respons <em>${pl}</em></span><b>${S?f1(S.resp):k.resp}<small> mnt</small></b></div>
   <div class="go" data-go="sel" title="Buka aduan yang sudah selesai"><span>Selesai <em>${pl}</em></span><b>${S?(S.pct==null?'–':f1(S.pct)+'%'):k.sel}${S?`<small> ${S.selesai}/${S.masuk}</small>`:''}</b></div>
   <div class="now r go" data-go="ad" title="Buka aduan yang belum ditangani"><span>Belum ditangani <em class="n">sekarang</em></span><b>${S?S.belum:belumOld()}</b></div>
-  <div class="now y" data-go="pre"><span>Insiden perlu verifikasi <em class="n">sekarang</em></span><b>${insiden()}</b></div>
-  <div class="now b go" data-go="wk" title="Lihat pekerjaan yang sedang berlangsung"><span>Pekerjaan berlangsung <em class="n">sekarang</em></span><b>${WORK.filter(w=>w.st==='berlangsung').length}</b></div>
+  ${mkTiles()}
  </div>`;
  hud.querySelectorAll('[data-p]').forEach(b=>b.onclick=e=>{e.stopPropagation();P=b.dataset.p;hudDraw();bub();prDraw()});
  const go=(sel,fn)=>{const el=hud.querySelector('[data-go="'+sel+'"]');if(el)el.onclick=e=>{e.stopPropagation();if(window.WLexit)WLexit();fn()}};
@@ -57,6 +59,11 @@ function hudDraw(){const c=C[P],k=K[P],pl=LAB[P].toLowerCase(),S=ST();
  go('resp',()=>{const S=ST();window.ADgo&&ADgo({p:P,lab:'Rata-rata respons · '+LAB[P],note:S&&S.resp!=null?'rata-rata '+f1(S.resp)+' mnt dari '+S.nResp+' aduan yang sudah dibalas':'belum ada aduan yang dibalas'})});
  go('sel',()=>window.ADgo&&ADgo({p:P,st:'selesai',lab:'Selesai · '+LAB[P]}));
  go('ad',()=>window.ADgo&&ADgo({p:'bln',st:'belum',lab:'Belum ditangani · sekarang'}));
+
+ go('kanal',()=>{const M=window.MKcalc&&MKcalc(P);if(!M)return;ICC.modal('<h2>Aduan per saluran · '+esc(LAB[P])+' · '+M.n+' aduan</h2><div class="wr-chm">'+M.ch.map(c=>'<button type="button" data-ch="'+esc(c.k)+'"><i style="background:'+c.c+'"></i><b>'+esc(c.nm)+'</b><u><s style="width:'+c.p+'%;background:'+c.c+'"></s></u><em>'+c.p+'%</em><small>'+c.v+' aduan</small></button>').join('')+'</div><p class="wr-chs">Media sosial '+M.soc+'% · '+esc(M.appNm)+' '+M.app+'%</p>');
+  document.querySelectorAll('.wr-chm [data-ch]').forEach(b=>b.onclick=()=>{const k=b.dataset.ch,c=M.ch.find(x=>x.k===k);window.ICC&&ICC.closeModal&&ICC.closeModal();window.ADgo&&ADgo({p:P,ch:k,lab:LAB[P]+' · '+(c?c.nm:k)})})});
+ go('topik',()=>{const M=window.MKcalc&&MKcalc(P);if(M&&M.kat[0])window.ADgo&&ADgo({p:P,kat:M.kat[0].k,lab:LAB[P]+' · '+M.kat[0].k})});
+ go('sen',()=>window.ICCshow&&ICCshow('sl'));
  go('wk',()=>{const W=WORK.filter(w=>w.st==='berlangsung');ICC.modal('<h2>Pekerjaan berlangsung · '+W.length+'</h2><div class="wr-wkm">'+W.map(w=>'<div><b>'+esc(w.ruas)+' · '+esc(w.km)+'</b><span>'+esc(w.x)+'</span><em>'+esc(w.jam)+' · berlangsung</em></div>').join('')+'</div>')});
  const pr=hud.querySelector('[data-go="pre"]');if(pr)pr.onclick=e=>{e.stopPropagation();if(window.WLexit)WLexit();const el=document.getElementById('cc2Pre');el&&el.scrollIntoView({behavior:'smooth'})};
  ['pointerdown','mousedown','wheel','touchstart'].forEach(ev=>hud.addEventListener(ev,e=>e.stopPropagation(),{passive:true}))}

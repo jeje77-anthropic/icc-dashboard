@@ -1768,32 +1768,26 @@ html.icc-light .pr-t>div{background:#fff}
 .ocd .oc-svg{width:100%;height:auto;display:block}.ocd .oc-svg text{font-size:10px;fill:currentColor;opacity:.65}.ocd .oc-svg .oc-h0{fill:#f6c21c;opacity:1}
 .ocd .oc-st{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}.ocd .oc-st small{display:block;font-size:10.5px;opacity:.65}.ocd .oc-st b{font-size:13px}
 @media(max-width:1400px){.ocd .oc-g{grid-template-columns:1fr}}
-.mk{padding:16px 18px}
-.mk .ch{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-.mk .mk-tabs{display:flex;gap:4px}
-.mk .mk-tabs button{border:0;background:transparent;color:inherit;opacity:.7;padding:5px 10px;border-bottom:2px solid transparent;cursor:pointer;font-size:12.5px}
-.mk .mk-tabs button.on{opacity:1;border-bottom-color:#f6c21c;font-weight:700}
-.mk .mk-g{display:grid;grid-template-columns:1.25fr 1.1fr .9fr;gap:12px}
-.mk .mk-b{border:1px solid rgba(143,176,216,.16);border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.025);min-width:0}
-.mk h4{margin:0 0 10px;font-size:13px;display:flex;justify-content:space-between}.mk h4 span{font-weight:400;opacity:.65;font-size:11.5px}
-.mk .mk-bar{display:flex;height:10px;border-radius:5px;overflow:hidden;margin-bottom:10px;background:rgba(143,176,216,.12)}.mk .mk-bar i{display:block;height:100%}
-.mk .mk-ls{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
-.mk .mk-ls button,.mk .mk-tp button{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;font-size:12px;padding:3px 4px;border-radius:6px}
-.mk .mk-ls button:hover,.mk .mk-tp button:hover,.mk .mk-t:hover{background:rgba(143,176,216,.1)}
-.mk .mk-ls b{font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mk .mk-ls em{font-style:normal;font-weight:700}.mk .mk-ls small{opacity:.55;min-width:16px;text-align:right}
-.mk .mk-dot{width:8px;height:8px;border-radius:50%;flex:none}.mk .mk-ik{width:12px;height:12px}
-.mk .mk-gap{margin:10px 0 0;font-size:11.5px;opacity:.85;border-top:1px dashed rgba(143,176,216,.2);padding-top:8px}
-.mk .mk-tp button{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr 22px 34px;width:100%;box-sizing:border-box;margin-bottom:3px}
-.mk .mk-tp span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mk .mk-tp i{height:7px;border-radius:4px;background:rgba(143,176,216,.15);overflow:hidden}.mk .mk-tp u{display:block;height:100%;background:#f6c21c;text-decoration:none}
-.mk .mk-tp b{text-align:right}.mk .mk-tp em{font-style:normal;opacity:.6;text-align:right;font-size:11px}
-.mk .mk-m{display:flex;flex-direction:column;gap:8px;padding:8px}
-.mk .mk-t{cursor:pointer;border-radius:8px;padding:6px 8px;flex:1}
-.mk .mk-t small{display:block;font-size:11.5px;opacity:.7}.mk .mk-t b{font-size:24px;line-height:1.2}.mk .mk-t b span{font-size:12px;font-weight:500;opacity:.7}.mk .mk-t b.mk-sm{font-size:15px}
-.mk .mk-t em{display:block;font-style:normal;font-size:11px;opacity:.75}.mk .mk-t em.up{color:#22c55e;opacity:1}.mk .mk-t em.dn{color:#ef4444;opacity:1}
-.mk .mk-e{opacity:.6;font-size:12px}
-html.icc-light .mk .mk-b{background:#fff;border-color:#dde4ef}
-@media(max-width:1300px){.mk .mk-g{grid-template-columns:1fr 1fr}}
+/* kotak angka di atas peta: 4 kecil + saluran & topik lebih lebar + sentimen */
+.wr-k{grid-template-columns:minmax(0,.85fr) minmax(0,.9fr) minmax(0,.85fr) minmax(0,1.7fr) minmax(0,1.45fr) minmax(0,1fr)!important}
+.wr-k .wr-mb{display:flex;height:7px;border-radius:4px;overflow:hidden;margin:6px 0 4px;background:rgba(143,176,216,.15)}.wr-k .wr-mb i{display:block;height:100%}
+.wr-k .wr-ml{display:flex;flex-wrap:wrap;gap:2px 9px}.wr-k .wr-ml span{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;margin:0;white-space:nowrap}
+.wr-k .wr-ml span i{width:6px;height:6px;border-radius:50%}.wr-k .wr-ml b{font-size:10.5px;color:inherit;line-height:1}
+.wr-k .wr-ms{display:block;font-size:10px;opacity:.75;margin-top:2px}
+.wr-k .wr-mtb{font-size:15px!important;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+.wr-k .wr-md{display:block;font-size:10px;font-weight:600}.wr-k .wr-md.up{color:#22c55e}.wr-k .wr-md.dn{color:#ef4444}
+.cc-wall .wr-k .wr-ml span,.cc-wall .wr-k .wr-ml b{font-size:12px}.cc-wall .wr-k .wr-mtb{font-size:19px!important}.cc-wall .wr-k .wr-ms,.cc-wall .wr-k .wr-md{font-size:11.5px}
+.wr-chm{display:flex;flex-direction:column;gap:4px}
+.wr-chm button{all:unset;cursor:pointer;display:grid;grid-template-columns:10px 120px 1fr 44px 70px;align-items:center;gap:10px;padding:7px 8px;border-radius:8px;font-size:13px}
+.wr-chm button:hover{background:rgba(143,176,216,.12)}.wr-chm i{width:10px;height:10px;border-radius:50%}
+.wr-chm u{height:8px;border-radius:4px;background:rgba(143,176,216,.15);overflow:hidden;text-decoration:none}.wr-chm s{display:block;height:100%}
+.wr-chm em{font-style:normal;font-weight:700;text-align:right}.wr-chm small{opacity:.65}
+.wr-chs{margin:10px 0 0;font-size:12.5px;opacity:.8}
+/* angka lama di bawah Command Center: sudah ada di atas peta */
+.main > .kpis{display:none!important}
+@media(max-width:1600px){.mapw .wr-k:not(.x){grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+.cc-wall .wr-k{grid-template-columns:minmax(0,.85fr) minmax(0,.9fr) minmax(0,.85fr) minmax(0,1.7fr) minmax(0,1.45fr) minmax(0,1fr)!important}
+.cc-wall .wr-k .wr-mc{grid-column:auto}
 
 </style>
 </head>
@@ -5833,16 +5827,18 @@ const hint=box.querySelector('.mhint');if(hint)hint.style.display='none';
 const LAB={hari:'Hari ini',kmrn:'Kemarin',m7:'7 hari',bln:'Bulan ini'};
 const ST=()=>window.ADstats?ADstats(P):null;
 const f1=x=>x==null?'–':String(Math.round(x*10)/10).replace('.',',');
+function mkTiles(){const M=window.MKcalc?MKcalc(P):null,pl=LAB[P].toLowerCase();if(!M)return'';const t=M.kat.slice(0,3),s=M.sent&&M.sent.a,d=M.sent&&M.sent.dPos;
+ return`<div class="go wr-mc" data-go="kanal" title="Lihat aduan per saluran"><span>Aduan per saluran <em>${pl}</em></span><div class="wr-mb">${M.ch.map(c=>`<i style="width:${c.p}%;background:${c.c}" title="${esc(c.nm)} ${c.p}%"></i>`).join('')}</div><div class="wr-ml">${M.ch.slice(0,3).map(c=>`<span><i style="background:${c.c}"></i>${esc(c.nm)} <b>${c.p}%</b></span>`).join('')}</div><small class="wr-ms">Medsos ${M.soc}% · ${esc(M.appNm)} ${M.app}%</small></div>
+  <div class="go wr-mt" data-go="topik" title="Buka aduan topik teratas"><span>Topik terbanyak <em>${pl}</em></span>${t.length?`<b class="wr-mtb">${t[0].p}%<small> · </small>${esc(t[0].k)}</b><div class="wr-ml">${t.slice(1).map(x=>`<span>${esc(x.k)} <b>${x.p}%</b></span>`).join('')}</div>`:'<b>–</b>'}</div>
+  <div class="go" data-go="sen" title="Buka Social Listening"><span>Sentimen positif <em>${pl}</em></span><b>${s?Math.round(s.pos*100):'–'}<small>%</small></b>${d==null?'':`<small class="wr-md ${d>0?'up':d<0?'dn':''}">${d>0?'▲':d<0?'▼':''} ${Math.abs(d)} poin vs ${esc(M.sent.vs)}</small>`}</div>`}
 function hudDraw(){const c=C[P],k=K[P],pl=LAB[P].toLowerCase(),S=ST();
  hud.innerHTML=`<div class="wr-top"><div class="wr-seg">${Object.keys(LAB).map(x=>`<button type="button" data-p="${x}" class="${x===P?'on':''}">${LAB[x]}</button>`).join('')}</div>
  <div class="wr-rng"><b>Data: ${esc(rng())}</b><span>diperbarui ${esc(((document.querySelector('.clock b')||{}).textContent||'').slice(0,8))}</span></div></div>
  <div class="wr-k">
   <div class="go" data-go="masuk" title="Buka daftar aduan ${pl}"><span>Laporan masuk <em>${pl}</em></span><b>${S?S.masuk:sum(c)}</b></div>
-  <div class="go" data-go="resp" title="Dihitung dari aduan yang sudah dibalas"><span>Rata-rata respons <em>${pl}</em></span><b>${S?f1(S.resp):k.resp}<small> mnt</small></b></div>
   <div class="go" data-go="sel" title="Buka aduan yang sudah selesai"><span>Selesai <em>${pl}</em></span><b>${S?(S.pct==null?'–':f1(S.pct)+'%'):k.sel}${S?`<small> ${S.selesai}/${S.masuk}</small>`:''}</b></div>
   <div class="now r go" data-go="ad" title="Buka aduan yang belum ditangani"><span>Belum ditangani <em class="n">sekarang</em></span><b>${S?S.belum:belumOld()}</b></div>
-  <div class="now y" data-go="pre"><span>Insiden perlu verifikasi <em class="n">sekarang</em></span><b>${insiden()}</b></div>
-  <div class="now b go" data-go="wk" title="Lihat pekerjaan yang sedang berlangsung"><span>Pekerjaan berlangsung <em class="n">sekarang</em></span><b>${WORK.filter(w=>w.st==='berlangsung').length}</b></div>
+  ${mkTiles()}
  </div>`;
  hud.querySelectorAll('[data-p]').forEach(b=>b.onclick=e=>{e.stopPropagation();P=b.dataset.p;hudDraw();bub();prDraw()});
  const go=(sel,fn)=>{const el=hud.querySelector('[data-go="'+sel+'"]');if(el)el.onclick=e=>{e.stopPropagation();if(window.WLexit)WLexit();fn()}};
@@ -5850,6 +5846,11 @@ function hudDraw(){const c=C[P],k=K[P],pl=LAB[P].toLowerCase(),S=ST();
  go('resp',()=>{const S=ST();window.ADgo&&ADgo({p:P,lab:'Rata-rata respons · '+LAB[P],note:S&&S.resp!=null?'rata-rata '+f1(S.resp)+' mnt dari '+S.nResp+' aduan yang sudah dibalas':'belum ada aduan yang dibalas'})});
  go('sel',()=>window.ADgo&&ADgo({p:P,st:'selesai',lab:'Selesai · '+LAB[P]}));
  go('ad',()=>window.ADgo&&ADgo({p:'bln',st:'belum',lab:'Belum ditangani · sekarang'}));
+
+ go('kanal',()=>{const M=window.MKcalc&&MKcalc(P);if(!M)return;ICC.modal('<h2>Aduan per saluran · '+esc(LAB[P])+' · '+M.n+' aduan</h2><div class="wr-chm">'+M.ch.map(c=>'<button type="button" data-ch="'+esc(c.k)+'"><i style="background:'+c.c+'"></i><b>'+esc(c.nm)+'</b><u><s style="width:'+c.p+'%;background:'+c.c+'"></s></u><em>'+c.p+'%</em><small>'+c.v+' aduan</small></button>').join('')+'</div><p class="wr-chs">Media sosial '+M.soc+'% · '+esc(M.appNm)+' '+M.app+'%</p>');
+  document.querySelectorAll('.wr-chm [data-ch]').forEach(b=>b.onclick=()=>{const k=b.dataset.ch,c=M.ch.find(x=>x.k===k);window.ICC&&ICC.closeModal&&ICC.closeModal();window.ADgo&&ADgo({p:P,ch:k,lab:LAB[P]+' · '+(c?c.nm:k)})})});
+ go('topik',()=>{const M=window.MKcalc&&MKcalc(P);if(M&&M.kat[0])window.ADgo&&ADgo({p:P,kat:M.kat[0].k,lab:LAB[P]+' · '+M.kat[0].k})});
+ go('sen',()=>window.ICCshow&&ICCshow('sl'));
  go('wk',()=>{const W=WORK.filter(w=>w.st==='berlangsung');ICC.modal('<h2>Pekerjaan berlangsung · '+W.length+'</h2><div class="wr-wkm">'+W.map(w=>'<div><b>'+esc(w.ruas)+' · '+esc(w.km)+'</b><span>'+esc(w.x)+'</span><em>'+esc(w.jam)+' · berlangsung</em></div>').join('')+'</div>')});
  const pr=hud.querySelector('[data-go="pre"]');if(pr)pr.onclick=e=>{e.stopPropagation();if(window.WLexit)WLexit();const el=document.getElementById('cc2Pre');el&&el.scrollIntoView({behavior:'smooth'})};
  ['pointerdown','mousedown','wheel','touchstart'].forEach(ev=>hud.addEventListener(ev,e=>e.stopPropagation(),{passive:true}))}
@@ -6234,58 +6235,25 @@ function render(){const e=EV.find(x=>x.id===sel);
 render();
 })();
 
-/* Ukuran komunikasi di Command Center (arahan mentor): sebaran aduan per saluran, topik terbanyak, waktu respons, penyelesaian, sentimen. Menggantikan baris KPI lama. DATA DEMO. */
+/* Ukuran komunikasi (arahan mentor) untuk kotak angka di atas peta Command Center:
+   sebaran aduan per saluran (termasuk aplikasi & call center), topik keluhan terbanyak, sentimen publik. DATA DEMO. */
 (function(){
-const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const main=$('.main');if(!main||!window.ADrows)return;
 const APP='Travoy';
 const CHN={X:'X',IG:'Instagram',FB:'Facebook',TT:'TikTok',TH:'Threads',YT:'YouTube',WA:'WhatsApp',CC:'Call center',APP:APP};
-const IK={X:'X',IG:'IG',FB:'FB',TT:'TT',TH:'TH',YT:'YT',WA:'WA'};
 const SOC=['X','IG','FB','TT','TH','YT'];
 const COL={X:'#94a3b8',IG:'#d6249f',FB:'#1877f2',TT:'#25f4ee',TH:'#a78bfa',YT:'#ef4444',WA:'#22c55e',CC:'#f59e0b',APP:'#0ea5e9'};
-const PD={hari:[[0],'Hari ini',[1]],m7:[[0,1,2,3,4,5,6],'7 hari',[7,8,9,10,11,12,13]],bln:[null,'Bulan ini',null]};
-let P='hari';
-const pct=(a,b)=>b?Math.round(a/b*100):0,f1=x=>String(Math.round(x*10)/10).replace('.',',');
-const inP=(r,p)=>{const d=PD[p][0];return d?d.includes(r.day):true};
-const stOf=r=>String(r.st||'').toLowerCase();
-const card=document.createElement('div');card.className='card mk';card.id='mkCard';
-const old=main.querySelector(':scope > .kpis');
-function place(){const k=main.querySelector(':scope > .kpis');if(k){k.style.display='none';if(card.previousElementSibling!==k)k.after(card)}else if(!card.isConnected)main.appendChild(card)}
-function sent(p){const S=window.SLdata,M=window.SLmeta;if(!S||!M)return null;const D=864e5,s0=(()=>{const t=new Date(M.NOW);t.setHours(0,0,0,0);return t.getTime()})();
- const dOf=ts=>Math.floor((s0+D-1-ts)/D);const cur=PD[p][0],prev=PD[p][2];
- const pick=ds=>S.filter(c=>ds?ds.includes(dOf(c.ts)):dOf(c.ts)<30);const A=pick(cur),B=prev?pick(prev):S.filter(c=>{const d=dOf(c.ts);return d>=30&&d<60});
- const r=L=>L.length?{neg:L.filter(c=>c.s==='neg').length/L.length,pos:L.filter(c=>c.s==='pos').length/L.length}:null;return{a:r(A),b:r(B),n:A.length}}
-function render(){place();const R=ADrows().filter(r=>inP(r,P)),n=R.length;
- const byCh={};R.forEach(r=>{const k=r.ch||'CC';byCh[k]=(byCh[k]||0)+1});const CHS=Object.entries(byCh).sort((a,b)=>b[1]-a[1]);
- const soc=R.filter(r=>SOC.includes(r.ch)).length,off=R.filter(r=>r.ch==='APP').length;
- const byK={};R.forEach(r=>{const k=r.kat||'Lainnya';byK[k]=(byK[k]||0)+1});const KS=Object.entries(byK).sort((a,b)=>b[1]-a[1]).slice(0,5),kmax=KS.length?KS[0][1]:1;
- const rs=R.filter(r=>+r.resp>0).map(r=>Object.assign({},r,{resp:+r.resp})),avg=rs.length?rs.reduce((a,r)=>a+r.resp,0)/rs.length:0,fast=rs.filter(r=>r.resp<=15).length;
- const AS=window.ADstats?ADstats(P):null,done=AS?AS.selesai:R.filter(r=>stOf(r)==='selesai').length;
- const S=sent(P),dp=S&&S.a&&S.b?Math.round((S.a.pos-S.b.pos)*100):null,dn=S&&S.a&&S.b?Math.round((S.a.neg-S.b.neg)*100):null;
- const ik=k=>IK[k]&&window.ICCik?ICCik(IK[k],'mk-ik'):'';
- card.innerHTML=`<div class="ch"><h3>Ukuran komunikasi</h3><div class="mk-tabs">${Object.entries(PD).map(([k,v])=>`<button type="button" data-p="${k}" class="${k===P?'on':''}">${v[1]}</button>`).join('')}</div></div>
- <div class="mk-g">
-  <div class="mk-b mk-ch"><h4>Aduan per saluran <span>${n} aduan</span></h4>
-   <div class="mk-bar">${CHS.map(([k,v])=>`<i style="width:${v/n*100}%;background:${COL[k]||'#64748b'}" title="${esc(CHN[k]||k)} · ${v}"></i>`).join('')}</div>
-   <div class="mk-ls">${CHS.map(([k,v])=>`<button type="button" data-ch="${esc(k)}"><span class="mk-dot" style="background:${COL[k]||'#64748b'}"></span>${ik(k)}<b>${esc(CHN[k]||k)}</b><em>${pct(v,n)}%</em><small>${v}</small></button>`).join('')||'<p class="mk-e">Belum ada aduan.</p>'}</div>
-   <p class="mk-gap">Media sosial <b>${pct(soc,n)}%</b> · ${esc(APP)} <b>${pct(off,n)}%</b></p></div>
-  <div class="mk-b mk-tp"><h4>Topik keluhan terbanyak</h4>${KS.map(([k,v])=>`<button type="button" data-kat="${esc(k)}"><span>${esc(k)}</span><i><u style="width:${v/kmax*100}%"></u></i><b>${v}</b><em>${pct(v,n)}%</em></button>`).join('')||'<p class="mk-e">Belum ada aduan.</p>'}</div>
-  <div class="mk-b mk-m"><div class="mk-t" data-go="sl"><small>Sentimen positif publik</small><b>${S&&S.a?Math.round(S.a.pos*100):'–'}<span>%</span></b><em class="${dp>0?'up':dp<0?'dn':''}">${dp==null?'':(dp>0?'▲ ':dp<0?'▼ ':'')+Math.abs(dp)+' poin vs '+(P==='hari'?'kemarin':P==='m7'?'7 hari sebelumnya':'bulan lalu')}</em></div>
-   <div class="mk-t" data-go="sl"><small>Sentimen negatif publik</small><b>${S&&S.a?Math.round(S.a.neg*100):'–'}<span>%</span></b><em class="${dn<0?'up':dn>0?'dn':''}">${dn==null?'':(dn<0?'▼ ':dn>0?'▲ ':'')+Math.abs(dn)+' poin'}</em></div>
-   <div class="mk-t" data-go="ca"><small>Dampak setelah info disebar</small><b class="mk-sm">H+3 · H+7</b><em>Lihat Dampak komunikasi →</em></div></div>
- </div>`;
- $$('[data-p]',card).forEach(b=>b.onclick=()=>{P=b.dataset.p;render()});
- const go=o=>window.ADgo&&ADgo(Object.assign({p:P},o));
- $$('[data-ch]',card).forEach(b=>b.onclick=()=>go({ch:b.dataset.ch,lab:PD[P][1]+' · '+(CHN[b.dataset.ch]||b.dataset.ch)}));
- $$('[data-kat]',card).forEach(b=>b.onclick=()=>go({kat:b.dataset.kat,lab:PD[P][1]+' · '+b.dataset.kat}));
- $$('[data-go]',card).forEach(b=>b.onclick=()=>{const g=b.dataset.go;
-  if(g==='resp')go({lab:PD[P][1]+' · waktu respons',note:'Rata-rata dihitung dari aduan yang sudah dibalas'});
-  else if(g==='sel')go({st:'selesai',lab:PD[P][1]+' · selesai'});
-  else if(g==='sl')window.ICCshow&&ICCshow('sl');
-  else if(g==='ca'){window.ICCshow&&ICCshow('ca');setTimeout(()=>{const c=$('#ocDamp');c&&c.scrollIntoView({behavior:'smooth',block:'start'})},300)}})}
-render();setInterval(()=>{const v=$('#ccv');if(!document.hidden)render()},6000);
-document.addEventListener('lv:new',()=>setTimeout(render,700));
+const DAYS={hari:[0],kmrn:[1],m7:[0,1,2,3,4,5,6],bln:null},PREV={hari:[1],kmrn:[2],m7:[7,8,9,10,11,12,13],bln:'prev'};
+const VS={hari:'kemarin',kmrn:'2 hari lalu',m7:'7 hari sebelumnya',bln:'bulan lalu'};
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+function sent(p){const S=window.SLdata,M=window.SLmeta;if(!S||!M)return null;const D=864e5,t=new Date(M.NOW);t.setHours(0,0,0,0);const s0=t.getTime();
+ const dOf=ts=>Math.floor((s0+D-1-ts)/D),cur=DAYS[p],prev=PREV[p];
+ const A=S.filter(c=>cur?cur.includes(dOf(c.ts)):dOf(c.ts)<30),B=prev==='prev'?S.filter(c=>{const d=dOf(c.ts);return d>=30&&d<60}):S.filter(c=>prev.includes(dOf(c.ts)));
+ const r=L=>L.length?{neg:L.filter(c=>c.s==='neg').length/L.length,pos:L.filter(c=>c.s==='pos').length/L.length}:null;
+ const a=r(A),b=r(B);return{a,b,vs:VS[p],dPos:a&&b?Math.round((a.pos-b.pos)*100):null}}
+window.MKcalc=p=>{if(!window.ADrows)return null;const d=DAYS[p]===undefined?[0]:DAYS[p];const R=ADrows().filter(r=>!d||d.includes(r.day)),n=R.length;
+ const bc={};R.forEach(r=>{const k=r.ch||'CC';bc[k]=(bc[k]||0)+1});const ch=Object.entries(bc).sort((a,b)=>b[1]-a[1]).map(([k,v])=>({k,nm:CHN[k]||k,v,p:pct(v,n),c:COL[k]||'#64748b'}));
+ const bk={};R.forEach(r=>{const k=r.kat||'Lainnya';bk[k]=(bk[k]||0)+1});const kat=Object.entries(bk).sort((a,b)=>b[1]-a[1]).map(([k,v])=>({k,v,p:pct(v,n)}));
+ return{n,ch,kat,soc:pct(R.filter(r=>SOC.includes(r.ch)).length,n),app:pct(R.filter(r=>r.ch==='APP').length,n),appNm:APP,sent:sent(p)}};
 })();
 
 {const V=document.getElementById('lgv');if(V){const $l=i=>document.getElementById(i),msg=(t,info)=>{const m=$l('lgMsg');m.textContent=t;m.className='lg-msg'+(info?' lg-info':'');m.style.display=t?'block':'none'};
