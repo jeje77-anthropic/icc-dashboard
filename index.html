@@ -1797,7 +1797,7 @@ html.icc-light .pr-t>div{background:#fff}
 #mapbox > .wr-k.wr-ov b{font-size:19px}
 #mapbox > .wr-k.wr-ov .wr-mtb{font-size:13px!important}
 html.icc-light #mapbox > .wr-k.wr-ov>div{background:rgba(255,255,255,.92)}
-@media(max-width:1600px){#mapbox > .wr-k.wr-ov{grid-template-columns:repeat(3,minmax(0,1fr))!important;right:auto;width:min(640px,calc(100% - 70px))}}
+@media(max-width:1450px){#mapbox > .wr-k.wr-ov{grid-template-columns:repeat(3,minmax(0,1fr))!important;right:auto;width:min(640px,calc(100% - 70px))}}
 .cc-wall #mapbox > .wr-k.wr-ov{grid-template-columns:minmax(0,.85fr) minmax(0,.9fr) minmax(0,.85fr) minmax(0,1.7fr) minmax(0,1.45fr) minmax(0,1fr)!important;right:58px;width:auto}
 .cc-wall .wr-row{height:auto!important}
 /* angka di dalam peta: ukuran huruf */
@@ -1806,6 +1806,11 @@ html.icc-light #mapbox > .wr-k.wr-ov>div{background:rgba(255,255,255,.92)}
 #mapbox > .wr-k.wr-ov .wr-ml b{font-size:10.5px!important}
 #mapbox > .wr-k.wr-ov .wr-mtb{font-size:13px!important}
 .cc-wall #mapbox > .wr-k.wr-ov > div > b{font-size:26px}
+/* Live Social Feed dihapus dari Command Center: peta selebar halaman (aduan dibuka lewat kotak angka) */
+.main > .grid > .card.fcard{display:none!important}
+.main > .grid > .card:has(.mapw){grid-column:span 12!important}
+/* panel Deteksi dini per segmen KM tidak ditampilkan di Command Center */
+#cc2Pre{display:none!important}
 
 </style>
 </head>
