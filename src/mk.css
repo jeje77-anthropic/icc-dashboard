@@ -41,3 +41,7 @@ html.icc-light #mapbox > .wr-k.wr-ov>div{background:rgba(255,255,255,.92)}
 .main > .grid > .card:has(.mapw){grid-column:span 12!important}
 /* panel Deteksi dini per segmen KM tidak ditampilkan di Command Center */
 #cc2Pre{display:none!important}
+/* layar penuh: tanpa kolom Aduan masuk · live, peta selebar layar (sama seperti Command Center) */
+.cc-wall{grid-template-columns:minmax(0,1fr)!important}
+.cc-wall>.wl-side{display:none!important}
+.cc-wall>.mapw,.cc-wall>.mleg{grid-column:1/-1!important}
