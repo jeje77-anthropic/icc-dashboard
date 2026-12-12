@@ -265,7 +265,7 @@ const seed=(r,d)=>{const t0=r.jam||clock(),by=unS(d.to);d.th=[{t:t0,dr:'icc',x:'
  if(d.st==='selesai'){d.rep=d.rep||SIMREP[r.kat]||repDef(r);const w=d.repAt||t0,f={ph:'bukti',w,lok:r.ruas,oleh:p,sn:String(1e5+((r.id||'').length*7919)%9e5)};d.th.push({t:w,dr:'unit',x:'Selesai: '+d.rep,f});d.bukti=d.bukti&&d.bukti.length?d.bukti:[f];d.bkOk=d.bkOk||w}};
 const simTick=()=>{const now=Date.now();let ch=false;
  all().forEach(r=>{if(rateTick(r,now))ch=true});
- all().forEach(r=>(r.disp||[]).forEach(d=>{if(!d.th){seed(r,d);ch=true;if(r.cv)r.cv.disp=r.disp}if(!d.at||d.st==='selesai')return;const by=unS(d.to),lg=(x,k)=>{r.log.push({t:clock(),x,k});ch=true};
+ all().forEach(r=>(r.disp||[]).forEach(d=>{if(!d.th){seed(r,d);ch=true;if(r.cv)r.cv.disp=r.disp}if(!d.at||d.st==='selesai'||d.manual||window.ICC_UNIT===d.to)return;const by=unS(d.to),lg=(x,k)=>{r.log.push({t:clock(),x,k});ch=true};
   const th=(dr,x,f)=>{(d.th=d.th||[]).push({t:clock(),dr,x,...(f?{f}:{})})};
   if(!d.ack&&now-d.at>SIM.ack){d.ack=clock();th('unit','Diterima. Tiket '+tkOf(r)+' kami teruskan ke tim lapangan, petugas: '+simPetugas(d));lg('💬 Balasan '+by+': "Diterima, tiket '+tkOf(r)+' sedang kami tindak lanjuti di lokasi."','y')}
   if(!d.lok&&d.ack&&now-d.at>SIM.lok){d.lok=clock();th('unit','Tim sudah tiba di lokasi dan sedang menangani. Laporan penyelesaian menyusul.');ch=true}
@@ -276,6 +276,14 @@ const simTick=()=>{const now=Date.now();let ch=false;
   if(ch&&r.cv){r.cv.disp=r.disp;r.cv.log=r.log}}));
  if(ch){window.CVrefresh&&window.CVrefresh();window.ADrefresh&&window.ADrefresh()}};
 setInterval(simTick,3000);
+window.ADunit={rows:()=>all(),tk:tkOf,stat:r=>stat(r),fotoSVG:x=>fotoSVG(x),
+ act:(r,j,kind,x,unit)=>{const d=r.disp[j];if(!d)return;d.manual=1;const th=(dr,t,f)=>{(d.th=d.th||[]).push({t:clock(),dr,x:t,...(f?{f}:{})})};const by=unS(d.to);
+  if(kind==='ack'){d.ack=clock();th('unit','Diterima. Tiket '+tkOf(r)+' kami tindak lanjuti'+(x?', petugas: '+x:'')+'.');r.log.push({t:clock(),x:'💬 '+by+' menerima disposisi '+tkOf(r),k:'y'})}
+  if(kind==='msg'){th('unit',x);r.log.push({t:clock(),x:'💬 Balasan '+by+': "'+x+'"',k:'y'})}
+  if(kind==='rep'){const f={ph:'bukti',w:clock(),lok:r.ruas,oleh:unit||by,sn:String(Math.floor(Math.random()*9e5+1e5))};if(!d.ack)d.ack=clock();th('unit','📄 Laporan penyelesaian: '+x+' Foto bukti terlampir.',f);d.st='selesai';d.rep=x;d.repAt=clock();d.bukti=[f];
+   window.BEaksi&&BEaksi(r,'laporan_unit',{ke:d.to,laporan:x});r.log.push({t:clock(),x:'Laporan penyelesaian dari '+d.to+': '+x,k:'g'});audit('Laporan unit',r.id+' ← '+d.to)}
+  if(r.cv){r.cv.disp=r.disp;r.cv.log=r.log}window.CVrefresh&&window.CVrefresh();window.ADrefresh&&window.ADrefresh()},
+ kat:r=>r.kat};
 window.ADopen=id=>{window.ICCshow('ad');if(find(id))openDet(id,true)};
 
 /* Command Center card "Aduan & Pertanyaan Terbaru" now reads the same data as this page */
