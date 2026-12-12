@@ -3,7 +3,7 @@
    Di tempat lain (mis. file lokal): disimpan di browser ini saja (localStorage). DEMO. */
 const KEY='icc-history-v1',T=window.CVdata,O=window.ADdata;
 if(T&&O){
- const F=['id','st','ct','resp','by','disp','escTo','log','rating','rtDue'];
+ const F=['id','st','ct','resp','by','disp','escTo','log','rating','rtDue','kdSent','kode'];
  const adRec=o=>{const r={};F.forEach(k=>{if(o[k]!==undefined)r[k]=o[k]});return r};
  const refresh=()=>{window.CVrefresh&&window.CVrefresh()};
  const isWeb=/^https?:$/.test(location.protocol);

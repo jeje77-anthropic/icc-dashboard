@@ -117,6 +117,12 @@ const gr=r=>r.cv?['Halo Kak','Kakak','di sini']:['Selamat siang Bapak/Ibu','Bapa
 const dispMsg=(r,to)=>{const g=gr(r);return`${g[0]}, aduan ${g[1]} sudah kami catat dengan nomor ${tkOf(r)} dan kami teruskan ke ${unS(to)} untuk ditangani. Kami kabari lagi ${g[2]} setelah ada hasil penanganan 🙏`};
 const repDef=r=>`Penanganan aduan ${r.kat} di ${r.ruas} sudah selesai dilakukan petugas di lapangan.`;
 const closeMsg=r=>{const d=r.disp.filter(x=>x.st==='selesai');const g=gr(r);return`${g[0]}, update aduan nomor ${tkOf(r)}: ${d.map(x=>unS(x.to)).join(' dan ')||'petugas kami'} sudah menyelesaikan penanganan. ${d.map(x=>x.rep).filter(Boolean).join(' ')} Terima kasih sudah melapor, semoga perjalanan ${g[1]} lancar 🙏`.split(/ +/).join(' ')};
+const KDA='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+const kdNew=()=>{const a=new Uint32Array(6);(window.crypto||{}).getRandomValues?crypto.getRandomValues(a):a.forEach((_,i)=>a[i]=Math.random()*1e9);return [...a].map(x=>KDA[x%KDA.length]).join('')};
+const kdOf=r=>{if(r.kodeLacak)return r.kodeLacak;if(r.cv){if(!r.cv.kode)r.cv.kode=kdNew();return r.cv.kode}if(!r.kode)r.kode=kdNew();return r.kode};
+window.ADkode=kdOf;window.ADkodeBaru=kdNew;
+const kdMsg=r=>`Kode lacak aduan ${tkOf(r)}: ${kdOf(r)}. Cek status aduan di halaman Lacak Aduan dengan nomor tiket dan kode ini. Kode ini rahasia, jangan dibagikan.`;
+const sendKode=(r,quiet)=>{if(r.kdSent)return false;const x=kdMsg(r);if(r.cv&&window.CVdm)window.CVdm(r.id,x,'Kode lacak');else r.log.push({t:clock(),x:'Kode lacak dikirim ke pelapor lewat '+(CH[r.ch]||['kanal'])[0]+' pesan pribadi (simulasi): “'+x+'”',k:'y'});r.kdSent=clock();if(r.cv)r.cv.kdSent=r.kdSent;audit('Kode lacak',r.id+' → pelapor (DM)');if(!quiet)ICC.toast('Kode lacak terkirim ke pelapor lewat DM');return true};
 const notify=(r,x,what)=>{if(r.cv)return window.CVnotify&&window.CVnotify(r.id,x,what);r.log.push({t:clock(),x:what+' dikirim ke pelapor lewat '+CH[r.ch][0]+' (simulasi): “'+x+'”',k:'y'});return true};
 function steps(r){const s=stat(r),rep=r.cv?r.cv.msgs.some(m=>m.w==='us'):r.stRaw!=='belum',dsp=r.disp.length>0,unit=dsp&&r.disp.every(d=>d.st==='selesai'),done=s.g==='dn';
  const S=[['Diterima',1],['Ditanggapi',rep||done],['Didisposisi',dsp],['Koordinasi unit',dsp&&r.disp.every(d=>d.ack||d.st==='selesai')],['Laporan unit',unit],['Selesai',done]];const cur=S.findIndex(x=>!x[1]);
@@ -131,7 +137,7 @@ function det(){
  el.innerHTML=`<div class="ad-dtop"><span class="ad-bk" id="aDBack">← Kembali ke laporan</span><span class="ad-cr">Manajemen Aduan Publik › ${DAYS[r.day][0]} › ${done?'Sudah selesai':'Belum selesai'}</span><span class="s-demo">DEMO DATA</span>
  <span class="ad-nv"><span data-n="-1" class="${i>0?'':'off'}">‹ Aduan sebelumnya</span><span>${i+1} dari ${pos.length}</span><span data-n="1" class="${i<pos.length-1?'':'off'}">Aduan berikutnya ›</span></span></div>
  <div class="ad-dg"><div class="s-c">
-  <div class="ad-hd"><b>Kasus #${esc(r.id)}</b>${chIc(r.ch)}<span class="ap ${s.c}">${s.lab}</span><span class="ap s">Tiket ${esc(tkOf(r))}</span></div>
+  <div class="ad-hd"><b>Kasus #${esc(r.id)}</b>${chIc(r.ch)}<span class="ap ${s.c}">${s.lab}</span><span class="ap s">Tiket ${esc(tkOf(r))}</span><span class="ap s ad-kd" title="Kode lacak untuk pelapor (rahasia, dikirim lewat DM)">Kode lacak <b>${esc(kdOf(r))}</b></span>${(r.kdSent||(r.cv&&r.cv.kdSent))?`<span class="ap g">✓ Kode terkirim via DM ${esc(r.kdSent||r.cv.kdSent)}</span>`:`<button type="button" class="ad-kdb" id="aKd">🔒 Kirim kode lacak via DM</button>`}</div>
   ${steps(r)}${rateCard(r)}
   <div class="ad-meta"><div><small>Pengirim</small><b>${esc(r.u)}</b></div><div><small>Kategori</small><b>${esc(r.kat)}</b></div><div><small>Ruas</small><b>${esc(r.ruas)}</b></div><div><small>Petugas</small><b>${esc(r.by||'Belum ada')}</b></div></div>
   <div class="ad-qt">“${esc(r.first)}”${r.x!==r.first?`<br><span style="color:#9fb3cf;font-size:12px">Terbaru: “${esc(r.x)}”</span>`:''}</div>
@@ -160,6 +166,7 @@ function det(){
    <div class="ad-bt"><button class="s-btn sm" id="aEsc">⚑ ${r.escTo?'Naikkan lagi':'Eskalasi'}</button></div>`}</div>
  </div></div>`;
  $('#aDBack').onclick=()=>history.state&&history.state.ad?history.back():showList();
+ {const kb=$('#aKd');if(kb)kb.onclick=()=>{sendKode(r);det()}}
  $$('.ad-nv [data-n]',el).forEach(b=>b.onclick=()=>{const n=pos[i+ +b.dataset.n];if(n)openDet(n.id,false,true)});
  $('#aToCv')?.addEventListener('click',()=>window.CVopen&&window.CVopen(r.id));
  const rx=$('#aRpX'),rn=$('#aRpN'),cnt=()=>{if(rx&&rn)rn.textContent=r.ch==='X'?rx.value.length+'/280':''};if(rx){rx.oninput=cnt;cnt()}
@@ -175,7 +182,7 @@ function det(){
  $('#aDisp')?.addEventListener('click',()=>{const to=$('#aTo').value,sf=$('#aSf .on').textContent,bt=$('#aBt').value;
   if(r.disp.some(d=>d.to===to&&d.st!=='selesai'))return ICC.toast('Aduan ini sudah didisposisi ke '+esc(to),'o');
   const jm=/3 jam/.test(bt)?3:24*(parseInt(bt)||1);r.disp.push({to,st:'belum',batas:'batas '+bt,at:Date.now(),due:Date.now()+jm*3600e3,th:[{t:clock(),dr:'icc',x:'Disposisi tiket '+tkOf(r)+' · '+r.kat+' di '+r.ruas+'. Sifat '+sf.toLowerCase()+', batas '+bt+'. Mohon laporan penyelesaian beserta foto bukti.'},{t:clock(),dr:'sis',x:'🔔 Notifikasi terkirim ke petugas unit lewat WA & email (simulasi)'}]});r.log.push({t:clock(),x:'Didisposisi ke '+to+' · '+sf.toLowerCase()+' · batas '+bt,k:'p'});r.log.push({t:clock(),x:'🔔 Pemberitahuan disposisi terkirim ke '+unS(to)+' (WA & email petugas unit · simulasi). Pengingat otomatis terjadwal saat sisa waktu 25% dan saat tenggat lewat.',k:'b'});
-  if(r.cv)r.cv.disp=r.disp;audit('Disposisi',r.id+' → '+to);const kb=$('#aKb')&&$('#aKb').checked;if(kb)notify(r,dispMsg(r,to),'Kabar disposisi');window.BEaksi&&BEaksi(r,'disposisi',{ke:to,sifat:sf,batas:bt,catatan:($('#aNt')||{}).value||'',kabari:!!kb,teks:kb?dispMsg(r,to):undefined});ICC.toast('Disposisi terkirim ke '+esc(to)+(kb?' · pelapor sudah dikabari':''));window.CVrefresh&&window.CVrefresh();det()});
+  if(r.cv)r.cv.disp=r.disp;audit('Disposisi',r.id+' → '+to);const kb=$('#aKb')&&$('#aKb').checked;if(kb)notify(r,dispMsg(r,to),'Kabar disposisi');if(kb)sendKode(r,1);window.BEaksi&&BEaksi(r,'disposisi',{ke:to,sifat:sf,batas:bt,catatan:($('#aNt')||{}).value||'',kabari:!!kb,teks:kb?dispMsg(r,to):undefined});ICC.toast('Disposisi terkirim ke '+esc(to)+(kb?' · pelapor sudah dikabari':''));window.CVrefresh&&window.CVrefresh();det()});
  const kpv=()=>{const p=$('#aKbPv');if(p)p.textContent=$('#aKb').checked?'“'+dispMsg(r,$('#aTo').value)+'”':''};$('#aTo')?.addEventListener('change',kpv);$('#aKb')?.addEventListener('change',kpv);kpv();
  $$('[data-rp]').forEach(b=>b.onclick=()=>{repOpen=+b.dataset.rp;det()});
  $$('[data-bkok]').forEach(b=>b.onclick=()=>{const d=r.disp[+b.dataset.bkok];d.bkOk=clock();(d.th=d.th||[]).push({t:clock(),dr:'icc',x:'Bukti penanganan diperiksa dan diterima.'});r.log.push({t:clock(),x:'Bukti foto dari '+d.to+' diterima',k:'g'});if(r.cv){r.cv.disp=r.disp;r.cv.log=r.log}audit('Bukti diterima',r.id+' ← '+d.to);window.CVrefresh&&window.CVrefresh();det()});

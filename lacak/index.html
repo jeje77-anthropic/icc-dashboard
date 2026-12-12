@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lacak Aduan</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;background:#eef2f8;color:#10223f;min-height:100vh;display:flex;justify-content:center;padding:40px 16px}
+.w{width:100%;max-width:560px}
+h1{font-size:26px;margin-bottom:6px}
+.sub{color:#5a6b85;font-size:14px;margin-bottom:22px;line-height:1.5}
+.c{background:#fff;border:1px solid #dde4ef;border-radius:14px;padding:22px;margin-bottom:16px}
+label{display:block;font-size:12.5px;font-weight:600;color:#3c4d68;margin:0 0 6px}
+input{width:100%;padding:11px 12px;border:1px solid #cfd8e6;border-radius:9px;font:inherit;font-size:15px;margin-bottom:14px;text-transform:uppercase;letter-spacing:.04em}
+input:focus{outline:2px solid #1f4fff33;border-color:#1f4fff}
+button{width:100%;padding:12px;border:0;border-radius:9px;background:#1f4fff;color:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+button:disabled{opacity:.6}
+.err{color:#b42318;font-size:13.5px;margin-top:12px;display:none}
+.st{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.st b{font-size:18px}
+.pill{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#e8eefc;color:#1d3fb8}
+.pill.ok{background:#e3f6ea;color:#16794a}
+.meta{color:#5a6b85;font-size:13px;margin-bottom:16px}
+.tp{display:flex;gap:6px;margin-bottom:18px}
+.tp div{flex:1;text-align:center;font-size:11.5px;color:#7a889e}
+.tp i{display:block;height:6px;border-radius:3px;background:#dde4ef;margin-bottom:6px}
+.tp .ok{color:#16794a;font-weight:600}.tp .ok i{background:#22a35a}
+h3{font-size:14px;margin:4px 0 10px}
+.k{border-left:3px solid #1f4fff;padding:6px 0 6px 12px;margin-bottom:10px;font-size:14px;line-height:1.5}
+.k small{display:block;color:#7a889e;font-size:12px}
+.note{font-size:12.5px;color:#7a889e;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="w">
+  <h1>Lacak Aduan</h1>
+  <p class="sub">Masukkan nomor tiket dan kode lacak yang dikirim petugas lewat pesan langsung (DM). Kode lacak bersifat rahasia, jangan dibagikan.</p>
+  <form class="c" id="f">
+    <label for="n">Nomor tiket</label>
+    <input id="n" placeholder="AD-123456" autocomplete="off" required>
+    <label for="k">Kode lacak (6 karakter)</label>
+    <input id="k" placeholder="XXXXXX" maxlength="6" autocomplete="off" required>
+    <button id="b">Lihat status</button>
+    <p class="err" id="e"></p>
+  </form>
+  <div id="r"></div>
+  <p class="note">Halaman ini hanya menampilkan status dan kabar yang dikirim ke Anda, tanpa catatan internal petugas.</p>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const q=new URLSearchParams(location.search);if(q.get('nomor'))$('#n').value=q.get('nomor');
+$('#f').onsubmit=async ev=>{ev.preventDefault();const e=$('#e');e.style.display='none';$('#r').innerHTML='';
+  const n=$('#n').value.trim().toUpperCase(),k=$('#k').value.trim().toUpperCase();$('#b').disabled=true;
+  try{const res=await fetch('/api/lacak?nomor='+encodeURIComponent(n)+'&kode='+encodeURIComponent(k));const d=await res.json().catch(()=>({}));
+    if(!res.ok||!d.lacak){e.textContent=res.status===404?'Nomor tiket atau kode lacak tidak cocok. Periksa lagi pesan dari petugas.':res.status===503?'Layanan lacak belum aktif di versi demo ini.':'Status belum bisa ditampilkan. Coba beberapa saat lagi.';e.style.display='block';return}
+    const t=d.lacak,done=/selesai/i.test(t.status||'');
+    $('#r').innerHTML=`<div class="c"><div class="st"><b>${esc(t.nomor)}</b><span class="pill ${done?'ok':''}">${esc(t.status)}</span></div>
+    <div class="meta">${esc(t.kategori)} · ${esc(t.ruas)}${t.ditanganiOleh&&t.ditanganiOleh.length?' · ditangani '+esc(t.ditanganiOleh.join(', ')):''}</div>
+    <div class="tp">${(t.tahap||[]).map(s=>`<div class="${s.selesai?'ok':''}"><i></i>${esc(s.tahap)}</div>`).join('')}</div>
+    <h3>Kabar dari petugas</h3>${(t.kabar||[]).length?t.kabar.map(m=>`<div class="k"><small>${esc(m.waktu)}</small>${esc(m.teks)}</div>`).join(''):'<p class="note">Belum ada kabar.</p>'}</div>`;
+  }catch(x){e.textContent='Tidak bisa terhubung ke layanan lacak.';e.style.display='block'}finally{$('#b').disabled=false}};
+</script>
+</body>
+</html>
