@@ -36,3 +36,60 @@
 .pu-m span{font-size:10.5px;opacity:.7}.pu-m p{margin:3px 0 0;line-height:1.45}
 .pu-e{font-size:12.5px;opacity:.7}
 html.light .pu-raw,html.light .pu-rec div,html.light .pu-m,html.light .pu-ask textarea{background:#f2f6fc}
+/* ===== Pekerjaan Unit: tata letak vertikal (daftar per tanggal + tiket) ===== */
+.puv .pv-lead{font-size:15px;color:#c9d6ea;margin:4px 0 14px;max-width:900px}
+.pv-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.pv-tabs button{font-family:inherit;font-size:15px;font-weight:600;line-height:1;padding:10px 16px;border-radius:999px;border:1px solid #2a4a74;background:transparent;color:inherit;cursor:pointer}
+.pv-tabs button.on{background:#ffc928;color:#0b1d36;border-color:#ffc928}
+.pv-tabs i{font-style:normal;opacity:.75;margin-left:4px}
+.pv-day{margin:0 0 18px}.pv-day h2{font-size:17px;margin:0 0 8px;color:#ffc928}
+.pv-row{display:flex;align-items:center;gap:18px;padding:14px 18px;border:1px solid #23466f;border-radius:12px;background:rgba(10,30,60,.35);margin:0 0 8px;cursor:pointer}
+.pv-row:hover{border-color:#4a7fc0}
+.pv-time{flex:none;width:92px;display:flex;flex-direction:column}.pv-time b{font-size:22px}.pv-time span{font-size:14px;color:#9fb3cf}
+.pv-main{flex:1;min-width:0}.pv-main b{font-size:17px;display:block}.pv-main p{margin:2px 0;font-size:15px}.pv-main small{font-size:13px;color:#9fb3cf}
+.pv-new{font-style:normal;background:#e2464f;color:#fff;border-radius:6px;padding:1px 6px}
+.pv-chip{flex:none;font-size:14px;font-weight:700;padding:6px 12px;border-radius:999px}
+.pv-chip.y{background:rgba(255,201,40,.16);color:#ffc928}.pv-chip.g{background:rgba(34,197,94,.16);color:#5ee08f}.pv-chip.p,.pv-chip.b{background:rgba(90,150,255,.16);color:#8fb8ff}.pv-chip.r{background:rgba(255,90,100,.16);color:#ff8a95}
+.pv-go{font-size:24px;color:#9fb3cf}
+.pv-e{padding:24px;font-size:15px}
+.pv-tk{padding:20px 24px;margin:0 0 14px}
+.pv-tkh{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;color:#9fb3cf}.pv-tkh b{color:#e8eef8}
+.pv-tk h2{font-size:24px;margin:8px 0 16px}
+.pv-kv{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 18px}
+.pv-kv>div{border:1px solid #23466f;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.pv-kv span{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#9fb3cf}.pv-kv b{font-size:17px}.pv-kv em{font-style:normal;font-size:15px}
+@media(max-width:900px){.pv-kv{grid-template-columns:1fr}}
+.pv-st{list-style:none;margin:0;padding:0;display:flex;gap:6px}
+.pv-st li{flex:1;display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:#16345a;font-size:15px;color:#9fb3cf}
+.pv-st i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;background:#23466f;color:#c9d6ea}
+.pv-st li.ok{color:#e8eef8}.pv-st li.ok i{background:#22a35a;color:#fff}.pv-st li.cur{outline:2px solid #ffc928;color:#e8eef8}.pv-st li.cur i{background:#ffc928;color:#0b1d36}
+.pv-sec{padding:18px 24px;margin:0 0 14px}
+.pv-sec h3{font-size:18px;margin:0 0 10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pv-cnt{font-size:14px;padding:4px 10px;border-radius:999px}.pv-cnt.g{background:rgba(34,197,94,.16);color:#5ee08f}.pv-cnt.y{background:rgba(255,201,40,.16);color:#ffc928}
+.pv-help{font-size:15px;color:#c9d6ea;margin:0 0 12px}
+.pv-sec blockquote{margin:0;padding:12px 16px;border-left:4px solid #4a7fc0;font-size:17px;line-height:1.55;background:rgba(10,30,60,.35);border-radius:0 10px 10px 0}
+.pv-tb{width:100%;border-collapse:collapse}
+.pv-tb tr{border-top:1px solid #1d3a60}
+.pv-tb th{text-align:left;font-size:15px;font-weight:600;color:#9fb3cf;width:130px;padding:12px 8px;vertical-align:top}
+.pv-tb td{padding:12px 8px;vertical-align:top}.pv-tb td b{font-size:16px;display:block}.pv-tb td em{font-style:normal;font-size:14px;display:block;margin-top:2px}
+.pv-tb .pv-ic{width:36px;font-size:16px;font-weight:700;text-align:center}
+.pv-tb tr.ok .pv-ic{color:#5ee08f}.pv-tb tr.w .pv-ic,.pv-tb tr.w em{color:#ffc928}.pv-tb tr.x .pv-ic,.pv-tb tr.x em{color:#ff8a95}.pv-tb tr.p .pv-ic,.pv-tb tr.p em{color:#8fb8ff}
+.pv-next textarea{width:100%;font-family:inherit;font-size:15px;line-height:1.5;padding:10px 12px;border-radius:10px;border:1px solid #2a4a74;background:#0d2342;color:inherit}
+.pv-bt{margin:10px 0 4px}.pv-bt .s-btn{font-size:15px;padding:10px 18px}
+.pv-ok{font-size:16px;color:#5ee08f;margin:6px 0}
+.pv-th{display:flex;flex-direction:column;gap:8px}
+.pv-m{padding:10px 14px;border-radius:10px;background:rgba(10,30,60,.35);border-left:3px solid #4a7fc0}.pv-m.unit{border-color:#ffc928}.pv-m.sis{border-color:#6b7b96}
+.pv-m span{font-size:13px;color:#9fb3cf}.pv-m p{margin:4px 0 0;font-size:15px;line-height:1.45}
+[data-theme=light] .pv-row,[data-theme=light] .pv-kv>div{background:#fff;border-color:#d6e0ee}
+[data-theme=light] .pv-day h2{color:#8a6100}[data-theme=light] .pv-tkh b{color:#0d1a2e}
+[data-theme=light] .pv-st li{background:#eef3fa;color:#56657d}[data-theme=light] .pv-st li.ok,[data-theme=light] .pv-st li.cur{color:#0d1a2e}
+[data-theme=light] .pv-st i{background:#d6e0ee;color:#33445e}
+[data-theme=light] .pv-sec blockquote,[data-theme=light] .pv-m{background:#f4f7fb}
+[data-theme=light] .pv-next textarea{background:#fff;border-color:#c9d6ea}
+[data-theme=light] .pv-help,[data-theme=light] .puv .pv-lead{color:#33445e}
+[data-theme=light] .pv-time span,[data-theme=light] .pv-main small,[data-theme=light] .pv-kv span,[data-theme=light] .pv-tb th,[data-theme=light] .pv-m span{color:#56657d}
+[data-theme=light] .pv-tb tr{border-color:#e3e9f2}
+.puv .pv-tb,.puv .pv-tb tbody,.puv .pv-tb tr,.puv .pv-tb th,.puv .pv-tb td{background:transparent!important;border-left:0;border-right:0}
+.puv .pv-tb tr.ok td b{color:inherit}.puv .pv-tb tr.ok th{color:#9fb3cf}
+.puv .pv-tb td b{color:#e8eef8!important}.puv .pv-tb tr{border-top:1px solid #1d3a60!important}.puv .pv-tb th,.puv .pv-tb td{border-top:0!important;border-bottom:0!important}
+[data-theme=light] .puv .pv-tb td b{color:#0d1a2e!important}[data-theme=light] .puv .pv-tb tr{border-top-color:#e3e9f2!important}

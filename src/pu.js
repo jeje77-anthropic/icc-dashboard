@@ -35,45 +35,47 @@ const TABS=[['cek','Perlu dicek'],['siap','Siap terbit'],['pub','Terbit'],['dn',
 function chip(e){const g=stage(e),S=std(e),miss=S.filter(x=>x[1]!=='ok').length;
  if(g.t3)return['Terbit','g'];if(g.v1)return['Di Multichannel','b'];if(g.cl)return['Bentrok jadwal','r'];if(miss)return['Kurang '+miss+' isian','y'];if(!g.t1)return['Perlu verifikasi','p'];return['Lengkap','g']}
 
-function render(){const A=window.PKUall?PKUall():[];if(!A.length){sec.innerHTML='<div class="s-top"><h1>Pekerjaan Unit</h1></div><p>Belum ada nota.</p>';return}
- const L=A.filter(e=>grp(e)===tab).sort((a,b)=>(b.t0||0)-(a.t0||0));
- if(!sel||!A.find(e=>e.id===sel))sel=(L[0]||A[0]).id;const e=A.find(x=>x.id===sel);window.PKUseen&&PKUseen(e.id);
- const S=std(e),g=stage(e),C=clash(e),ok=S.filter(x=>x[1]==='ok').length;
- sec.innerHTML=`<div class="s-top"><span class="s-back" id="puBack">← Command Center</span><h1>Pekerjaan Unit</h1><span class="s-demo">DEMO DATA</span>
- <div class="s-sub">Nota rencana pekerjaan & gangguan dari anak usaha → diperiksa → diubah jadi info publik di Multichannel. Info disebarkan walau belum ada aduan, dan tidak diterbitkan mentah-mentah.</div></div>
- <div class="pu-g">
- <div class="s-c pu-in"><div class="pu-ih"><b>Kotak masuk</b><span>${A.length} nota</span></div>
-  <div class="pu-tabs">${TABS.map(([k,n])=>`<button type="button" data-t="${k}" class="${tab===k?'on':''}">${n} <i>${A.filter(x=>grp(x)===k).length}</i></button>`).join('')}</div>
-  ${L.length?L.map(x=>{const c=chip(x);return`<div class="pu-it ${x.id===sel?'on':''}" data-id="${esc(x.id)}"><div class="pu-im"><span>${esc(x.unitN||x.unit)} · ${esc(x.via||'{{WORK}}')}</span><em class="pu-c ${c[1]}">${c[0]}</em></div><b>${esc(x.pk)}</b><p>${esc(x.ruas)} arah ${esc(x.arah||'?')} · KM ${esc(x.km)}${x.mu?' · '+esc(fd(x.mu)):''}</p>${x.seen?'':'<i class="pu-new">Baru</i>'}</div>`}).join(''):'<p class="pu-e">Tidak ada nota di tab ini.</p>'}
- </div>
- <div class="pu-mid">
-  <div class="s-c"><div class="pu-hh"><b>Kabar asli dari unit</b><span class="pu-c b">belum diubah</span></div>
-   <div class="pu-raw"><small>${esc(e.unitN||e.unit)} · ${esc(e.via||'{{WORK}}')}${e.nd?' · '+esc(e.nd):''}</small><p>“${esc(e.raw||((e.th||[])[0]||{}).x||'')}”</p></div></div>
-  <div class="s-c"><div class="pu-hh"><b>Hasil baca AI · diperiksa per isian standar</b><span>${ok} dari 8 isian lengkap${g.cl?' · 1 bentrok':''}</span></div>
-   <div class="pu-bar"><i style="width:${ok/8*100}%"></i></div>
-   <div class="pu-std">${S.map(x=>`<div class="pu-sr ${x[1]}"><span>${x[0]}</span><span><b>${esc(x[2])}</b>${x[3]?`<em>${esc(x[3])}</em>`:''}</span><i>${{ok:'✓',w:'!',x:'✕',p:'⏳'}[x[1]]}</i></div>`).join('')}</div>
-   ${C.length?`<div class="pu-cl ${e.clashOk?'ok':''}"><b>⇄ Cek data lain</b><p>${C.map(o=>`Berdekatan dengan <b>${esc(o.pk)}</b> KM ${esc(o.km)} arah ${esc(o.arah)}, ${esc(fd(o.mu))} (${esc(o.unitN||o.unit)}).`).join(' ')} Dua penutupan lajur berdekatan di jam yang sama.</p>${e.clashOk?'<span class="pu-c g">✓ sudah dikoordinasikan</span>':'<button type="button" class="s-btn sm" id="puClOk">Tandai sudah dikoordinasikan</button>'}</div>`:''}
+const HRL=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],BLL=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const hari=s=>{const d=pd(s);return d?`${HRL[d.getDay()]}, ${d.getDate()} ${BLL[d.getMonth()]} ${d.getFullYear()}`:'Tanggal belum pasti'};
+const jam=s=>{const d=pd(s);return d?p2(d.getHours())+'.'+p2(d.getMinutes()):'?'};
+const STEPS=e=>{const g=stage(e);return[['Nota diterima',1],['Diverifikasi '+OPS,g.t1],['Lengkap & siap',g.t2],['Info terbit',g.t3]]};
+function render(){const A=window.PKUall?PKUall():[];
+ const top=`<div class="s-top"><span class="s-back" id="puBack">${sel?'← Kembali ke daftar':'← Command Center'}</span><h1>Pekerjaan Unit</h1><span class="s-demo">DEMO DATA</span></div>`;
+ if(!A.length){sec.innerHTML=top+'<div class="s-c pv-e">Belum ada nota pekerjaan.</div>';bindTop();return}
+ const e=sel&&A.find(x=>x.id===sel);
+ if(!e){sel=null;const L=A.filter(x=>grp(x)===tab).sort((a,b)=>(pd(a.mu)||0)-(pd(b.mu)||0));
+  const G=[];L.forEach(x=>{const h=hari(x.mu);let g=G.find(y=>y[0]===h);if(!g)G.push(g=[h,[]]);g[1].push(x)});
+  sec.innerHTML=top+`<p class="pv-lead">Kabar pekerjaan jalan dari anak usaha (lewat ${'{{WORK}}'} atau ${'{{TKT}}'}). Petugas memeriksa kelengkapannya, lalu infonya dibuat di Multichannel.</p>
+  <div class="pv-tabs">${TABS.map(([k,n])=>`<button type="button" data-t="${k}" class="${tab===k?'on':''}">${n} <i>${A.filter(x=>grp(x)===k).length}</i></button>`).join('')}</div>
+  ${G.length?G.map(([h,xs])=>`<div class="pv-day"><h2>${esc(h)}</h2>${xs.map(x=>{const c=chip(x);return`<div class="pv-row" data-id="${esc(x.id)}"><div class="pv-time"><b>${esc(jam(x.mu))}</b><span>s.d. ${esc(x.se?jam(x.se):'?')}</span></div>
+   <div class="pv-main"><b>${esc(x.pk)}</b><p>${esc(x.ruas)} · KM ${esc(x.km)} · arah ${esc(x.arah||'?')}</p><small>${esc(x.id)} · dari ${esc(x.unitN||x.unit)} · lewat ${esc(x.via||'{{WORK}}')}${x.seen?'':' · <i class="pv-new">Baru</i>'}</small></div>
+   <span class="pv-chip ${c[1]}">${c[0]}</span><span class="pv-go">›</span></div>`}).join('')}</div>`).join(''):'<div class="s-c pv-e">Tidak ada nota di tab ini.</div>'}`;
+  bindTop();$$('[data-t]',sec).forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});$$('.pv-row',sec).forEach(b=>b.onclick=()=>{sel=b.dataset.id;render();window.scrollTo(0,0)});return}
+ window.PKUseen&&PKUseen(e.id);
+ const S=std(e),g=stage(e),ok=S.filter(x=>x[1]==='ok').length,c=chip(e),st=STEPS(e),cur=st.findIndex(x=>!x[1]),miss=S.some(x=>['w','x'].includes(x[1]));
+ sec.innerHTML=top+`
+ <div class="s-c pv-tk"><div class="pv-tkh"><span>Tiket pekerjaan <b>${esc(e.id)}</b></span><span class="pv-chip ${c[1]}">${c[0]}</span></div>
+  <h2>${esc(e.pk)}</h2>
+  <div class="pv-kv">
+   <div><span>Jadwal</span><b>${esc(hari(e.mu))}</b><em>${esc(jam(e.mu))} – ${esc(e.se?jam(e.se):'?')} WIB${e.se&&pd(e.se).getDate()!==pd(e.mu)?.getDate()?' (selesai '+esc(hari(e.se))+')':''}</em></div>
+   <div><span>Lokasi</span><b>${esc(e.ruas)} · KM ${esc(e.km)}</b><em>Arah ${esc(e.arah||'belum ada')}</em></div>
+   <div><span>Dari</span><b>${esc(e.unitN||e.unit)}</b><em>Lewat ${esc(e.via||'{{WORK}}')}${e.nd?' · '+esc(e.nd):''}</em></div>
   </div>
-  ${S.some(x=>['w','x'].includes(x[1]))||C.length&&!e.clashOk?`<div class="s-c pu-ask"><b>Pertanyaan balik ke unit lewat ${esc(e.via||'{{WORK}}')} · disusun AI, dikirim petugas</b><textarea id="puQ" rows="4">${esc(question(e,S,C))}</textarea><div class="pu-ab"><button type="button" class="s-btn pri" id="puQS" ${e.stt==='Menunggu jawaban unit'?'disabled':''}>${e.stt==='Menunggu jawaban unit'?'Menunggu jawaban unit…':'Kirim pertanyaan ke unit'}</button></div></div>`:''}
- </div>
- <div class="pu-r">
-  <div class="s-c"><div class="pu-hh"><b>Catatan resmi (sumber)</b></div>
-   <div class="pu-id">${esc(e.id)} <span class="pu-c ${g.v1?'g':'b'}">${g.v1?'V'+(e.ver||1)+' aktif':'belum ada versi'}</span></div>
-   <div class="pu-rec">${S.map(x=>`<div class="${x[1]==='ok'?'':'q'}"><span>${x[0].toUpperCase()}</span><b>${esc(x[1]==='ok'?x[2]:x[0]==='Dampak'?'menunggu '+OPS:x[2]==='—'?'belum ada':x[2])}</b></div>`).join('')}</div>
-   <div class="pu-stg">${[['T0','Diterima',true,e.t0],['T1','Verif. '+OPS,g.t1],['T2','Siap & setuju',g.t2],['V1','Versi aktif',g.v1],['T3','Terbit',g.t3]].map(([k,n,d])=>`<div class="${d?'d':''}"><b>${k}</b><span>${n}</span></div>`).join('')}</div>
-   <div class="pu-act">${g.t1?'':`<button type="button" class="s-btn" id="puVer" ${/Menunggu verifikasi/.test(e.stt||'')?'disabled':''}>${/Menunggu verifikasi/.test(e.stt||'')?'Menunggu '+OPS+'…':'Minta verifikasi '+OPS}</button>`}
-</div>
-   <p class="pu-nt">${g.t2?'Nota lengkap dan terverifikasi. Informasinya dibuat di menu Multichannel.':'Nota dianggap lengkap jika 8 isian terisi dan diverifikasi '+OPS+'.'}</p></div>
-  <div class="s-c"><div class="pu-hh"><b>Riwayat dengan ${esc(e.unitN||'unit')}</b></div>
-   <div class="pu-th">${(e.th||[]).map(m=>`<div class="pu-m ${m.dr}"><span>${m.dr==='unit'?esc(e.unitN||'Unit'):m.dr==='icc'?'Corporate Communication':'Sistem'}${m.t?' · '+esc(m.t):''}</span><p>${esc(m.x)}</p></div>`).join('')}</div></div>
- </div></div>`;
- $('#puBack').onclick=()=>window.ICCshow('cc');
- $$('[data-t]',sec).forEach(b=>b.onclick=()=>{tab=b.dataset.t;sel=null;render()});
- $$('.pu-it',sec).forEach(b=>b.onclick=()=>{sel=b.dataset.id;render()});
+  <ol class="pv-st">${st.map((x,i)=>`<li class="${x[1]?'ok':''} ${i===cur?'cur':''}"><i>${x[1]?'✓':i+1}</i><span>${esc(x[0])}</span></li>`).join('')}</ol></div>
+ <div class="s-c pv-sec"><h3>Pesan asli dari unit</h3><blockquote>“${esc(e.raw||((e.th||[])[0]||{}).x||'')}”</blockquote></div>
+ <div class="s-c pv-sec"><h3>Apakah info ini sudah lengkap untuk publik? <span class="pv-cnt ${ok===8?'g':'y'}">${ok} dari 8 lengkap</span></h3>
+  <p class="pv-help">Sebelum diumumkan ke pengguna jalan, 8 hal ini harus jelas. AI membaca pesan unit, petugas yang memeriksa.</p>
+  <table class="pv-tb"><tbody>${S.map(x=>`<tr class="${x[1]}"><td class="pv-ic">${{ok:'✓',w:'!',x:'✕',p:'⏳'}[x[1]]}</td><th>${esc(x[0])}</th><td><b>${esc(x[2])}</b>${x[3]?`<em>${esc(x[3])}</em>`:''}</td></tr>`).join('')}</tbody></table></div>
+ <div class="s-c pv-sec pv-next"><h3>Langkah berikutnya</h3>
+  ${miss?`<p class="pv-help">Ada yang belum jelas. Kirim pertanyaan balik ke unit lewat ${esc(e.via||'{{WORK}}')} (disusun AI, dikirim petugas).</p><textarea id="puQ" rows="3">${esc(question(e,S,[]))}</textarea><div class="pv-bt"><button type="button" class="s-btn y" id="puQS" ${e.stt==='Menunggu jawaban unit'?'disabled':''}>${e.stt==='Menunggu jawaban unit'?'Menunggu jawaban unit…':'Kirim pertanyaan ke unit'}</button></div>`:''}
+  ${g.t1?`<p class="pv-ok">✓ Sudah diverifikasi ${OPS}.</p>`:`<p class="pv-help">${OPS} perlu memastikan lokasi, lajur, dan dampaknya.</p><div class="pv-bt"><button type="button" class="s-btn ${miss?'':'y'}" id="puVer" ${/Menunggu verifikasi/.test(e.stt||'')?'disabled':''}>${/Menunggu verifikasi/.test(e.stt||'')?'Menunggu '+OPS+'…':'Minta verifikasi '+OPS}</button></div>`}
+  ${g.t2?`<p class="pv-ok">✓ Lengkap dan terverifikasi. Infonya dibuat di menu Multichannel.</p>`:''}</div>
+ <div class="s-c pv-sec"><h3>Riwayat dengan ${esc(e.unitN||'unit')}</h3><div class="pv-th">${(e.th||[]).map(m=>`<div class="pv-m ${m.dr}"><span>${m.dr==='unit'?esc(e.unitN||'Unit'):m.dr==='icc'?'Corporate Communication':'Sistem'}${m.t?' · '+esc(m.t):''}</span><p>${esc(m.x)}</p></div>`).join('')||'<p class="pv-help">Belum ada.</p>'}</div></div>`;
+ bindTop();
  const q=$('#puQS');q&&(q.onclick=()=>{PKUmsg(e.id,$('#puQ').value.trim(),fixOf(e));ICC.toast('↩ Pertanyaan dikirim lewat '+(e.via||'{{WORK}}')+' ke '+(e.unitN||'unit'),'y');render()});
  const v=$('#puVer');v&&(v.onclick=()=>{PKUverify(e.id);render()});
- const c=$('#puClOk');c&&(c.onclick=()=>{PKUclashOk(e.id);render()});
  badge()}
+function bindTop(){$('#puBack').onclick=()=>{if(sel){sel=null;render()}else window.ICCshow('cc')}}
 function question(e,S,C){const n=[];let i=1;
  if(S[0][1]!=='ok')n.push(`(${i++}) KM awal–akhir`);if(S[2][1]!=='ok'||S[3][1]!=='ok')n.push(`(${i++}) lajur yang ditutup dan yang tetap dibuka`);if(S[4][1]!=='ok')n.push(`(${i++}) hari dan jam selesai (WIB)`);if(!e.arah)n.push(`(${i++}) arah`);
  let t='Terima kasih infonya. Untuk informasi ke pengguna jalan, mohon konfirmasi: '+n.join(', ')+'.';

@@ -254,7 +254,7 @@ window.PBfromRuas=o=>{window.ICCshow('pb');bind();const rn=String(o.ruas||'').re
 const PKK='icc-pku';
 const pkuSave=()=>{try{localStorage.setItem(PKK,JSON.stringify(E.filter(e=>e.unit).map(e=>{const o={};['id','cat','st','ruas','km','arah','nl','cl','mu','se','pk','es','sa','src','up','unit','unitN','nd','cat2','stt','th','seen','note','ver','raw','via','v1','clashOk','asked','tm'].forEach(k=>o[k]=e[k]);o.t0=+e.t0;o.t1=+e.t1;return o})))}catch(x){}};
 const pkuLoad=()=>{let A=[];try{A=JSON.parse(localStorage.getItem(PKK)||'[]')}catch(x){}
- A.forEach(o=>{const f=E.find(e=>e.id===o.id);if(f){Object.assign(f,o,{t0:new Date(o.t0),t1:new Date(o.t1)});return}E.unshift(Object.assign(o,{t0:new Date(o.t0),t1:new Date(o.t1),ver:o.ver||1}))})};
+ A.forEach(o=>{if(['WhatsApp','Email','Portal unit'].includes(o.via))delete o.via;const f=E.find(e=>e.id===o.id);if(f){Object.assign(f,o,{t0:new Date(o.t0),t1:new Date(o.t1)});return}E.unshift(Object.assign(o,{t0:new Date(o.t0),t1:new Date(o.t1),ver:o.ver||1}))})};
 /* contoh nota masuk (DEMO) */
 const puUnit=(re,fb)=>{let L=[];try{['Japek · KM 47','Cipularang · KM 88','JORR · KM 21'].forEach(ru=>['Penerangan jalan / PJU','Jalan rusak / berlubang','Info lalu lintas'].forEach(k=>(JMDISP({ruas:ru,kat:k,x:''}).groups||[]).forEach(([,it])=>it.forEach(u=>L.push(u)))))}catch(x){}return L.find(u=>re.test(u))||L.find(u=>/^(Anak usaha|Pengelola ruas) · /.test(u))||fb};
 const unN=u=>String(u).replace(/^(Anak usaha|Pengelola ruas|Regional|Kantor pusat) · /,'');
