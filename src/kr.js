@@ -46,23 +46,25 @@ function rek(e,l){const pk=e.ruas+' '+e.km;
 const sec=document.createElement('section');sec.className='slv krv';sec.id='krv';sec.hidden=true;main.appendChild(sec);
 window.ICCV.kr=['#krv','penanganan-krisis','Penanganan Krisis','KRrender'];
 {const ad=$$('.nv').find(n=>n.textContent.includes('Manajemen Aduan'));if(ad&&!$('#krNav')){const n=document.createElement('div');n.className='nv';n.id='krNav';n.style.cursor='pointer';n.innerHTML='<span class="ic">⚑</span>Penanganan Krisis<span class="bd" id="krBd"></span>';n.onclick=()=>window.ICCshow('kr');ad.parentNode.insertBefore(n,ad)}}
-function badge(){const b=$('#krBd');if(b){const n=EV.filter(e=>!e.lv||!e.closed).length;b.textContent=n||'';b.style.display=n?'':'none'}}
+function badge(){const b=$('#krBd');if(b){const n=EV.filter(e=>!e.closed).length;b.textContent=n||'';b.style.display=n?'':'none'}}
 
-let critOpen=false;
+let critOpen=false,ktab='aktif';
 function render(){const now=clk();
  const top=`<div class="s-top"><span class="s-back" id="krBack">${sel?'← Kembali ke daftar kejadian':'← Command Center'}</span><h1>Penanganan Krisis</h1><span class="s-demo">DEMO DATA</span></div>`;
  if(!sel||!cur()){sel=null;
   sec.innerHTML=top+`<p class="kv-lead">Kejadian besar yang ramai dibicarakan. Satu kejadian = satu komando: level, SOP, dan satu info resmi untuk semua kanal.</p>
-  ${EV.map(x=>{const xl=x.lv||x.ai,n=window.ADevRows?ADevRows(x.id).length:0;return`<div class="kv-row" data-e="${x.id}"><div class="kv-t"><b>T+${Math.floor((now-x.t0)/60)}</b><span>menit</span></div>
+  <div class="pv-tabs">${[['aktif','Aktif'],['selesai','Selesai']].map(([k,l])=>`<button type="button" data-kt="${k}" class="${ktab===k?'on':''}">${l} <i>${EV.filter(x=>(k==='selesai')===!!x.closed).length}</i></button>`).join('')}</div>
+  ${EV.filter(x=>(ktab==='selesai')===!!x.closed).map(x=>{const xl=x.lv||x.ai,n=window.ADevRows?ADevRows(x.id).length:0;return`<div class="kv-row" data-e="${x.id}"><div class="kv-t"><b>T+${Math.floor((now-x.t0)/60)}</b><span>menit</span></div>
    <div class="kv-m"><b>${esc(x.judul)}</b><p>${esc(x.lajur)} · ${esc(x.verif)}</p><small>${n?n+' aduan tentang kejadian ini · ':''}${x.done.hold?'info resmi sudah terkirim':'info resmi belum terkirim'}</small></div>
-   <span class="lv ${LV[xl].c} kv-lv">${x.lv?LV[xl].n:'Usulan AI · '+LV[xl].n}</span><span class="kv-go">›</span></div>`}).join('')}`;
-  $('#krBack').onclick=()=>window.ICCshow('dash');$$('[data-e]',sec).forEach(x=>x.onclick=()=>{sel=x.dataset.e;render();window.scrollTo(0,0)});return}
+   <span class="lv ${LV[xl].c} kv-lv">${x.closed?'Ditutup '+hm(x.closed):x.lv?LV[xl].n:'Usulan AI · '+LV[xl].n}</span><span class="kv-go">›</span></div>`}).join('')||`<div class="s-c pv-e">${ktab==='selesai'?'Belum ada kejadian yang ditutup.':'Tidak ada kejadian aktif.'}</div>`}`;
+  $('#krBack').onclick=()=>window.ICCshow('dash');$$('[data-kt]',sec).forEach(b=>b.onclick=()=>{ktab=b.dataset.kt;render()});$$('[data-e]',sec).forEach(x=>x.onclick=()=>{sel=x.dataset.e;render();window.scrollTo(0,0)});return}
  const e=cur(),l=e.lv||e.ai,L=LV[l],R=rek(e,l),el=now-e.t0,AD=window.ADevRows?ADevRows(e.id):[];
- const ST=[['Terdeteksi',1],['Level ditetapkan',!!e.lv],['Info resmi terkirim',!!e.done.hold],['Update berkala',!!(e.done.upd||e.done.upd2)],['Selesai',!!e.done.close]],cu=ST.findIndex(x=>!x[1]);
+ const ST=[['Terdeteksi',1],['Level ditetapkan',!!e.lv],['Info resmi terkirim',!!e.done.hold],['Update berkala',!!(e.done.upd||e.done.upd2)],['Ditutup',!!e.closed]],cu=ST.findIndex(x=>!x[1]);
  sec.innerHTML=top+`
- <div class="s-c kv-hd"><div class="kv-hh"><span>Kejadian <b>${esc(e.id)}</b> · terdeteksi ${hm(e.t0)} (T+${Math.floor(el/60)} mnt)</span><span class="lv ${L.c} kv-lv">${e.lv?L.n:'Usulan AI · '+L.n}</span></div>
+ <div class="s-c kv-hd"><div class="kv-hh"><span>Kejadian <b>${esc(e.id)}</b> · terdeteksi ${hm(e.t0)} (T+${Math.floor(el/60)} mnt)</span><span class="lv ${L.c} kv-lv">${e.closed?'Ditutup '+hm(e.closed):e.lv?L.n:'Usulan AI · '+L.n}</span></div>
   <h2>${esc(e.judul)}</h2>
   <div class="kv-kv"><div><span>Kondisi lajur</span><b>${esc(e.lajur)}</b></div><div><span>Verifikasi</span><b>${esc(e.verif)}</b></div><div><span>Level</span><b>${e.lv?esc(L.n):'Belum ditetapkan'}</b><em>${e.lv?esc(e.lvBy)+' · '+hm(e.lvAt):'Usulan AI: '+esc(LV[e.ai].n)}</em></div></div>
+  ${e.closed?`<p class="kv-closed">✓ Kejadian ditutup ${hm(e.closed)} oleh Supervisor CC (DEMO). Semua catatan tetap tersimpan di halaman ini.</p>`:e.done.close?`<div class="kv-closebar"><span>Langkah penutup sudah dicentang.</span><button class="s-btn y" id="krClose">Tutup kejadian</button></div>`:''}
   <ol class="kv-st">${ST.map((x,i)=>`<li class="${x[1]?'ok':''} ${i===cu?'cur':''}"><i>${x[1]?'✓':i+1}</i><span>${x[0]}</span></li>`).join('')}</ol></div>
 
  <div class="s-c kv-sec"><h3><i>1</i> Sinyal yang terbaca AI</h3>
@@ -94,7 +96,8 @@ function render(){const now=clk();
    <div><h4>Publik</h4><ul><li>Pelapor di medsos (balasan)</li><li>Pengguna di sekitar ruas (${APP}, VMS)</li>${l>=2?'<li>Seluruh pengikut kanal resmi</li>':''}${CC?'<li>Call center '+CC+' (skrip jawaban sama)</li>':''}</ul></div>
   </div></div>`;
  $('.kv-crit',sec).addEventListener('toggle',ev=>{critOpen=ev.target.open});
- $('#krBack').onclick=()=>{sel=null;render()};
+ const kc=$('#krClose');kc&&(kc.onclick=()=>{e.closed=clk();audit('Kejadian ditutup',e.id+' · '+e.judul);toast('Kejadian '+e.id+' ditutup. Lihat di tab Selesai.','g');ktab='selesai';render();badge()});
+ $('#krBack').onclick=()=>{ktab=e.closed?'selesai':'aktif';sel=null;render()};
  $$('[data-adid]',sec).forEach(x=>x.onclick=()=>window.ADopen&&ADopen(x.dataset.adid));
  $$('[data-e]',sec).forEach(x=>x.onclick=()=>{sel=x.dataset.e;render()});
  $$('[data-lv]',sec).forEach(b=>b.onclick=()=>{const v=+b.dataset.lv;e.lv=v;e.lvBy='Supervisor CC (DEMO)';e.lvAt=clk();audit('Penetapan level krisis',e.id+' · '+LV[v].n+(v!==e.ai?' (berbeda dari usulan AI '+LV[e.ai].n+')':'')+' · '+e.lvBy);toast(LV[v].n+' ditetapkan. SOP berjalan.',v===3?'r':'y');render();badge()});

@@ -75,7 +75,7 @@ function render(){const A=window.PKUall?PKUall():[];
  const q=$('#puQS');q&&(q.onclick=()=>{PKUmsg(e.id,$('#puQ').value.trim(),fixOf(e));ICC.toast('↩ Pertanyaan dikirim lewat '+(e.via||'{{WORK}}')+' ke '+(e.unitN||'unit'),'y');render()});
  const v=$('#puVer');v&&(v.onclick=()=>{PKUverify(e.id);render()});
  badge()}
-function bindTop(){$('#puBack').onclick=()=>{if(sel){sel=null;render()}else window.ICCshow('cc')}}
+function bindTop(){$('#puBack').onclick=()=>{if(sel){const x=window.PKUget&&PKUget(sel);if(x)tab=grp(x);sel=null;render()}else window.ICCshow('cc')}}
 function question(e,S,C){const n=[];let i=1;
  if(S[0][1]!=='ok')n.push(`(${i++}) KM awal–akhir`);if(S[2][1]!=='ok'||S[3][1]!=='ok')n.push(`(${i++}) lajur yang ditutup dan yang tetap dibuka`);if(S[4][1]!=='ok')n.push(`(${i++}) hari dan jam selesai (WIB)`);if(!e.arah)n.push(`(${i++}) arah`);
  let t='Terima kasih infonya. Untuk informasi ke pengguna jalan, mohon konfirmasi: '+n.join(', ')+'.';

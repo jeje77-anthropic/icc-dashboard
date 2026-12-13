@@ -181,3 +181,12 @@ html.icc-light .ad-go-n{color:#fff;background:#1f4fff}
 .ev-pv{flex-basis:100%;margin:0;font-size:14px;font-style:italic;color:#c9d6ea}
 [data-theme=light] .ev-ban{background:#fff7dc;border-color:#e3b23c}[data-theme=light] .ev-ban b{color:#8a6100}[data-theme=light] .ev-ban em,[data-theme=light] .ev-pv{color:#4a5870}
 .kr-ad p{margin:6px 0;font-size:13px;cursor:pointer}.kr-ad p:hover b{text-decoration:underline}.kr-ad .g{color:#5ee08f}.kr-ad .r{color:#ff8a95}
+/* tab status + tiket yang terakhir dibuka: supaya tiket tidak hilang di halaman 2 */
+.ad-stt{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.ad-stt button{font-family:inherit;font-size:15px;font-weight:600;padding:9px 15px;border-radius:999px;border:1px solid #2a4a74;background:transparent;color:inherit;cursor:pointer}
+.ad-stt button.on{background:#ffc928;color:#0b1d36;border-color:#ffc928}.ad-stt i{font-style:normal;opacity:.75;margin-left:3px}
+.ad-rec{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border:1px dashed #4a7fc0;border-radius:12px;margin:0 0 14px}
+.ad-rec>b{font-size:14px;margin-right:4px}
+.ad-rc{display:flex;align-items:center;gap:8px;max-width:100%;font-family:inherit;font-size:14px;padding:7px 10px;border-radius:10px;border:1px solid #23466f;background:rgba(10,30,60,.35);color:inherit;cursor:pointer;text-align:left}
+.ad-rc:hover{border-color:#8fb8ff}.ad-rc span{font-weight:700}.ad-rc em{font-style:normal;color:#c9d6ea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:280px}
+[data-theme=light] .ad-rc{background:#fff;border-color:#d6e0ee}[data-theme=light] .ad-rc em{color:#33445e}[data-theme=light] .ad-stt button{border-color:#c9d6ea}

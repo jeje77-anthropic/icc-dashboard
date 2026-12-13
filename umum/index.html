@@ -1069,6 +1069,15 @@ html.icc-light .ad-go-n{color:#fff;background:#1f4fff}
 .ev-pv{flex-basis:100%;margin:0;font-size:14px;font-style:italic;color:#c9d6ea}
 [data-theme=light] .ev-ban{background:#fff7dc;border-color:#e3b23c}[data-theme=light] .ev-ban b{color:#8a6100}[data-theme=light] .ev-ban em,[data-theme=light] .ev-pv{color:#4a5870}
 .kr-ad p{margin:6px 0;font-size:13px;cursor:pointer}.kr-ad p:hover b{text-decoration:underline}.kr-ad .g{color:#5ee08f}.kr-ad .r{color:#ff8a95}
+/* tab status + tiket yang terakhir dibuka: supaya tiket tidak hilang di halaman 2 */
+.ad-stt{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.ad-stt button{font-family:inherit;font-size:15px;font-weight:600;padding:9px 15px;border-radius:999px;border:1px solid #2a4a74;background:transparent;color:inherit;cursor:pointer}
+.ad-stt button.on{background:#ffc928;color:#0b1d36;border-color:#ffc928}.ad-stt i{font-style:normal;opacity:.75;margin-left:3px}
+.ad-rec{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border:1px dashed #4a7fc0;border-radius:12px;margin:0 0 14px}
+.ad-rec>b{font-size:14px;margin-right:4px}
+.ad-rc{display:flex;align-items:center;gap:8px;max-width:100%;font-family:inherit;font-size:14px;padding:7px 10px;border-radius:10px;border:1px solid #23466f;background:rgba(10,30,60,.35);color:inherit;cursor:pointer;text-align:left}
+.ad-rc:hover{border-color:#8fb8ff}.ad-rc span{font-weight:700}.ad-rc em{font-style:normal;color:#c9d6ea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:280px}
+[data-theme=light] .ad-rc{background:#fff;border-color:#d6e0ee}[data-theme=light] .ad-rc em{color:#33445e}[data-theme=light] .ad-stt button{border-color:#c9d6ea}
 /* ===== Review & Approval (satu antrean) ===== */
 .rv-sub{font-size:12.5px;color:var(--sm)}
 .rv-it{display:grid;grid-template-columns:120px minmax(0,1fr) 210px auto;gap:14px;align-items:center;padding:12px 4px;border-bottom:1px solid #16345a}
@@ -1715,6 +1724,8 @@ html:not(.icc-light) body{background:#081a33}
 .krv .kv-tb tr{border-top:1px solid #1d3a60!important}.krv .kv-tb td{color:#e8eef8!important;opacity:1!important;border:0!important}
 .krv .kv-tb td:last-child{color:#c9d6ea!important}
 [data-theme=light] .krv .kv-tb td{color:#0d1a2e!important}[data-theme=light] .krv .kv-tb td:last-child{color:#33445e!important}[data-theme=light] .krv .kv-tb tr{border-top-color:#e3e9f2!important}
+.kv-closebar{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid #2fae67;border-radius:10px;background:rgba(34,197,94,.08);margin:0 0 12px;font-size:15px}
+.kv-closed{margin:0 0 12px;font-size:15px;color:#5ee08f}
 body{width:auto!important;min-width:1280px}
 .top{position:sticky;top:0;z-index:60}
 .side.sd{width:256px;padding:14px 10px 18px;gap:1px;position:sticky;top:68px;height:calc(100vh - 68px);min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:rgba(143,176,216,.25) transparent}
@@ -2420,7 +2431,7 @@ html.icc-light #mapbox > .wr-k.wr-ov>div{background:rgba(255,255,255,.92)}
       <span class="s-demo">DEMO DATA</span>
     </div>
     <div class="s-c ad-fl"><div class="ad-chips" id="aCh"></div><span class="ad-sep"></span>
-      <select class="s-sel" id="aKat"></select><select class="s-sel" id="aSt"><option value="">Semua status</option><option value="belum">Belum ditangani</option><option value="sedang">Sedang ditangani</option><option value="disp">Didisposisi / eskalasi</option><option value="selesai">Selesai</option></select><select class="s-sel" id="aRu"></select>
+      <select class="s-sel" id="aKat"></select><select class="s-sel" id="aSt"><option value="">Semua status</option><option value="belum">Belum ditangani</option><option value="sedang">Sedang dibalas</option><option value="disp">Di tiket perbaikan / eskalasi</option><option value="selesai">Selesai</option></select><select class="s-sel" id="aRu"></select>
       <input class="ad-q" id="aQ" placeholder="⌕ Cari nama akun, isi aduan, nomor kasus…"></div>
     <div class="s-c ad-days" id="aDays"></div>
   </div>
@@ -4587,7 +4598,7 @@ function stat(r){
  if(r.stRaw==='selesai')return{g:'dn',k:'selesai',lab:'Selesai',c:'g',sub:CT[r.ct]||'tuntas'};
  if(r.escTo)return{g:'op',k:'disp',lab:'Dieskalasi',c:'p',sub:'ke '+r.escTo};
  if(r.disp.some(d=>d.st!=='selesai'))return{g:'op',k:'disp',lab:'Tiket sistem perbaikan',c:'p',sub:r.disp.filter(d=>d.st!=='selesai').map(d=>d.to.replace('Anak usaha · ','Anak usaha · ')).join(', ')};
- if(r.disp.length&&r.disp.every(d=>d.st==='selesai'))return{g:'op',k:'sedang',lab:'Unit sudah melapor',c:'y',sub:'tinggal kabari pelapor lalu tutup tiket'};
+ if(r.disp.length&&r.disp.every(d=>d.st==='selesai'))return{g:'op',k:'disp',lab:'sistem perbaikan selesai',c:'y',sub:'tinggal kabari pelapor lalu tutup tiket'};
  if(r.stRaw==='belum')return{g:'op',k:'belum',lab:'Belum ditangani',c:'r',sub:'belum ada petugas'};
  return{g:'op',k:'sedang',lab:'Sedang ditangani',c:'y',sub:(r.by||'')+(r.cv?.st==='lanjut'?' · ada lanjutan':r.cv?.st==='tunggu'?' · menunggu pengguna':r.cv?.st==='dm'?' · di DM':'')};
 }
@@ -4601,7 +4612,7 @@ const all=()=>[...CV.filter(t=>META[t.id]||t.day!=null).map(row),...O.map(row)];
 const F={ch:'',kat:'',st:'',ru:'',q:''},OPEN=new Set([0]);
 function pass(r){const s=stat(r);if(F.ch&&r.ch!==F.ch)return false;if(F.kat&&r.kat!==F.kat)return false;if(F.ru&&!String(r.ruas).startsWith(F.ru))return false;
  if(F.st&&(F.st==='selesai'?s.k!=='selesai':s.k!==F.st))return false;
- if(F.q){const q=F.q.toLowerCase();if(![r.id,r.u,r.x,r.first,r.kat,r.ruas].join(' ').toLowerCase().includes(q))return false}return true}
+ if(F.q){const q=F.q.toLowerCase();if(![r.id,r.u,r.x,r.first,r.kat,r.ruas,tkOf(r),...(r.disp||[]).map(d=>d.trp||'')].join(' ').toLowerCase().includes(q))return false}return true}
 const chIc=c=>`<span class="ad-ch"><i style="background:${CH[c][1]}">${CH[c][2]}</i>${c==='CC'?'Call':c==='APP'?'App':c}</span>`;
 function trow(r){const s=stat(r);return`<div class="ad-tr" data-id="${r.id}"><span class="tm">${esc(r.jam)}</span>${chIc(r.ch)}<span class="u"><b>${esc(r.u)}</b><span>${esc(r.hist||'')}</span></span><span class="x">${esc(r.x)}${r.note?`<em>${esc(r.note)}</em>`:''}</span><span class="kr"><span class="ap s">${esc(r.kat)}</span><span>${esc(r.ruas)}</span></span><span class="sc"><span class="ap ${s.c}">${s.lab}</span><em>${esc(s.sub)}</em></span>${waktu(r,s)}<span class="go">Detail ›</span></div>`}
 const HEAD='<div class="ad-tr h"><span>JAM</span><span>KANAL</span><span>PENGIRIM</span><span>ISI ADUAN</span><span>KATEGORI · RUAS</span><span>STATUS · PENANGANAN</span><span>WAKTU</span><span></span></div>';
@@ -4611,6 +4622,13 @@ const PER=6,PG={};let pgSig='';
 const pgr=(n,pg,per)=>{const P=Math.ceil(n/per);if(P<2)return'';const b=(p,l,on,dis)=>`<button type="button" class="${on?'on':''}" data-pg="${p}" ${dis?'disabled':''}>${l}</button>`;const A=[...new Set([0,P-1,pg-1,pg,pg+1].filter(x=>x>=0&&x<P))].sort((a,b)=>a-b);let h=b(pg-1,'‹',0,pg===0),last=-1;for(const p of A){if(p-last>1)h+='<i>…</i>';h+=b(p,p+1,p===pg);last=p}return`<div class="pgr">${h}${b(pg+1,'›',0,pg>=P-1)}<span>${pg*per+1}–${Math.min(n,(pg+1)*per)} dari ${n.toLocaleString('id-ID')}</span></div>`};
 function lembar(k,L){const P=Math.ceil(L.length/PER),p=Math.min(PG[k]||0,Math.max(0,P-1));PG[k]=p;return L.slice(p*PER,p*PER+PER).map(trow).join('')+(P>1?`<div data-pk="${k}">${pgr(L.length,p,PER)}</div>`:'')}
 let ORDERED=[];
+let REC=[];try{REC=JSON.parse(sessionStorage.getItem('ad-rec')||'[]')}catch(x){}
+function recAdd(id){REC=[id,...REC.filter(x=>x!==id)].slice(0,6);try{sessionStorage.setItem('ad-rec',JSON.stringify(REC))}catch(x){}}
+const STT=[['','Semua'],['belum','Belum ditangani'],['sedang','Sedang dibalas'],['disp','Di sistem perbaikan / eskalasi'],['selesai','Selesai']];
+function topBar(rows){const n=k=>rows.filter(r=>{const s=stat(r);return !k||(k==='selesai'?s.k==='selesai':s.k===k)}).length;
+ const rc=REC.map(id=>rows.find(r=>r.id===id)).filter(Boolean);
+ return`<div class="ad-stt">${STT.map(([k,l])=>`<button type="button" data-stt="${k}" class="${F.st===k?'on':''}">${l} <i>${n(k)}</i></button>`).join('')}</div>
+ ${rc.length?`<div class="ad-rec"><b>Terakhir Anda buka</b>${rc.map(r=>{const s=stat(r);return`<button type="button" class="ad-rc" data-rc="${esc(r.id)}"><span>${esc(r.id)}</span><em>${esc(r.x.length>48?r.x.slice(0,46)+'…':r.x)}</em><i class="ap ${s.c}">${esc(s.lab)}</i></button>`}).join('')}</div>`:''}`}
 function list(){
  window.ADmini&&window.ADmini();
  const rows=all(),act=F.ch||F.kat||F.st||F.ru||F.q;ORDERED=[];if(JSON.stringify(F)!==pgSig){pgSig=JSON.stringify(F);for(const k in PG)delete PG[k]}
@@ -4623,6 +4641,9 @@ function list(){
   return`<div class="ad-dsep ${i?'':'now'}"><span>${d[1]}</span></div><div class="ad-day"><div class="ad-dh" data-day="${i}"><span class="dt">${d[0]}</span><span class="ap b">${R.length} aduan</span>${open?(top?`<span class="nt">Terbanyak: ${top}</span>`:''):`<span class="ad-hb r">⏳ Belum selesai<b>${op.length}</b></span><span class="ad-hb g">✅ Sudah selesai<b>${dn.length}</b></span>`}<span class="tg">${open?'▾ Tutup':'▸ Buka'}</span></div>
   ${open?`<div class="ad-grp ad-op"><div class="ad-gh"><b>⏳ Belum selesai</b>${cnt('belum')?`<span class="ap r">${cnt('belum')} belum ditangani</span>`:''}${cnt('sedang')?`<span class="ap y">${cnt('sedang')} sedang ditangani</span>`:''}${cnt('disp')?`<span class="ap p">${cnt('disp')} didisposisi / eskalasi</span>`:''}<span class="gc">${op.length} aduan · urut dari yang paling mendesak</span></div>${op.length?HEAD+lembar(i+':op',op):'<p class="ad-emp">Tidak ada aduan yang belum selesai.</p>'}</div>
   <div class="ad-grp ad-dn"><div class="ad-gh"><b>✅ Sudah selesai</b>${Object.entries(ctc).map(([k,n])=>`<span class="ap ${k==='tuntas'?'g':k==='lewat tiket'?'p':'s'}">${n} ${k}</span>`).join('')}<span class="gc">${dn.length} aduan</span></div>${dn.length?HEAD+lembar(i+':dn',dn):'<p class="ad-emp">Belum ada aduan yang selesai.</p>'}</div>`:''}</div>`}).join('')||'<p class="ad-emp">Tidak ada aduan yang cocok dengan filter.</p>';
+ $('#aDays').insertAdjacentHTML('afterbegin',topBar(rows));
+ $$('#aDays [data-stt]').forEach(b=>b.onclick=()=>{F.st=b.dataset.stt;const x=$('#aSt');if(x)x.value=F.st;list()});
+ $$('#aDays [data-rc]').forEach(b=>b.onclick=()=>openDet(b.dataset.rc,true));
  $$('#aDays .ad-dh').forEach(h=>h.onclick=()=>{const i=+h.dataset.day;OPEN.has(i)?OPEN.delete(i):OPEN.add(i);list()});
  $$('#aDays .ad-tr:not(.h)').forEach(e=>e.onclick=()=>openDet(e.dataset.id,true));
  $$('#aDays [data-pk]').forEach(w=>$$('[data-pg]',w).forEach(x=>x.onclick=()=>{PG[w.dataset.pk]=+x.dataset.pg;list();const g=$(`#aDays [data-pk="${w.dataset.pk}"]`);g&&g.closest('.ad-grp').scrollIntoView({behavior:'smooth',block:'nearest'})}));
@@ -4737,7 +4758,7 @@ function det(){
  $('#aDisp')?.addEventListener('click',()=>{const to=$('#aTo').value,sf=$('#aSf .on').textContent,bt=$('#aBt').value;
   if(r.disp.some(d=>d.to===to&&d.st!=='selesai'))return ICC.toast('Tiket sistem perbaikan untuk '+esc(to)+' masih berjalan','o');
   const jm=/3 jam/.test(bt)?3:24*(parseInt(bt)||1);r.disp.push({to,st:'belum',batas:'batas '+bt,at:Date.now(),due:Date.now()+jm*3600e3,th:[]});const nd=r.disp[r.disp.length-1],no=trpOf(r,nd);nd.th.push({t:clock(),dr:'icc',x:'Aduan '+tkOf(r)+' diteruskan ke sistem perbaikan · nomor tiket '+no+' · '+r.kat+' di '+r.ruas+'. Prioritas '+sf.toLowerCase()+', batas '+bt+'. Rujukan aduan '+tkOf(r)+'.'},{t:clock(),dr:'sis',x:'sistem perbaikan meneruskan tiket '+no+' ke PIC '+unS(to)+' (simulasi)'});r.log.push({t:clock(),x:'Tiket sistem perbaikan '+no+' dibuat · PIC '+to+' · '+sf.toLowerCase()+' · batas '+bt,k:'p'});
-  if(r.cv)r.cv.disp=r.disp;audit('Disposisi',r.id+' → '+to);const kb=$('#aKb')&&$('#aKb').checked;if(kb)notify(r,dispMsg(r,to),'Kabar disposisi');if(kb)sendKode(r,1);window.BEaksi&&BEaksi(r,'disposisi',{ke:to,sifat:sf,batas:bt,catatan:($('#aNt')||{}).value||'',kabari:!!kb,teks:kb?dispMsg(r,to):undefined});ICC.toast('Diteruskan ke sistem perbaikan · tiket '+esc(trpOf(r,r.disp[r.disp.length-1]))+' · PIC '+esc(to)+(kb?' · pelapor sudah dikabari':''));window.CVrefresh&&window.CVrefresh();det()});
+  if(r.cv)r.cv.disp=r.disp;audit('Disposisi',r.id+' → '+to);const kb=$('#aKb')&&$('#aKb').checked;if(kb)notify(r,dispMsg(r,to),'Kabar disposisi');if(kb)sendKode(r,1);window.BEaksi&&BEaksi(r,'disposisi',{ke:to,sifat:sf,batas:bt,catatan:($('#aNt')||{}).value||'',kabari:!!kb,teks:kb?dispMsg(r,to):undefined});recAdd(r.id);ICC.toast('Diteruskan ke sistem perbaikan · tiket '+esc(trpOf(r,r.disp[r.disp.length-1]))+' · PIC '+esc(to)+(kb?' · pelapor sudah dikabari':''));window.CVrefresh&&window.CVrefresh();det()});
  const kpv=()=>{const p=$('#aKbPv');if(p)p.textContent=$('#aKb').checked?'“'+dispMsg(r,$('#aTo').value)+'”':''};$('#aTo')?.addEventListener('change',kpv);$('#aKb')?.addEventListener('change',kpv);kpv();
  $$('[data-rp]').forEach(b=>b.onclick=()=>{repOpen=+b.dataset.rp;det()});
  $$('details[data-uk]').forEach(x=>x.addEventListener('toggle',()=>{x.open?OPENU.add(x.dataset.uk):OPENU.delete(x.dataset.uk)}));
@@ -4753,7 +4774,7 @@ $('#aRepC')?.addEventListener('click',()=>{repOpen=-1;det()});
   if(r.cv)r.cv.log=r.log;audit('Eskalasi',r.id+' → '+lv);ICC.toast('Aduan #'+esc(r.id)+' dieskalasi ke '+esc(lv),'b');window.CVrefresh&&window.CVrefresh();det()});
 }
 function showList(){curId=null;$('#adDet').hidden=true;$('#adList').hidden=false;list()}
-function openDet(id,push,replace){curId=id;if(push)history.pushState({ad:id},'');else if(replace)history.replaceState({ad:id},'');
+function openDet(id,push,replace){curId=id;recAdd(id);if(push)history.pushState({ad:id},'');else if(replace)history.replaceState({ad:id},'');
  $('#adList').hidden=true;$('#adDet').hidden=false;det();window.scrollTo(0,0)}
 let built=false;
 function bind(){built=true;bindF();$('#aRst')&&($('#aRst').onclick=()=>{if(confirm(window.ICChistoryMode&&window.ICChistoryMode()==='db'?'Hapus semua riwayat aduan, balasan dan disposisi untuk SEMUA petugas?':'Hapus semua riwayat aduan, balasan dan disposisi yang tersimpan di browser ini?'))window.ICChistoryReset&&window.ICChistoryReset()});$('#aBack').onclick=()=>window.ICCshow('dash');
@@ -4811,7 +4832,7 @@ const simTick=()=>{const now=Date.now();let ch=false;
   if(!d.lok&&d.ack&&now-d.at>SIM.lok){d.lok=clock();th('unit','Tim sudah tiba di lokasi dan sedang menangani. Laporan penyelesaian menyusul.');ch=true}
   if(!d.rem&&now-d.at>SIM.rem){d.rem=clock();th('sis','⏰ Pengingat otomatis: '+ADtenggat(d));lg('⏰ Pengingat otomatis dikirim ke '+by+' · '+ADtenggat(d),'p')}
   if(now-d.at>SIM.rep){const x=SIMREP[r.kat]||repDef(r),kd=fotoKind(r.kat),mt={lok:r.ruas,oleh:simPetugas(d),sn:String(Math.floor(Math.random()*9e5+1e5))};th('unit','📄 Laporan penyelesaian: '+x+' Foto bukti terlampir.',{ph:'bukti',w:clock(),...mt});d.st='selesai';d.rep=x;d.repAt=clock();d.sim=1;d.bukti=[{ph:'bukti',w:clock(),...mt}];
-   window.BEaksi&&BEaksi(r,'laporan_unit',{ke:d.to,laporan:x});lg('Laporan penyelesaian dari '+d.to+': '+x,'g');audit('Laporan unit',r.id+' ← '+d.to+' (simulasi)');
+   window.BEaksi&&BEaksi(r,'laporan_unit',{ke:d.to,laporan:x});lg('Laporan penyelesaian dari '+d.to+': '+x,'g');audit('Laporan unit',r.id+' ← '+d.to+' (simulasi)');recAdd(r.id);try{ICC.toast('✅ Tiket '+trpOf(r,d)+' selesai di sistem perbaikan · '+r.id+' ada di "Terakhir Anda buka" (Manajemen Aduan)','g')}catch(x){}
    ICC.toast('📄 '+esc(by)+' mengirim laporan penyelesaian untuk '+esc(tkOf(r))+' · draf kabar penyelesaian siap','g')}
   if(ch&&r.cv){r.cv.disp=r.disp;r.cv.log=r.log}}));
  if(ch){window.CVrefresh&&window.CVrefresh();window.ADrefresh&&window.ADrefresh()}};
@@ -6202,23 +6223,25 @@ function rek(e,l){const pk=e.ruas+' '+e.km;
 const sec=document.createElement('section');sec.className='slv krv';sec.id='krv';sec.hidden=true;main.appendChild(sec);
 window.ICCV.kr=['#krv','penanganan-krisis','Penanganan Krisis','KRrender'];
 {const ad=$$('.nv').find(n=>n.textContent.includes('Manajemen Aduan'));if(ad&&!$('#krNav')){const n=document.createElement('div');n.className='nv';n.id='krNav';n.style.cursor='pointer';n.innerHTML='<span class="ic">⚑</span>Penanganan Krisis<span class="bd" id="krBd"></span>';n.onclick=()=>window.ICCshow('kr');ad.parentNode.insertBefore(n,ad)}}
-function badge(){const b=$('#krBd');if(b){const n=EV.filter(e=>!e.lv||!e.closed).length;b.textContent=n||'';b.style.display=n?'':'none'}}
+function badge(){const b=$('#krBd');if(b){const n=EV.filter(e=>!e.closed).length;b.textContent=n||'';b.style.display=n?'':'none'}}
 
-let critOpen=false;
+let critOpen=false,ktab='aktif';
 function render(){const now=clk();
  const top=`<div class="s-top"><span class="s-back" id="krBack">${sel?'← Kembali ke daftar kejadian':'← Command Center'}</span><h1>Penanganan Krisis</h1><span class="s-demo">DEMO DATA</span></div>`;
  if(!sel||!cur()){sel=null;
   sec.innerHTML=top+`<p class="kv-lead">Kejadian besar yang ramai dibicarakan. Satu kejadian = satu komando: level, SOP, dan satu info resmi untuk semua kanal.</p>
-  ${EV.map(x=>{const xl=x.lv||x.ai,n=window.ADevRows?ADevRows(x.id).length:0;return`<div class="kv-row" data-e="${x.id}"><div class="kv-t"><b>T+${Math.floor((now-x.t0)/60)}</b><span>menit</span></div>
+  <div class="pv-tabs">${[['aktif','Aktif'],['selesai','Selesai']].map(([k,l])=>`<button type="button" data-kt="${k}" class="${ktab===k?'on':''}">${l} <i>${EV.filter(x=>(k==='selesai')===!!x.closed).length}</i></button>`).join('')}</div>
+  ${EV.filter(x=>(ktab==='selesai')===!!x.closed).map(x=>{const xl=x.lv||x.ai,n=window.ADevRows?ADevRows(x.id).length:0;return`<div class="kv-row" data-e="${x.id}"><div class="kv-t"><b>T+${Math.floor((now-x.t0)/60)}</b><span>menit</span></div>
    <div class="kv-m"><b>${esc(x.judul)}</b><p>${esc(x.lajur)} · ${esc(x.verif)}</p><small>${n?n+' aduan tentang kejadian ini · ':''}${x.done.hold?'info resmi sudah terkirim':'info resmi belum terkirim'}</small></div>
-   <span class="lv ${LV[xl].c} kv-lv">${x.lv?LV[xl].n:'Usulan AI · '+LV[xl].n}</span><span class="kv-go">›</span></div>`}).join('')}`;
-  $('#krBack').onclick=()=>window.ICCshow('dash');$$('[data-e]',sec).forEach(x=>x.onclick=()=>{sel=x.dataset.e;render();window.scrollTo(0,0)});return}
+   <span class="lv ${LV[xl].c} kv-lv">${x.closed?'Ditutup '+hm(x.closed):x.lv?LV[xl].n:'Usulan AI · '+LV[xl].n}</span><span class="kv-go">›</span></div>`}).join('')||`<div class="s-c pv-e">${ktab==='selesai'?'Belum ada kejadian yang ditutup.':'Tidak ada kejadian aktif.'}</div>`}`;
+  $('#krBack').onclick=()=>window.ICCshow('dash');$$('[data-kt]',sec).forEach(b=>b.onclick=()=>{ktab=b.dataset.kt;render()});$$('[data-e]',sec).forEach(x=>x.onclick=()=>{sel=x.dataset.e;render();window.scrollTo(0,0)});return}
  const e=cur(),l=e.lv||e.ai,L=LV[l],R=rek(e,l),el=now-e.t0,AD=window.ADevRows?ADevRows(e.id):[];
- const ST=[['Terdeteksi',1],['Level ditetapkan',!!e.lv],['Info resmi terkirim',!!e.done.hold],['Update berkala',!!(e.done.upd||e.done.upd2)],['Selesai',!!e.done.close]],cu=ST.findIndex(x=>!x[1]);
+ const ST=[['Terdeteksi',1],['Level ditetapkan',!!e.lv],['Info resmi terkirim',!!e.done.hold],['Update berkala',!!(e.done.upd||e.done.upd2)],['Ditutup',!!e.closed]],cu=ST.findIndex(x=>!x[1]);
  sec.innerHTML=top+`
- <div class="s-c kv-hd"><div class="kv-hh"><span>Kejadian <b>${esc(e.id)}</b> · terdeteksi ${hm(e.t0)} (T+${Math.floor(el/60)} mnt)</span><span class="lv ${L.c} kv-lv">${e.lv?L.n:'Usulan AI · '+L.n}</span></div>
+ <div class="s-c kv-hd"><div class="kv-hh"><span>Kejadian <b>${esc(e.id)}</b> · terdeteksi ${hm(e.t0)} (T+${Math.floor(el/60)} mnt)</span><span class="lv ${L.c} kv-lv">${e.closed?'Ditutup '+hm(e.closed):e.lv?L.n:'Usulan AI · '+L.n}</span></div>
   <h2>${esc(e.judul)}</h2>
   <div class="kv-kv"><div><span>Kondisi lajur</span><b>${esc(e.lajur)}</b></div><div><span>Verifikasi</span><b>${esc(e.verif)}</b></div><div><span>Level</span><b>${e.lv?esc(L.n):'Belum ditetapkan'}</b><em>${e.lv?esc(e.lvBy)+' · '+hm(e.lvAt):'Usulan AI: '+esc(LV[e.ai].n)}</em></div></div>
+  ${e.closed?`<p class="kv-closed">✓ Kejadian ditutup ${hm(e.closed)} oleh Supervisor CC (DEMO). Semua catatan tetap tersimpan di halaman ini.</p>`:e.done.close?`<div class="kv-closebar"><span>Langkah penutup sudah dicentang.</span><button class="s-btn y" id="krClose">Tutup kejadian</button></div>`:''}
   <ol class="kv-st">${ST.map((x,i)=>`<li class="${x[1]?'ok':''} ${i===cu?'cur':''}"><i>${x[1]?'✓':i+1}</i><span>${x[0]}</span></li>`).join('')}</ol></div>
 
  <div class="s-c kv-sec"><h3><i>1</i> Sinyal yang terbaca AI</h3>
@@ -6250,7 +6273,8 @@ function render(){const now=clk();
    <div><h4>Publik</h4><ul><li>Pelapor di medsos (balasan)</li><li>Pengguna di sekitar ruas (${APP}, VMS)</li>${l>=2?'<li>Seluruh pengikut kanal resmi</li>':''}${CC?'<li>Call center '+CC+' (skrip jawaban sama)</li>':''}</ul></div>
   </div></div>`;
  $('.kv-crit',sec).addEventListener('toggle',ev=>{critOpen=ev.target.open});
- $('#krBack').onclick=()=>{sel=null;render()};
+ const kc=$('#krClose');kc&&(kc.onclick=()=>{e.closed=clk();audit('Kejadian ditutup',e.id+' · '+e.judul);toast('Kejadian '+e.id+' ditutup. Lihat di tab Selesai.','g');ktab='selesai';render();badge()});
+ $('#krBack').onclick=()=>{ktab=e.closed?'selesai':'aktif';sel=null;render()};
  $$('[data-adid]',sec).forEach(x=>x.onclick=()=>window.ADopen&&ADopen(x.dataset.adid));
  $$('[data-e]',sec).forEach(x=>x.onclick=()=>{sel=x.dataset.e;render()});
  $$('[data-lv]',sec).forEach(b=>b.onclick=()=>{const v=+b.dataset.lv;e.lv=v;e.lvBy='Supervisor CC (DEMO)';e.lvAt=clk();audit('Penetapan level krisis',e.id+' · '+LV[v].n+(v!==e.ai?' (berbeda dari usulan AI '+LV[e.ai].n+')':'')+' · '+e.lvBy);toast(LV[v].n+' ditetapkan. SOP berjalan.',v===3?'r':'y');render();badge()});
@@ -6382,7 +6406,7 @@ function render(){const A=window.PKUall?PKUall():[];
  const q=$('#puQS');q&&(q.onclick=()=>{PKUmsg(e.id,$('#puQ').value.trim(),fixOf(e));ICC.toast('↩ Pertanyaan dikirim lewat '+(e.via||'sistem pemeliharaan')+' ke '+(e.unitN||'unit'),'y');render()});
  const v=$('#puVer');v&&(v.onclick=()=>{PKUverify(e.id);render()});
  badge()}
-function bindTop(){$('#puBack').onclick=()=>{if(sel){sel=null;render()}else window.ICCshow('cc')}}
+function bindTop(){$('#puBack').onclick=()=>{if(sel){const x=window.PKUget&&PKUget(sel);if(x)tab=grp(x);sel=null;render()}else window.ICCshow('cc')}}
 function question(e,S,C){const n=[];let i=1;
  if(S[0][1]!=='ok')n.push(`(${i++}) KM awal–akhir`);if(S[2][1]!=='ok'||S[3][1]!=='ok')n.push(`(${i++}) lajur yang ditutup dan yang tetap dibuka`);if(S[4][1]!=='ok')n.push(`(${i++}) hari dan jam selesai (WIB)`);if(!e.arah)n.push(`(${i++}) arah`);
  let t='Terima kasih infonya. Untuk informasi ke pengguna jalan, mohon konfirmasi: '+n.join(', ')+'.';

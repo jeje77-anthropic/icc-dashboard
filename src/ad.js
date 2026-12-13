@@ -75,7 +75,7 @@ function stat(r){
  if(r.stRaw==='selesai')return{g:'dn',k:'selesai',lab:'Selesai',c:'g',sub:CT[r.ct]||'tuntas'};
  if(r.escTo)return{g:'op',k:'disp',lab:'Dieskalasi',c:'p',sub:'ke '+r.escTo};
  if(r.disp.some(d=>d.st!=='selesai'))return{g:'op',k:'disp',lab:'Tiket {{TKT}}',c:'p',sub:r.disp.filter(d=>d.st!=='selesai').map(d=>d.to.replace('Anak usaha · ','Anak usaha · ')).join(', ')};
- if(r.disp.length&&r.disp.every(d=>d.st==='selesai'))return{g:'op',k:'sedang',lab:'Unit sudah melapor',c:'y',sub:'tinggal kabari pelapor lalu tutup tiket'};
+ if(r.disp.length&&r.disp.every(d=>d.st==='selesai'))return{g:'op',k:'disp',lab:'{{TKT}} selesai',c:'y',sub:'tinggal kabari pelapor lalu tutup tiket'};
  if(r.stRaw==='belum')return{g:'op',k:'belum',lab:'Belum ditangani',c:'r',sub:'belum ada petugas'};
  return{g:'op',k:'sedang',lab:'Sedang ditangani',c:'y',sub:(r.by||'')+(r.cv?.st==='lanjut'?' · ada lanjutan':r.cv?.st==='tunggu'?' · menunggu pengguna':r.cv?.st==='dm'?' · di DM':'')};
 }
@@ -89,7 +89,7 @@ const all=()=>[...CV.filter(t=>META[t.id]||t.day!=null).map(row),...O.map(row)];
 const F={ch:'',kat:'',st:'',ru:'',q:''},OPEN=new Set([0]);
 function pass(r){const s=stat(r);if(F.ch&&r.ch!==F.ch)return false;if(F.kat&&r.kat!==F.kat)return false;if(F.ru&&!String(r.ruas).startsWith(F.ru))return false;
  if(F.st&&(F.st==='selesai'?s.k!=='selesai':s.k!==F.st))return false;
- if(F.q){const q=F.q.toLowerCase();if(![r.id,r.u,r.x,r.first,r.kat,r.ruas].join(' ').toLowerCase().includes(q))return false}return true}
+ if(F.q){const q=F.q.toLowerCase();if(![r.id,r.u,r.x,r.first,r.kat,r.ruas,tkOf(r),...(r.disp||[]).map(d=>d.trp||'')].join(' ').toLowerCase().includes(q))return false}return true}
 const chIc=c=>`<span class="ad-ch"><i style="background:${CH[c][1]}">${CH[c][2]}</i>${c==='CC'?'Call':c==='APP'?'App':c}</span>`;
 function trow(r){const s=stat(r);return`<div class="ad-tr" data-id="${r.id}"><span class="tm">${esc(r.jam)}</span>${chIc(r.ch)}<span class="u"><b>${esc(r.u)}</b><span>${esc(r.hist||'')}</span></span><span class="x">${esc(r.x)}${r.note?`<em>${esc(r.note)}</em>`:''}</span><span class="kr"><span class="ap s">${esc(r.kat)}</span><span>${esc(r.ruas)}</span></span><span class="sc"><span class="ap ${s.c}">${s.lab}</span><em>${esc(s.sub)}</em></span>${waktu(r,s)}<span class="go">Detail ›</span></div>`}
 const HEAD='<div class="ad-tr h"><span>JAM</span><span>KANAL</span><span>PENGIRIM</span><span>ISI ADUAN</span><span>KATEGORI · RUAS</span><span>STATUS · PENANGANAN</span><span>WAKTU</span><span></span></div>';
@@ -99,6 +99,13 @@ const PER=6,PG={};let pgSig='';
 const pgr=(n,pg,per)=>{const P=Math.ceil(n/per);if(P<2)return'';const b=(p,l,on,dis)=>`<button type="button" class="${on?'on':''}" data-pg="${p}" ${dis?'disabled':''}>${l}</button>`;const A=[...new Set([0,P-1,pg-1,pg,pg+1].filter(x=>x>=0&&x<P))].sort((a,b)=>a-b);let h=b(pg-1,'‹',0,pg===0),last=-1;for(const p of A){if(p-last>1)h+='<i>…</i>';h+=b(p,p+1,p===pg);last=p}return`<div class="pgr">${h}${b(pg+1,'›',0,pg>=P-1)}<span>${pg*per+1}–${Math.min(n,(pg+1)*per)} dari ${n.toLocaleString('id-ID')}</span></div>`};
 function lembar(k,L){const P=Math.ceil(L.length/PER),p=Math.min(PG[k]||0,Math.max(0,P-1));PG[k]=p;return L.slice(p*PER,p*PER+PER).map(trow).join('')+(P>1?`<div data-pk="${k}">${pgr(L.length,p,PER)}</div>`:'')}
 let ORDERED=[];
+let REC=[];try{REC=JSON.parse(sessionStorage.getItem('ad-rec')||'[]')}catch(x){}
+function recAdd(id){REC=[id,...REC.filter(x=>x!==id)].slice(0,6);try{sessionStorage.setItem('ad-rec',JSON.stringify(REC))}catch(x){}}
+const STT=[['','Semua'],['belum','Belum ditangani'],['sedang','Sedang dibalas'],['disp','Di {{TKT}} / eskalasi'],['selesai','Selesai']];
+function topBar(rows){const n=k=>rows.filter(r=>{const s=stat(r);return !k||(k==='selesai'?s.k==='selesai':s.k===k)}).length;
+ const rc=REC.map(id=>rows.find(r=>r.id===id)).filter(Boolean);
+ return`<div class="ad-stt">${STT.map(([k,l])=>`<button type="button" data-stt="${k}" class="${F.st===k?'on':''}">${l} <i>${n(k)}</i></button>`).join('')}</div>
+ ${rc.length?`<div class="ad-rec"><b>Terakhir Anda buka</b>${rc.map(r=>{const s=stat(r);return`<button type="button" class="ad-rc" data-rc="${esc(r.id)}"><span>${esc(r.id)}</span><em>${esc(r.x.length>48?r.x.slice(0,46)+'…':r.x)}</em><i class="ap ${s.c}">${esc(s.lab)}</i></button>`}).join('')}</div>`:''}`}
 function list(){
  window.ADmini&&window.ADmini();
  const rows=all(),act=F.ch||F.kat||F.st||F.ru||F.q;ORDERED=[];if(JSON.stringify(F)!==pgSig){pgSig=JSON.stringify(F);for(const k in PG)delete PG[k]}
@@ -111,6 +118,9 @@ function list(){
   return`<div class="ad-dsep ${i?'':'now'}"><span>${d[1]}</span></div><div class="ad-day"><div class="ad-dh" data-day="${i}"><span class="dt">${d[0]}</span><span class="ap b">${R.length} aduan</span>${open?(top?`<span class="nt">Terbanyak: ${top}</span>`:''):`<span class="ad-hb r">⏳ Belum selesai<b>${op.length}</b></span><span class="ad-hb g">✅ Sudah selesai<b>${dn.length}</b></span>`}<span class="tg">${open?'▾ Tutup':'▸ Buka'}</span></div>
   ${open?`<div class="ad-grp ad-op"><div class="ad-gh"><b>⏳ Belum selesai</b>${cnt('belum')?`<span class="ap r">${cnt('belum')} belum ditangani</span>`:''}${cnt('sedang')?`<span class="ap y">${cnt('sedang')} sedang ditangani</span>`:''}${cnt('disp')?`<span class="ap p">${cnt('disp')} didisposisi / eskalasi</span>`:''}<span class="gc">${op.length} aduan · urut dari yang paling mendesak</span></div>${op.length?HEAD+lembar(i+':op',op):'<p class="ad-emp">Tidak ada aduan yang belum selesai.</p>'}</div>
   <div class="ad-grp ad-dn"><div class="ad-gh"><b>✅ Sudah selesai</b>${Object.entries(ctc).map(([k,n])=>`<span class="ap ${k==='tuntas'?'g':k==='lewat tiket'?'p':'s'}">${n} ${k}</span>`).join('')}<span class="gc">${dn.length} aduan</span></div>${dn.length?HEAD+lembar(i+':dn',dn):'<p class="ad-emp">Belum ada aduan yang selesai.</p>'}</div>`:''}</div>`}).join('')||'<p class="ad-emp">Tidak ada aduan yang cocok dengan filter.</p>';
+ $('#aDays').insertAdjacentHTML('afterbegin',topBar(rows));
+ $$('#aDays [data-stt]').forEach(b=>b.onclick=()=>{F.st=b.dataset.stt;const x=$('#aSt');if(x)x.value=F.st;list()});
+ $$('#aDays [data-rc]').forEach(b=>b.onclick=()=>openDet(b.dataset.rc,true));
  $$('#aDays .ad-dh').forEach(h=>h.onclick=()=>{const i=+h.dataset.day;OPEN.has(i)?OPEN.delete(i):OPEN.add(i);list()});
  $$('#aDays .ad-tr:not(.h)').forEach(e=>e.onclick=()=>openDet(e.dataset.id,true));
  $$('#aDays [data-pk]').forEach(w=>$$('[data-pg]',w).forEach(x=>x.onclick=()=>{PG[w.dataset.pk]=+x.dataset.pg;list();const g=$(`#aDays [data-pk="${w.dataset.pk}"]`);g&&g.closest('.ad-grp').scrollIntoView({behavior:'smooth',block:'nearest'})}));
@@ -225,7 +235,7 @@ function det(){
  $('#aDisp')?.addEventListener('click',()=>{const to=$('#aTo').value,sf=$('#aSf .on').textContent,bt=$('#aBt').value;
   if(r.disp.some(d=>d.to===to&&d.st!=='selesai'))return ICC.toast('Tiket {{TKT}} untuk '+esc(to)+' masih berjalan','o');
   const jm=/3 jam/.test(bt)?3:24*(parseInt(bt)||1);r.disp.push({to,st:'belum',batas:'batas '+bt,at:Date.now(),due:Date.now()+jm*3600e3,th:[]});const nd=r.disp[r.disp.length-1],no=trpOf(r,nd);nd.th.push({t:clock(),dr:'icc',x:'Aduan '+tkOf(r)+' diteruskan ke {{TKT}} · nomor tiket '+no+' · '+r.kat+' di '+r.ruas+'. Prioritas '+sf.toLowerCase()+', batas '+bt+'. Rujukan aduan '+tkOf(r)+'.'},{t:clock(),dr:'sis',x:'{{TKT}} meneruskan tiket '+no+' ke PIC '+unS(to)+' (simulasi)'});r.log.push({t:clock(),x:'Tiket {{TKT}} '+no+' dibuat · PIC '+to+' · '+sf.toLowerCase()+' · batas '+bt,k:'p'});
-  if(r.cv)r.cv.disp=r.disp;audit('Disposisi',r.id+' → '+to);const kb=$('#aKb')&&$('#aKb').checked;if(kb)notify(r,dispMsg(r,to),'Kabar disposisi');if(kb)sendKode(r,1);window.BEaksi&&BEaksi(r,'disposisi',{ke:to,sifat:sf,batas:bt,catatan:($('#aNt')||{}).value||'',kabari:!!kb,teks:kb?dispMsg(r,to):undefined});ICC.toast('Diteruskan ke {{TKT}} · tiket '+esc(trpOf(r,r.disp[r.disp.length-1]))+' · PIC '+esc(to)+(kb?' · pelapor sudah dikabari':''));window.CVrefresh&&window.CVrefresh();det()});
+  if(r.cv)r.cv.disp=r.disp;audit('Disposisi',r.id+' → '+to);const kb=$('#aKb')&&$('#aKb').checked;if(kb)notify(r,dispMsg(r,to),'Kabar disposisi');if(kb)sendKode(r,1);window.BEaksi&&BEaksi(r,'disposisi',{ke:to,sifat:sf,batas:bt,catatan:($('#aNt')||{}).value||'',kabari:!!kb,teks:kb?dispMsg(r,to):undefined});recAdd(r.id);ICC.toast('Diteruskan ke {{TKT}} · tiket '+esc(trpOf(r,r.disp[r.disp.length-1]))+' · PIC '+esc(to)+(kb?' · pelapor sudah dikabari':''));window.CVrefresh&&window.CVrefresh();det()});
  const kpv=()=>{const p=$('#aKbPv');if(p)p.textContent=$('#aKb').checked?'“'+dispMsg(r,$('#aTo').value)+'”':''};$('#aTo')?.addEventListener('change',kpv);$('#aKb')?.addEventListener('change',kpv);kpv();
  $$('[data-rp]').forEach(b=>b.onclick=()=>{repOpen=+b.dataset.rp;det()});
  $$('details[data-uk]').forEach(x=>x.addEventListener('toggle',()=>{x.open?OPENU.add(x.dataset.uk):OPENU.delete(x.dataset.uk)}));
@@ -241,7 +251,7 @@ $('#aRepC')?.addEventListener('click',()=>{repOpen=-1;det()});
   if(r.cv)r.cv.log=r.log;audit('Eskalasi',r.id+' → '+lv);ICC.toast('Aduan #'+esc(r.id)+' dieskalasi ke '+esc(lv),'b');window.CVrefresh&&window.CVrefresh();det()});
 }
 function showList(){curId=null;$('#adDet').hidden=true;$('#adList').hidden=false;list()}
-function openDet(id,push,replace){curId=id;if(push)history.pushState({ad:id},'');else if(replace)history.replaceState({ad:id},'');
+function openDet(id,push,replace){curId=id;recAdd(id);if(push)history.pushState({ad:id},'');else if(replace)history.replaceState({ad:id},'');
  $('#adList').hidden=true;$('#adDet').hidden=false;det();window.scrollTo(0,0)}
 let built=false;
 function bind(){built=true;bindF();$('#aRst')&&($('#aRst').onclick=()=>{if(confirm(window.ICChistoryMode&&window.ICChistoryMode()==='db'?'Hapus semua riwayat aduan, balasan dan disposisi untuk SEMUA petugas?':'Hapus semua riwayat aduan, balasan dan disposisi yang tersimpan di browser ini?'))window.ICChistoryReset&&window.ICChistoryReset()});$('#aBack').onclick=()=>window.ICCshow('dash');
@@ -299,7 +309,7 @@ const simTick=()=>{const now=Date.now();let ch=false;
   if(!d.lok&&d.ack&&now-d.at>SIM.lok){d.lok=clock();th('unit','Tim sudah tiba di lokasi dan sedang menangani. Laporan penyelesaian menyusul.');ch=true}
   if(!d.rem&&now-d.at>SIM.rem){d.rem=clock();th('sis','⏰ Pengingat otomatis: '+ADtenggat(d));lg('⏰ Pengingat otomatis dikirim ke '+by+' · '+ADtenggat(d),'p')}
   if(now-d.at>SIM.rep){const x=SIMREP[r.kat]||repDef(r),kd=fotoKind(r.kat),mt={lok:r.ruas,oleh:simPetugas(d),sn:String(Math.floor(Math.random()*9e5+1e5))};th('unit','📄 Laporan penyelesaian: '+x+' Foto bukti terlampir.',{ph:'bukti',w:clock(),...mt});d.st='selesai';d.rep=x;d.repAt=clock();d.sim=1;d.bukti=[{ph:'bukti',w:clock(),...mt}];
-   window.BEaksi&&BEaksi(r,'laporan_unit',{ke:d.to,laporan:x});lg('Laporan penyelesaian dari '+d.to+': '+x,'g');audit('Laporan unit',r.id+' ← '+d.to+' (simulasi)');
+   window.BEaksi&&BEaksi(r,'laporan_unit',{ke:d.to,laporan:x});lg('Laporan penyelesaian dari '+d.to+': '+x,'g');audit('Laporan unit',r.id+' ← '+d.to+' (simulasi)');recAdd(r.id);try{ICC.toast('✅ Tiket '+trpOf(r,d)+' selesai di {{TKT}} · '+r.id+' ada di "Terakhir Anda buka" (Manajemen Aduan)','g')}catch(x){}
    ICC.toast('📄 '+esc(by)+' mengirim laporan penyelesaian untuk '+esc(tkOf(r))+' · draf kabar penyelesaian siap','g')}
   if(ch&&r.cv){r.cv.disp=r.disp;r.cv.log=r.log}}));
  if(ch){window.CVrefresh&&window.CVrefresh();window.ADrefresh&&window.ADrefresh()}};
