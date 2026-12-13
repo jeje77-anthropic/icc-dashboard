@@ -21,7 +21,7 @@ const EV=[
  {id:'KR-02',t0:clk()-1500,judul:'Kecelakaan · Jakarta–Cikampek KM 47 arah Cikampek',ruas:'Jakarta–Cikampek',km:'KM 47',lajur:'Lajur 3–4 ditutup',verif:'Terverifikasi CCTV · Operator '+OPS+' · 14.05',
   sinyal:[['Laporan medsos','6 laporan dari 6 akun','y'],['Kata kunci','"tabrakan", "derek"','y'],['Sentimen negatif','naik 1,8×','y'],['Media online','belum ada','g'],['Korban','tidak ada (konfirmasi petugas)','g']],
   ai:1,lv:1,lvBy:'Supervisor CC (DEMO)',lvAt:clk()-1380,why:'Tanpa korban, belum diliput media, kenaikan mention di bawah 3×.',done:{hold:clk()-1020,int:clk()-900}}];
-let sel='KR-01';
+let sel=null;
 const cur=()=>EV.find(e=>e.id===sel);
 
 /* SOP per level: [kode, langkah, menit sejak T0, pelaksana, kanal/catatan] */
@@ -48,41 +48,53 @@ window.ICCV.kr=['#krv','penanganan-krisis','Penanganan Krisis','KRrender'];
 {const ad=$$('.nv').find(n=>n.textContent.includes('Manajemen Aduan'));if(ad&&!$('#krNav')){const n=document.createElement('div');n.className='nv';n.id='krNav';n.style.cursor='pointer';n.innerHTML='<span class="ic">⚑</span>Penanganan Krisis<span class="bd" id="krBd"></span>';n.onclick=()=>window.ICCshow('kr');ad.parentNode.insertBefore(n,ad)}}
 function badge(){const b=$('#krBd');if(b){const n=EV.filter(e=>!e.lv||!e.closed).length;b.textContent=n||'';b.style.display=n?'':'none'}}
 
-function render(){const e=cur(),l=e.lv||e.ai,L=LV[l],R=rek(e,l),now=clk(),el=now-e.t0;
- sec.innerHTML=`<div class="s-top"><span class="s-back" id="krBack">← Command Center</span><h1>Penanganan Krisis</h1><span class="s-demo">DEMO DATA</span></div>
- <div class="kr-g">
- <div class="s-c kr-list"><h3>Kejadian aktif</h3>${EV.map(x=>{const xl=x.lv||x.ai;return`<div class="kr-it ${x.id===sel?'on':''}" data-e="${x.id}"><div class="h"><span class="lv ${LV[xl].c}">${x.lv?LV[xl].n:'Usulan AI · '+LV[xl].n}</span><span>T+${Math.floor((now-x.t0)/60)} mnt</span></div><b>${esc(x.judul)}</b><p>${esc(x.verif)}</p></div>`}).join('')}
-  <div class="kr-lvdef"><h4>Kriteria level</h4>${[1,2,3].map(i=>`<div><span class="lv ${LV[i].c}">${LV[i].n}</span><p>${esc(LV[i].crit)}</p><small>${esc(LV[i].resp)} · ${esc(LV[i].who)}</small></div>`).join('')}</div></div>
- <div class="kr-main">
-  <div class="s-c"><div class="kr-hd"><div><h2>${esc(e.judul)}</h2><p>${esc(e.lajur)} · ${esc(e.verif)} · terdeteksi ${hm(e.t0)} (T+${Math.floor(el/60)} mnt)</p></div>
-   <div class="kr-lvbox ${L.c}"><small>${e.lv?'Level ditetapkan':'Usulan level oleh AI'}</small><b>${L.n}</b>${e.lv?`<span>${esc(e.lvBy)} · ${hm(e.lvAt)}</span>`:''}</div></div>
-   <div class="kr-sig">${e.sinyal.map(s=>`<div class="${s[2]}"><span>${esc(s[0])}</span><b>${esc(s[1])}</b></div>`).join('')}</div>
-   <p class="kr-why"><b>Alasan AI:</b> ${esc(e.why)}</p>
-   <div class="kr-set"><span>Tetapkan level (keputusan manusia · Supervisor/Pimpinan CC):</span>${[1,2,3].map(i=>`<button class="s-btn ${e.lv===i?'on':''} ${i===e.ai&&!e.lv?'y':''}" data-lv="${i}">${LV[i].n}${i===e.ai?' · usulan AI':''}</button>`).join('')}</div></div>
+let critOpen=false;
+function render(){const now=clk();
+ const top=`<div class="s-top"><span class="s-back" id="krBack">${sel?'← Kembali ke daftar kejadian':'← Command Center'}</span><h1>Penanganan Krisis</h1><span class="s-demo">DEMO DATA</span></div>`;
+ if(!sel||!cur()){sel=null;
+  sec.innerHTML=top+`<p class="kv-lead">Kejadian besar yang ramai dibicarakan. Satu kejadian = satu komando: level, SOP, dan satu info resmi untuk semua kanal.</p>
+  ${EV.map(x=>{const xl=x.lv||x.ai,n=window.ADevRows?ADevRows(x.id).length:0;return`<div class="kv-row" data-e="${x.id}"><div class="kv-t"><b>T+${Math.floor((now-x.t0)/60)}</b><span>menit</span></div>
+   <div class="kv-m"><b>${esc(x.judul)}</b><p>${esc(x.lajur)} · ${esc(x.verif)}</p><small>${n?n+' aduan tentang kejadian ini · ':''}${x.done.hold?'info resmi sudah terkirim':'info resmi belum terkirim'}</small></div>
+   <span class="lv ${LV[xl].c} kv-lv">${x.lv?LV[xl].n:'Usulan AI · '+LV[xl].n}</span><span class="kv-go">›</span></div>`}).join('')}`;
+  $('#krBack').onclick=()=>window.ICCshow('dash');$$('[data-e]',sec).forEach(x=>x.onclick=()=>{sel=x.dataset.e;render();window.scrollTo(0,0)});return}
+ const e=cur(),l=e.lv||e.ai,L=LV[l],R=rek(e,l),el=now-e.t0,AD=window.ADevRows?ADevRows(e.id):[];
+ const ST=[['Terdeteksi',1],['Level ditetapkan',!!e.lv],['Info resmi terkirim',!!e.done.hold],['Update berkala',!!(e.done.upd||e.done.upd2)],['Selesai',!!e.done.close]],cu=ST.findIndex(x=>!x[1]);
+ sec.innerHTML=top+`
+ <div class="s-c kv-hd"><div class="kv-hh"><span>Kejadian <b>${esc(e.id)}</b> · terdeteksi ${hm(e.t0)} (T+${Math.floor(el/60)} mnt)</span><span class="lv ${L.c} kv-lv">${e.lv?L.n:'Usulan AI · '+L.n}</span></div>
+  <h2>${esc(e.judul)}</h2>
+  <div class="kv-kv"><div><span>Kondisi lajur</span><b>${esc(e.lajur)}</b></div><div><span>Verifikasi</span><b>${esc(e.verif)}</b></div><div><span>Level</span><b>${e.lv?esc(L.n):'Belum ditetapkan'}</b><em>${e.lv?esc(e.lvBy)+' · '+hm(e.lvAt):'Usulan AI: '+esc(LV[e.ai].n)}</em></div></div>
+  <ol class="kv-st">${ST.map((x,i)=>`<li class="${x[1]?'ok':''} ${i===cu?'cur':''}"><i>${x[1]?'✓':i+1}</i><span>${x[0]}</span></li>`).join('')}</ol></div>
 
-  <div class="kr-2">
-  <div class="s-c"><h3>SOP ${esc(L.n)} <span class="kr-sub">${esc(L.who)}</span></h3>
-   ${SOP[l].map(s=>{const due=s[2]?e.t0+s[2]*60:null,ok=e.done[s[0]],late=due&&!ok&&now>due,left=due?due-now:null;
-    return`<div class="kr-step ${ok?'ok':late?'late':''}"><button class="ck" data-st="${s[0]}" ${e.lv?'':'disabled'} title="Tandai selesai">${ok?'✓':''}</button><div><b>${esc(s[1])}</b><span>${esc(s[3])} · ${esc(s[4])}</span></div>
-    <em>${ok?'selesai '+hm(ok):due?(late?'lewat '+Math.ceil(-left/60)+' mnt':'≤ '+hm(due)+' · sisa '+Math.max(0,Math.floor(left/60))+' mnt'):'setelah kejadian selesai'}</em></div>`}).join('')}
-   ${e.lv?'':'<p class="kr-note">SOP berjalan setelah level ditetapkan manusia. Sebelum itu AI hanya menyiapkan.</p>'}</div>
+ <div class="s-c kv-sec"><h3><i>1</i> Sinyal yang terbaca AI</h3>
+  <div class="kr-sig kv-sig">${e.sinyal.map(s=>`<div class="${s[2]}"><span>${esc(s[0])}</span><b>${esc(s[1])}</b></div>`).join('')}</div>
+  <p class="kv-why"><b>Alasan AI:</b> ${esc(e.why)}</p></div>
 
-  <div class="s-c"><h3>Rekomendasi AI <span class="kr-sub">disiapkan AI · dikirim setelah disetujui manusia</span></h3>
-   ${(()=>{const L=window.ADevRows?ADevRows(e.id):[];return L.length?`<div class="kr-r kr-ad"><h4>🔗 Aduan tentang kejadian ini · ${L.length}</h4>${L.map(o=>`<p data-adid="${o.id}"><b>${o.id}</b> ${o.x.length>60?o.x.slice(0,58)+'…':o.x} <span class="${o.evSent?'g':'r'}">${o.evSent?'sudah dapat info resmi':'belum dibalas'}</span></p>`).join('')}</div>`:''})()}
-   <div class="kr-r"><h4>⏱ Kecepatan</h4><p>Holding statement paling lambat <b>T+${R.dl} mnt (${hm(e.t0+R.dl*60)})</b> · ${e.done.hold?'<span class="g">sudah terkirim</span>':now>e.t0+R.dl*60?'<span class="r">terlambat '+Math.ceil((now-e.t0-R.dl*60)/60)+' mnt</span>':'<span class="y">sisa '+Math.floor((e.t0+R.dl*60-now)/60)+' mnt</span>'}</p></div>
-   <div class="kr-r"><h4>✎ Narasi (draf holding statement)</h4><div class="kr-dr">${esc(R.nar)}</div>
-    <div class="kr-kp"><div><small>Pesan kunci</small>${R.pesan.map(x=>`<span class="g">✓ ${esc(x)}</span>`).join('')}</div><div><small>Hindari</small>${R.hindari.map(x=>`<span class="r">✕ ${esc(x)}</span>`).join('')}</div></div></div>
-   <div class="kr-r"><h4>➤ Kanal & urutan</h4><table>${R.kanal.map(k=>`<tr><td><i class="${/tunda|hentikan/.test(k[1])?'r':'b'}">${esc(k[1])}</i></td><td><b>${esc(k[0])}</b></td><td>${esc(k[2])}</td></tr>`).join('')}</table></div>
-   <div class="kr-act"><button class="s-btn y" id="krSend" ${e.lv?'':'disabled'}>Kirim ke Review & Approval · jalur Krisis</button><button class="s-btn" id="krPb">Buka di Multichannel</button></div></div>
-  </div>
+ <div class="s-c kv-sec"><h3><i>2</i> Tetapkan level <small>keputusan manusia · Supervisor / Pimpinan CC</small></h3>
+  <div class="kv-lvb">${[1,2,3].map(i=>`<button class="s-btn ${e.lv===i?'y':''}" data-lv="${i}"><b>${LV[i].n}</b>${i===e.ai?'<small>usulan AI</small>':''}</button>`).join('')}</div>
+  <details class="kv-crit" ${critOpen?'open':''}><summary>Lihat kriteria tiap level</summary>${[1,2,3].map(i=>`<div><span class="lv ${LV[i].c}">${LV[i].n}</span><p>${esc(LV[i].crit)}</p><small>${esc(LV[i].resp)} · ${esc(LV[i].who)}</small></div>`).join('')}</details></div>
 
-  <div class="s-c"><h3>Layer komunikasi</h3><div class="kr-ly">
+ <div class="s-c kv-sec"><h3><i>3</i> Jalankan SOP ${esc(L.n)} <small>${esc(L.who)}</small></h3>
+  ${e.lv?'':'<p class="kv-note">SOP mulai berjalan setelah level ditetapkan di langkah 2.</p>'}
+  ${SOP[l].map(s=>{const due=s[2]?e.t0+s[2]*60:null,ok=e.done[s[0]],late=due&&!ok&&now>due,left=due?due-now:null;
+   return`<div class="kr-step kv-step ${ok?'ok':late?'late':''}"><button class="ck" data-st="${s[0]}" ${e.lv?'':'disabled'} title="Tandai selesai">${ok?'✓':''}</button><div><b>${esc(s[1])}</b><span>${esc(s[3])} · ${esc(s[4])}</span></div>
+   <em>${ok?'selesai '+hm(ok):due?(late?'lewat '+Math.ceil(-left/60)+' mnt':'paling lambat '+hm(due)+' · sisa '+Math.max(0,Math.floor(left/60))+' mnt'):'setelah kejadian selesai'}</em></div>`}).join('')}</div>
+
+ <div class="s-c kv-sec"><h3><i>4</i> Info resmi <small>disiapkan AI · dikirim setelah disetujui manusia</small></h3>
+  <p class="kv-dl">Paling lambat <b>${hm(e.t0+R.dl*60)}</b> (T+${R.dl} mnt) · ${e.done.hold?'<span class="g">sudah terkirim</span>':now>e.t0+R.dl*60?'<span class="r">terlambat '+Math.ceil((now-e.t0-R.dl*60)/60)+' mnt</span>':'<span class="y">sisa '+Math.floor((e.t0+R.dl*60-now)/60)+' mnt</span>'}</p>
+  <div class="kv-dr">${esc(R.nar)}</div>
+  <div class="kv-kp"><div><small>Pesan kunci</small>${R.pesan.map(x=>`<span class="g">✓ ${esc(x)}</span>`).join('')}</div><div><small>Hindari</small>${R.hindari.map(x=>`<span class="r">✕ ${esc(x)}</span>`).join('')}</div></div>
+  <h4 class="kv-h4">Kanal & urutan kirim</h4><table class="kv-tb">${R.kanal.map(k=>`<tr><td><i class="${/tunda|hentikan/.test(k[1])?'r':'b'}">${esc(k[1])}</i></td><td><b>${esc(k[0])}</b></td><td>${esc(k[2])}</td></tr>`).join('')}</table>
+  <div class="kv-act"><button class="s-btn y" id="krSend" ${e.lv?'':'disabled'}>Kirim ke Review & Approval</button><button class="s-btn" id="krPb">Buka di Multichannel</button>${e.lv?'':'<span class="kv-note">Tetapkan level dulu.</span>'}</div></div>
+
+ ${AD.length?`<div class="s-c kv-sec"><h3><i>5</i> Aduan tentang kejadian ini <small>${AD.length} aduan</small></h3>${AD.map(o=>`<div class="kv-ad" data-adid="${o.id}"><b>${o.id}</b><span>${esc(o.x)}</span><em class="${o.evSent?'g':'r'}">${o.evSent?'sudah dapat info resmi':'belum dibalas'}</em></div>`).join('')}</div>`:''}
+
+ <div class="s-c kv-sec"><h3><i>${AD.length?6:5}</i> Siapa yang dikabari</h3><div class="kr-ly">
    <div><h4>Internal</h4><ul><li>${l>=3?'Direksi & Corporate Secretary':'Pimpinan CC'}</li><li>Operator ${OPS} · pengelola ruas</li><li>PJR / kepolisian</li>${l>=2?'<li>Unit layanan (derek, ambulans, rescue)</li>':''}</ul></div>
    <div><h4>Media</h4><ul>${l>=2?`<li>Rilis singkat media online ≤ 60 mnt</li><li>Daftar media: portal berita, radio lalu lintas</li>${l>=3?'<li>Siaran pers & konferensi pers</li>':''}`:'<li>Tidak perlu rilis · pantau pemberitaan</li>'}</ul></div>
    <div><h4>Publik</h4><ul><li>Pelapor di medsos (balasan)</li><li>Pengguna di sekitar ruas (${APP}, VMS)</li>${l>=2?'<li>Seluruh pengikut kanal resmi</li>':''}${CC?'<li>Call center '+CC+' (skrip jawaban sama)</li>':''}</ul></div>
-  </div></div>
- </div></div>`;
- $('#krBack').onclick=()=>window.ICCshow('dash');
+  </div></div>`;
+ $('.kv-crit',sec).addEventListener('toggle',ev=>{critOpen=ev.target.open});
+ $('#krBack').onclick=()=>{sel=null;render()};
  $$('[data-adid]',sec).forEach(x=>x.onclick=()=>window.ADopen&&ADopen(x.dataset.adid));
  $$('[data-e]',sec).forEach(x=>x.onclick=()=>{sel=x.dataset.e;render()});
  $$('[data-lv]',sec).forEach(b=>b.onclick=()=>{const v=+b.dataset.lv;e.lv=v;e.lvBy='Supervisor CC (DEMO)';e.lvAt=clk();audit('Penetapan level krisis',e.id+' · '+LV[v].n+(v!==e.ai?' (berbeda dari usulan AI '+LV[e.ai].n+')':'')+' · '+e.lvBy);toast(LV[v].n+' ditetapkan. SOP berjalan.',v===3?'r':'y');render();badge()});
