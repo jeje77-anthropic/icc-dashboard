@@ -44,17 +44,17 @@ function render(){const A=window.PKUall?PKUall():[];if(!A.length){sec.innerHTML=
  <div class="pu-g">
  <div class="s-c pu-in"><div class="pu-ih"><b>Kotak masuk</b><span>${A.length} nota</span></div>
   <div class="pu-tabs">${TABS.map(([k,n])=>`<button type="button" data-t="${k}" class="${tab===k?'on':''}">${n} <i>${A.filter(x=>grp(x)===k).length}</i></button>`).join('')}</div>
-  ${L.length?L.map(x=>{const c=chip(x);return`<div class="pu-it ${x.id===sel?'on':''}" data-id="${esc(x.id)}"><div class="pu-im"><span>${esc(x.unitN||x.unit)} · ${esc(x.via||'Portal unit')}</span><em class="pu-c ${c[1]}">${c[0]}</em></div><b>${esc(x.pk)}</b><p>${esc(x.ruas)} arah ${esc(x.arah||'?')} · KM ${esc(x.km)}${x.mu?' · '+esc(fd(x.mu)):''}</p>${x.seen?'':'<i class="pu-new">Baru</i>'}</div>`}).join(''):'<p class="pu-e">Tidak ada nota di tab ini.</p>'}
+  ${L.length?L.map(x=>{const c=chip(x);return`<div class="pu-it ${x.id===sel?'on':''}" data-id="${esc(x.id)}"><div class="pu-im"><span>${esc(x.unitN||x.unit)} · ${esc(x.via||'{{WORK}}')}</span><em class="pu-c ${c[1]}">${c[0]}</em></div><b>${esc(x.pk)}</b><p>${esc(x.ruas)} arah ${esc(x.arah||'?')} · KM ${esc(x.km)}${x.mu?' · '+esc(fd(x.mu)):''}</p>${x.seen?'':'<i class="pu-new">Baru</i>'}</div>`}).join(''):'<p class="pu-e">Tidak ada nota di tab ini.</p>'}
  </div>
  <div class="pu-mid">
   <div class="s-c"><div class="pu-hh"><b>Kabar asli dari unit</b><span class="pu-c b">belum diubah</span></div>
-   <div class="pu-raw"><small>${esc(e.unitN||e.unit)} · ${esc(e.via||'Portal unit')}${e.nd?' · '+esc(e.nd):''}</small><p>“${esc(e.raw||((e.th||[])[0]||{}).x||'')}”</p></div></div>
+   <div class="pu-raw"><small>${esc(e.unitN||e.unit)} · ${esc(e.via||'{{WORK}}')}${e.nd?' · '+esc(e.nd):''}</small><p>“${esc(e.raw||((e.th||[])[0]||{}).x||'')}”</p></div></div>
   <div class="s-c"><div class="pu-hh"><b>Hasil baca AI · diperiksa per isian standar</b><span>${ok} dari 8 isian lengkap${g.cl?' · 1 bentrok':''}</span></div>
    <div class="pu-bar"><i style="width:${ok/8*100}%"></i></div>
    <div class="pu-std">${S.map(x=>`<div class="pu-sr ${x[1]}"><span>${x[0]}</span><span><b>${esc(x[2])}</b>${x[3]?`<em>${esc(x[3])}</em>`:''}</span><i>${{ok:'✓',w:'!',x:'✕',p:'⏳'}[x[1]]}</i></div>`).join('')}</div>
    ${C.length?`<div class="pu-cl ${e.clashOk?'ok':''}"><b>⇄ Cek data lain</b><p>${C.map(o=>`Berdekatan dengan <b>${esc(o.pk)}</b> KM ${esc(o.km)} arah ${esc(o.arah)}, ${esc(fd(o.mu))} (${esc(o.unitN||o.unit)}).`).join(' ')} Dua penutupan lajur berdekatan di jam yang sama.</p>${e.clashOk?'<span class="pu-c g">✓ sudah dikoordinasikan</span>':'<button type="button" class="s-btn sm" id="puClOk">Tandai sudah dikoordinasikan</button>'}</div>`:''}
   </div>
-  ${S.some(x=>['w','x'].includes(x[1]))||C.length&&!e.clashOk?`<div class="s-c pu-ask"><b>Pertanyaan balik ke unit · disusun AI, dikirim petugas</b><textarea id="puQ" rows="4">${esc(question(e,S,C))}</textarea><div class="pu-ab"><button type="button" class="s-btn pri" id="puQS" ${e.stt==='Menunggu jawaban unit'?'disabled':''}>${e.stt==='Menunggu jawaban unit'?'Menunggu jawaban unit…':'Kirim pertanyaan ke unit'}</button></div></div>`:''}
+  ${S.some(x=>['w','x'].includes(x[1]))||C.length&&!e.clashOk?`<div class="s-c pu-ask"><b>Pertanyaan balik ke unit lewat ${esc(e.via||'{{WORK}}')} · disusun AI, dikirim petugas</b><textarea id="puQ" rows="4">${esc(question(e,S,C))}</textarea><div class="pu-ab"><button type="button" class="s-btn pri" id="puQS" ${e.stt==='Menunggu jawaban unit'?'disabled':''}>${e.stt==='Menunggu jawaban unit'?'Menunggu jawaban unit…':'Kirim pertanyaan ke unit'}</button></div></div>`:''}
  </div>
  <div class="pu-r">
   <div class="s-c"><div class="pu-hh"><b>Catatan resmi (sumber)</b></div>
@@ -70,7 +70,7 @@ function render(){const A=window.PKUall?PKUall():[];if(!A.length){sec.innerHTML=
  $('#puBack').onclick=()=>window.ICCshow('cc');
  $$('[data-t]',sec).forEach(b=>b.onclick=()=>{tab=b.dataset.t;sel=null;render()});
  $$('.pu-it',sec).forEach(b=>b.onclick=()=>{sel=b.dataset.id;render()});
- const q=$('#puQS');q&&(q.onclick=()=>{PKUmsg(e.id,$('#puQ').value.trim(),fixOf(e));ICC.toast('↩ Pertanyaan dikirim ke '+(e.unitN||'unit'),'y');render()});
+ const q=$('#puQS');q&&(q.onclick=()=>{PKUmsg(e.id,$('#puQ').value.trim(),fixOf(e));ICC.toast('↩ Pertanyaan dikirim lewat '+(e.via||'{{WORK}}')+' ke '+(e.unitN||'unit'),'y');render()});
  const v=$('#puVer');v&&(v.onclick=()=>{PKUverify(e.id);render()});
  const c=$('#puClOk');c&&(c.onclick=()=>{PKUclashOk(e.id);render()});
  badge()}

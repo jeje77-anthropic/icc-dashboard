@@ -68,6 +68,7 @@ function render(){const e=cur(),l=e.lv||e.ai,L=LV[l],R=rek(e,l),now=clk(),el=now
    ${e.lv?'':'<p class="kr-note">SOP berjalan setelah level ditetapkan manusia. Sebelum itu AI hanya menyiapkan.</p>'}</div>
 
   <div class="s-c"><h3>Rekomendasi AI <span class="kr-sub">disiapkan AI · dikirim setelah disetujui manusia</span></h3>
+   ${(()=>{const L=window.ADevRows?ADevRows(e.id):[];return L.length?`<div class="kr-r kr-ad"><h4>🔗 Aduan tentang kejadian ini · ${L.length}</h4>${L.map(o=>`<p data-adid="${o.id}"><b>${o.id}</b> ${o.x.length>60?o.x.slice(0,58)+'…':o.x} <span class="${o.evSent?'g':'r'}">${o.evSent?'sudah dapat info resmi':'belum dibalas'}</span></p>`).join('')}</div>`:''})()}
    <div class="kr-r"><h4>⏱ Kecepatan</h4><p>Holding statement paling lambat <b>T+${R.dl} mnt (${hm(e.t0+R.dl*60)})</b> · ${e.done.hold?'<span class="g">sudah terkirim</span>':now>e.t0+R.dl*60?'<span class="r">terlambat '+Math.ceil((now-e.t0-R.dl*60)/60)+' mnt</span>':'<span class="y">sisa '+Math.floor((e.t0+R.dl*60-now)/60)+' mnt</span>'}</p></div>
    <div class="kr-r"><h4>✎ Narasi (draf holding statement)</h4><div class="kr-dr">${esc(R.nar)}</div>
     <div class="kr-kp"><div><small>Pesan kunci</small>${R.pesan.map(x=>`<span class="g">✓ ${esc(x)}</span>`).join('')}</div><div><small>Hindari</small>${R.hindari.map(x=>`<span class="r">✕ ${esc(x)}</span>`).join('')}</div></div></div>
@@ -82,6 +83,7 @@ function render(){const e=cur(),l=e.lv||e.ai,L=LV[l],R=rek(e,l),now=clk(),el=now
   </div></div>
  </div></div>`;
  $('#krBack').onclick=()=>window.ICCshow('dash');
+ $$('[data-adid]',sec).forEach(x=>x.onclick=()=>window.ADopen&&ADopen(x.dataset.adid));
  $$('[data-e]',sec).forEach(x=>x.onclick=()=>{sel=x.dataset.e;render()});
  $$('[data-lv]',sec).forEach(b=>b.onclick=()=>{const v=+b.dataset.lv;e.lv=v;e.lvBy='Supervisor CC (DEMO)';e.lvAt=clk();audit('Penetapan level krisis',e.id+' · '+LV[v].n+(v!==e.ai?' (berbeda dari usulan AI '+LV[e.ai].n+')':'')+' · '+e.lvBy);toast(LV[v].n+' ditetapkan. SOP berjalan.',v===3?'r':'y');render();badge()});
  $$('[data-st]',sec).forEach(b=>b.onclick=()=>{const k=b.dataset.st;if(e.done[k])delete e.done[k];else{e.done[k]=clk();audit('SOP krisis',e.id+' · '+k+' selesai')}render()});

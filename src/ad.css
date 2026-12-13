@@ -145,3 +145,39 @@ html.icc-light .ad-kdb{color:#8a5a00;background:#fff4d1}
 .ad-go-x{color:var(--muted);font-size:12.5px}
 .ad-go button{margin-left:auto;background:transparent;border:1px solid rgba(143,176,216,.4);color:inherit;border-radius:8px;padding:5px 10px;font:inherit;font-size:12.5px;cursor:pointer}
 html.icc-light .ad-go-n{color:#fff;background:#1f4fff}
+.ad-trp{font:600 11px/1 ui-monospace,monospace;padding:3px 6px;border-radius:5px;background:rgba(90,150,255,.15);color:#8fb8ff;margin:0 4px}
+[data-theme=light] .ad-trp{background:#e6efff;color:#1f4fa8}
+/* kartu tiket perbaikan: sederhana, huruf besar */
+.tk{border:1px solid #23466f;border-radius:12px;padding:14px 16px;margin:0 0 12px;background:rgba(10,30,60,.35)}
+.tk-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.tk-no{font:700 15px/1.2 ui-monospace,monospace;color:#8fb8ff}
+.tk-st{font-size:14px;font-weight:700;padding:4px 10px;border-radius:999px}
+.tk-st.g{background:rgba(34,197,94,.16);color:#5ee08f}.tk-st.p{background:rgba(255,201,40,.16);color:#ffc928}
+.tk-dl{margin-left:auto;font-size:14px}
+.tk-tl{list-style:none;margin:0;padding:0}
+.tk-tl li{display:flex;gap:12px;position:relative;padding:0 0 14px}
+.tk-tl li:not(:last-child)::before{content:'';position:absolute;left:13px;top:28px;bottom:2px;width:2px;background:#23466f}
+.tk-tl li.ok:not(:last-child)::before{background:#2fae67}
+.tk-tl i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:700;background:#16345a;color:#9fb3cf}
+.tk-tl li.ok i{background:#22a35a;color:#fff}.tk-tl li.cur i{background:#ffc928;color:#0b1d36}
+.tk-tl b{display:block;font-size:16px;line-height:1.3}
+.tk-tl span{font-size:14px;color:#9fb3cf}
+.tk-tl p{margin:4px 0 0;font-size:15px;line-height:1.45}
+.tk-tl li:not(.ok):not(.cur) b{color:#7f93b0;font-weight:600}
+.tk-bk{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin:4px 0 10px}
+.tk-bk figure{margin:0;width:170px}.tk-bk figcaption{font-size:13px;color:#9fb3cf}
+.tk-bk>div{display:flex;flex-direction:column;gap:8px}
+.tk-bk .s-btn{font-size:14px;padding:8px 14px}
+.tk-ok{margin:0;font-size:15px;color:#5ee08f}
+.tk .ad-uth summary{font-size:14px}
+[data-theme=light] .tk{background:#fff;border-color:#d6e0ee}
+[data-theme=light] .tk-no{color:#1f4fa8}[data-theme=light] .tk-tl i{background:#e8eef7;color:#56657d}
+[data-theme=light] .tk-tl li:not(:last-child)::before{background:#d6e0ee}[data-theme=light] .tk-tl span,[data-theme=light] .tk-bk figcaption{color:#56657d}
+/* aduan bagian dari kejadian */
+.ev-ban{border:1px solid #c98a12;background:rgba(255,201,40,.10);border-radius:12px;padding:12px 16px;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.ev-ban>div:first-child{display:flex;flex-direction:column;gap:2px;flex:1 1 320px}
+.ev-ban b{font-size:15px;color:#ffc928}.ev-ban span{font-size:16px;font-weight:700}.ev-ban em{font-style:normal;font-size:14px;color:#c9d6ea}
+.ev-bt{display:flex;gap:8px;flex-wrap:wrap}.ev-bt .s-btn{font-size:14px;padding:8px 14px}
+.ev-pv{flex-basis:100%;margin:0;font-size:14px;font-style:italic;color:#c9d6ea}
+[data-theme=light] .ev-ban{background:#fff7dc;border-color:#e3b23c}[data-theme=light] .ev-ban b{color:#8a6100}[data-theme=light] .ev-ban em,[data-theme=light] .ev-pv{color:#4a5870}
+.kr-ad p{margin:6px 0;font-size:13px;cursor:pointer}.kr-ad p:hover b{text-decoration:underline}.kr-ad .g{color:#5ee08f}.kr-ad .r{color:#ff8a95}

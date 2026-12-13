@@ -1034,6 +1034,42 @@ html.icc-light .ad-kdb{color:#8a5a00;background:#fff4d1}
 .ad-go-x{color:var(--muted);font-size:12.5px}
 .ad-go button{margin-left:auto;background:transparent;border:1px solid rgba(143,176,216,.4);color:inherit;border-radius:8px;padding:5px 10px;font:inherit;font-size:12.5px;cursor:pointer}
 html.icc-light .ad-go-n{color:#fff;background:#1f4fff}
+.ad-trp{font:600 11px/1 ui-monospace,monospace;padding:3px 6px;border-radius:5px;background:rgba(90,150,255,.15);color:#8fb8ff;margin:0 4px}
+[data-theme=light] .ad-trp{background:#e6efff;color:#1f4fa8}
+/* kartu tiket perbaikan: sederhana, huruf besar */
+.tk{border:1px solid #23466f;border-radius:12px;padding:14px 16px;margin:0 0 12px;background:rgba(10,30,60,.35)}
+.tk-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.tk-no{font:700 15px/1.2 ui-monospace,monospace;color:#8fb8ff}
+.tk-st{font-size:14px;font-weight:700;padding:4px 10px;border-radius:999px}
+.tk-st.g{background:rgba(34,197,94,.16);color:#5ee08f}.tk-st.p{background:rgba(255,201,40,.16);color:#ffc928}
+.tk-dl{margin-left:auto;font-size:14px}
+.tk-tl{list-style:none;margin:0;padding:0}
+.tk-tl li{display:flex;gap:12px;position:relative;padding:0 0 14px}
+.tk-tl li:not(:last-child)::before{content:'';position:absolute;left:13px;top:28px;bottom:2px;width:2px;background:#23466f}
+.tk-tl li.ok:not(:last-child)::before{background:#2fae67}
+.tk-tl i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:700;background:#16345a;color:#9fb3cf}
+.tk-tl li.ok i{background:#22a35a;color:#fff}.tk-tl li.cur i{background:#ffc928;color:#0b1d36}
+.tk-tl b{display:block;font-size:16px;line-height:1.3}
+.tk-tl span{font-size:14px;color:#9fb3cf}
+.tk-tl p{margin:4px 0 0;font-size:15px;line-height:1.45}
+.tk-tl li:not(.ok):not(.cur) b{color:#7f93b0;font-weight:600}
+.tk-bk{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin:4px 0 10px}
+.tk-bk figure{margin:0;width:170px}.tk-bk figcaption{font-size:13px;color:#9fb3cf}
+.tk-bk>div{display:flex;flex-direction:column;gap:8px}
+.tk-bk .s-btn{font-size:14px;padding:8px 14px}
+.tk-ok{margin:0;font-size:15px;color:#5ee08f}
+.tk .ad-uth summary{font-size:14px}
+[data-theme=light] .tk{background:#fff;border-color:#d6e0ee}
+[data-theme=light] .tk-no{color:#1f4fa8}[data-theme=light] .tk-tl i{background:#e8eef7;color:#56657d}
+[data-theme=light] .tk-tl li:not(:last-child)::before{background:#d6e0ee}[data-theme=light] .tk-tl span,[data-theme=light] .tk-bk figcaption{color:#56657d}
+/* aduan bagian dari kejadian */
+.ev-ban{border:1px solid #c98a12;background:rgba(255,201,40,.10);border-radius:12px;padding:12px 16px;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.ev-ban>div:first-child{display:flex;flex-direction:column;gap:2px;flex:1 1 320px}
+.ev-ban b{font-size:15px;color:#ffc928}.ev-ban span{font-size:16px;font-weight:700}.ev-ban em{font-style:normal;font-size:14px;color:#c9d6ea}
+.ev-bt{display:flex;gap:8px;flex-wrap:wrap}.ev-bt .s-btn{font-size:14px;padding:8px 14px}
+.ev-pv{flex-basis:100%;margin:0;font-size:14px;font-style:italic;color:#c9d6ea}
+[data-theme=light] .ev-ban{background:#fff7dc;border-color:#e3b23c}[data-theme=light] .ev-ban b{color:#8a6100}[data-theme=light] .ev-ban em,[data-theme=light] .ev-pv{color:#4a5870}
+.kr-ad p{margin:6px 0;font-size:13px;cursor:pointer}.kr-ad p:hover b{text-decoration:underline}.kr-ad .g{color:#5ee08f}.kr-ad .r{color:#ff8a95}
 /* ===== Review & Approval (satu antrean) ===== */
 .rv-sub{font-size:12.5px;color:var(--sm)}
 .rv-it{display:grid;grid-template-columns:120px minmax(0,1fr) 210px auto;gap:14px;align-items:center;padding:12px 4px;border-bottom:1px solid #16345a}
@@ -1641,75 +1677,6 @@ html.icc-light .side.sd .nv.on>.ic{color:#1d3fb8}
 @media (max-width:1600px){.top{gap:14px;padding:0 16px}.top .ttl span{display:none}.top .vsep{display:none}}
 @media (max-width:1500px){.top .sys{font-size:0;gap:0;padding:9px}.top .usr>div:not(.av){display:none}.top .usr>span{display:none}}
 @media (max-width:1400px){.top .askai{font-size:0;padding:8px 10px}.top .askai::before{content:"✦ AI";font-size:13px}}
-/* pilihan peran di halaman masuk */
-.lg-role{margin:4px 0 14px;text-align:left}
-.lg-rl{font-size:12.5px;font-weight:600;color:#3c4d68;margin-bottom:6px}
-.lg-rt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.lg-rt button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:1.5px solid #d5deea;background:#fff;border-radius:10px;padding:10px 12px;cursor:pointer;font:inherit;color:#10223f;text-align:left}
-.lg-rt button b{font-size:13.5px}.lg-rt button span{font-size:11.5px;color:#5a6b85}
-.lg-rt button.on{border-color:#1f4fff;background:#eef3ff;box-shadow:0 0 0 3px rgba(31,79,255,.12)}
-#lgUnit{width:100%;margin-top:8px;padding:10px 12px;border:1px solid #cfd8e6;border-radius:9px;font:inherit;font-size:13.5px;background:#fff;color:#10223f}
-
-/* mode anak usaha: hanya portal unit */
-.unit-mode .side .nv:not(#unNav),.unit-mode .side .sd-h:not(.un-h),.unit-mode .side .sgrp,.unit-mode .side .foot{display:none!important}
-.unit-mode .top .askai,.unit-mode .top .bell,.unit-mode .top .sys{display:none!important}
-.un-out{background:transparent;border:1px solid rgba(143,176,216,.45);color:inherit;border-radius:9px;padding:7px 14px;font:inherit;font-size:13px;cursor:pointer;margin-left:6px}
-html.icc-light .un-out{border-color:#cfd8e6;color:#10223f}
-
-.unv .s-top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.unv .s-top h1{font-size:24px;margin:0}
-.un-who{margin-left:auto;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:rgba(246,194,28,.14);color:#ffd451;border:1px solid rgba(246,194,28,.35)}
-html.icc-light .un-who{background:#eef3ff;color:#1d3fb8;border-color:#c9d6ff}
-.un-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:14px;align-items:start}
-.un-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:8px}
-.un-tabs button{background:transparent;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:8px 12px 10px;font:inherit;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer}
-.un-tabs button.on{color:#ffd451;border-bottom-color:#f6c21c}
-html.icc-light .un-tabs button.on{color:#1d3fb8;border-bottom-color:#1f4fff}
-.un-tabs i{font-style:normal;font-size:11px;background:rgba(143,176,216,.18);border-radius:999px;padding:1px 7px;margin-left:4px}
-.un-it{padding:12px;border:1px solid var(--line);border-radius:10px;margin-top:8px;cursor:pointer}
-.un-it:hover{border-color:rgba(246,194,28,.55)}
-.un-it.on{border-color:#f6c21c;background:rgba(246,194,28,.06)}
-html.icc-light .un-it.on{border-color:#1f4fff;background:#f3f6ff}
-.un-ih{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.un-it p{margin:6px 0;font-size:13.5px;line-height:1.45}
-.un-im{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}
-.un-im em,.un-dh em{font-style:normal;color:#ffd451;font-weight:600}
-html.icc-light .un-im em,html.icc-light .un-dh em{color:#8a5a00}
-.un-e{color:var(--muted);font-size:13px;padding:18px 4px}
-.un-dh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
-.un-dh b{font-size:17px}
-.un-q{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px}
-.un-q span{font-size:11.5px;color:var(--muted)}.un-q p{margin:4px 0;font-size:14px;line-height:1.5}.un-q small{color:var(--muted)}
-.un-d h4{font-size:13px;margin:4px 0 8px}
-.un-th{display:flex;flex-direction:column;gap:8px;max-height:320px;overflow:auto;margin-bottom:12px}
-.un-m{max-width:88%;border-radius:10px;padding:8px 11px;font-size:13px;line-height:1.45;border:1px solid var(--line)}
-.un-m span{display:block;font-size:11px;color:var(--muted);margin-bottom:2px}
-.un-m p{margin:0}
-.un-m.unit{align-self:flex-end;background:rgba(246,194,28,.10);border-color:rgba(246,194,28,.35)}
-.un-m.sis{align-self:center;max-width:100%;font-size:12px;background:transparent;border-style:dashed}
-html.icc-light .un-m.unit{background:#eef3ff;border-color:#c9d6ff}
-.un-f{margin-top:6px;font-size:12px;font-weight:600}
-.un-a{display:flex;gap:8px;margin-bottom:8px}
-.un-a input,.un-rep textarea{flex:1;width:100%;background:transparent;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font:inherit;font-size:13px;color:inherit}
-.un-rep{border-top:1px solid var(--line);padding-top:10px;margin-top:4px;display:flex;flex-direction:column;gap:8px}
-.un-rep label{font-size:12.5px;font-weight:600}
-.un-rep .un-ph{font-weight:500;display:flex;gap:6px;align-items:center}
-.un-ok{color:#5fe3b0;font-size:13.5px;font-weight:600}
-html.icc-light .un-ok{color:#16794a}
-.s-btn.pri{background:#f6c21c;color:#0b2244;border-color:#f6c21c;font-weight:700}
-html.icc-light .s-btn.pri{background:#1f4fff;color:#fff;border-color:#1f4fff}
-.unv .s-btn{border:1px solid var(--line);background:rgba(255,255,255,.05);color:inherit;border-radius:9px;padding:9px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
-html.icc-light .unv .s-btn{background:#fff}
-#lgv .lg-hide{display:none!important}
-
-/* tab Info pekerjaan */
-.un-new{width:100%;margin:4px 0 10px}
-.un-hint{font-size:12.5px;opacity:.8;margin:4px 0 12px;line-height:1.5}
-.pk-f{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-bottom:14px}
-.pk-f label{display:flex;flex-direction:column;gap:4px;font-size:11.5px;opacity:.95}
-.pk-f label.w2{grid-column:1/-1}
-.pk-f input,.pk-f select,.pk-f textarea{font:inherit;font-size:13px;padding:8px 10px;border-radius:8px;border:1px solid rgba(143,179,232,.3);background:rgba(8,29,64,.5);color:inherit}
-.pk-ln{display:flex;align-items:center;gap:8px;font-size:12.5px}.pk-ln select{flex:1}
 /* Pekerjaan Unit */
 .pu-g{display:grid;grid-template-columns:330px minmax(0,1fr) 380px;gap:16px;align-items:start}
 .pu-ih{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.pu-ih b{font-size:15px}.pu-ih span{font-size:12px;opacity:.7}
@@ -3848,15 +3815,15 @@ const puUnit=(re,fb)=>{let L=[];try{['Japek · KM 47','Cipularang · KM 88','JOR
 const unN=u=>String(u).replace(/^(Anak usaha|Pengelola ruas|Regional|Kantor pusat) · /,'');
 const pkSeed=()=>{const U1=puUnit(/^Anak usaha · .*(Maintenance|Pemeliharaan)/,'Anak usaha · Pemeliharaan Jalan'),U2=puUnit(/^Pengelola ruas · /,'Anak usaha · Pemeliharaan Jalan');const d1=at(1,22),d1e=at(2,5),d4=at(4,23),d4e=at(5,4),d6=at(6,21),d6e=at(7,4);
  return[
- {id:'PU-DEMO-1',cat:'pres',st:'Rencana',ruas:'Jakarta–Cikampek',km:'39',arah:'Cikampek',nl:'',cl:'1',mu:loc(d1),se:'',pk:'Pemeliharaan sambungan siar muai',es:'',sa:'',src:5,unit:U1,unitN:unN(U1),nd:'',via:'WhatsApp',raw:'Selamat pagi, info besok malam ada pemeliharaan sambungan siar muai di Japek arah Cikampek sekitar KM 39, tutup 1 lajur ya, mulai jam 10 malam sampai subuh. Terima kasih.',stt:'Menunggu pemeriksaan Pusat',seen:0,tm:45},
- {id:'PU-DEMO-2',cat:'pres',st:'Rencana',ruas:'Jakarta–Cikampek',km:'41+000 s.d. 41+100',arah:'Cikampek',nl:'4',cl:'1',mu:loc(at(1,23)),se:loc(at(2,3)),pk:'Penambalan lubang lajur 1',es:'',sa:'',src:5,unit:U1,unitN:unN(U1),nd:'ND-0412/PML/XII/2026',via:'Portal unit',raw:'Nota dinas ND-0412/PML/XII/2026: penambalan lubang lajur 1 KM 41+000 s.d. 41+100 arah Cikampek, mulai 23.00 sampai 03.00.',stt:'Menunggu pemeriksaan Pusat',seen:0,tm:420},
- {id:'PU-DEMO-3',cat:'pres',st:'Rencana',ruas:'Cipularang',km:'91+200 s.d. 91+350',arah:'Bandung',nl:'3',cl:'1',mu:loc(d6),se:loc(d6e),pk:'Perbaikan expansion joint',es:'+5–10 mnt pukul 21.00–23.00',sa:'Kurangi kecepatan · Ikuti rambu & arahan petugas',src:6,unit:U1,unitN:unN(U1),nd:'ND-0388/RUAS/XII/2026',via:'Email',raw:'Dengan hormat, kami sampaikan rencana perbaikan expansion joint Cipularang KM 91+200 s.d. 91+350 arah Bandung, lajur 1 dari 3 ditutup.',stt:'Diverifikasi '+OPS,seen:1,tm:1300}
+ {id:'PU-DEMO-1',cat:'pres',st:'Rencana',ruas:'Jakarta–Cikampek',km:'39',arah:'Cikampek',nl:'',cl:'1',mu:loc(d1),se:'',pk:'Pemeliharaan sambungan siar muai',es:'',sa:'',src:5,unit:U1,unitN:unN(U1),nd:'',via:'JIMMS',raw:'Selamat pagi, info besok malam ada pemeliharaan sambungan siar muai di Japek arah Cikampek sekitar KM 39, tutup 1 lajur ya, mulai jam 10 malam sampai subuh. Terima kasih.',stt:'Menunggu pemeriksaan Pusat',seen:0,tm:45},
+ {id:'PU-DEMO-2',cat:'pres',st:'Rencana',ruas:'Jakarta–Cikampek',km:'41+000 s.d. 41+100',arah:'Cikampek',nl:'4',cl:'1',mu:loc(at(1,23)),se:loc(at(2,3)),pk:'Penambalan lubang lajur 1',es:'',sa:'',src:5,unit:U1,unitN:unN(U1),nd:'ND-0412/PML/XII/2026',via:'JIMMS',raw:'Nota dinas ND-0412/PML/XII/2026: penambalan lubang lajur 1 KM 41+000 s.d. 41+100 arah Cikampek, mulai 23.00 sampai 03.00.',stt:'Menunggu pemeriksaan Pusat',seen:0,tm:420},
+ {id:'PU-DEMO-3',cat:'pres',st:'Rencana',ruas:'Cipularang',km:'91+200 s.d. 91+350',arah:'Bandung',nl:'3',cl:'1',mu:loc(d6),se:loc(d6e),pk:'Perbaikan expansion joint',es:'+5–10 mnt pukul 21.00–23.00',sa:'Kurangi kecepatan · Ikuti rambu & arahan petugas',src:6,unit:U1,unitN:unN(U1),nd:'ND-0388/RUAS/XII/2026',via:'TROOPS',raw:'Dengan hormat, kami sampaikan rencana perbaikan expansion joint Cipularang KM 91+200 s.d. 91+350 arah Bandung, lajur 1 dari 3 ditutup.',stt:'Diverifikasi '+OPS,seen:1,tm:1300}
  ].map(o=>Object.assign(o,{up:upNow(),t0:ago(o.tm),t1:ago(o.tm),ver:1,th:[{t:'',dr:'unit',x:o.raw}]}))};
 pkSeed().forEach(o=>{if(!E.find(e=>e.id===o.id))E.push(o)});
 /* data preservasi lama: asalnya nota anak usaha, masuk lewat Pekerjaan Unit */
-[['JPK-1209','ND-0371/PML/XII/2026','Email','Dengan hormat, kami sampaikan rencana rekonstruksi perkerasan Jakarta–Cikampek KM 39+000 arah Cikampek, lajur 2 dari 4 ditutup, mulai besok pukul 22.00 sampai lusa pukul 05.00 WIB.','Diverifikasi '+OPS,6],
- ['JGR-1211','ND-0379/RUAS/XII/2026','Portal unit','Rencana preservasi Jakarta–Tangerang KM 26+500 s.d. 26+400 arah Jakarta, lajur 2 dari 3 ditutup. Jadwal terlampir.','Diverifikasi '+OPS,6],
- ['JPK-1210','ND-0384/PML/XII/2026','WhatsApp','Info, minggu ini ada overlay di Japek KM 52+905 arah Jakarta. Jadwal menyusul ya.','Menunggu pemeriksaan Pusat',1]
+[['JPK-1209','ND-0371/PML/XII/2026','JIMMS','Dengan hormat, kami sampaikan rencana rekonstruksi perkerasan Jakarta–Cikampek KM 39+000 arah Cikampek, lajur 2 dari 4 ditutup, mulai besok pukul 22.00 sampai lusa pukul 05.00 WIB.','Diverifikasi '+OPS,6],
+ ['JGR-1211','ND-0379/RUAS/XII/2026','TROOPS','Rencana preservasi Jakarta–Tangerang KM 26+500 s.d. 26+400 arah Jakarta, lajur 2 dari 3 ditutup. Jadwal terlampir.','Diverifikasi '+OPS,6],
+ ['JPK-1210','ND-0384/PML/XII/2026','JIMMS','Info, minggu ini ada overlay di Japek KM 52+905 arah Jakarta. Jadwal menyusul ya.','Menunggu pemeriksaan Pusat',1]
 ].forEach(([id,nd,via,raw,stt,src])=>{const e=E.find(x=>x.id===id);if(e&&!e.unit){const u=puUnit(/^Anak usaha · .*(Maintenance|Pemeliharaan)/,'Anak usaha · Pemeliharaan Jalan');Object.assign(e,{unit:u,unitN:unN(u),nd,via,raw,stt,src,seen:1,tm:e.tm||1200})}});
 pkuLoad();
 setTimeout(()=>{if(typeof JMDISP!=='function')return;const U1=puUnit(/^Anak usaha · .*(Maintenance|Pemeliharaan)/,''),U2=puUnit(/^Pengelola ruas · /,'');
@@ -4450,7 +4417,7 @@ const LEVELS=['Pimpinan CC','Corporate Secretary','Direksi'];
 const META={'MS-0412':['Transaksi / saldo','Japek · KM 47',0,6],'MS-0415':['Info lalu lintas','Japek · KM 48–55',0,7],'MS-0409':['Antrean gerbang','Japek · GT Cikarang',0,8,1],'MS-0420':['Fasilitas rest area','Japek · KM 57 A',0],'MS-0421':['Tarif / kebijakan','Semua ruas',0],'MS-0398':['Info lalu lintas','Japek',1,12],'MS-0390':['Kerusakan jalan / klaim','Jagorawi · KM 23',0,9],'MS-0380':['Fasilitas rest area','Japek · KM 62',1,6]};
 const CV=window.CVdata||[];
 CV.forEach(t=>{const m=META[t.id];if(!m)return;t.kat=t.kat||m[0];t.ruas=t.ruas||m[1];t.day=m[2];t.resp=m[3];t.over=m[4];
- if(t.id==='MS-0390'){t.disp=[{to:'Unit Hukum & Klaim',st:'belum',late:'lewat 3 jam'},{to:'Anak usaha · Pemeliharaan Jalan',st:'selesai'}];t.log=[{t:'10.31',x:'Pindah ke DM · tiket AD-2270 dibuat',k:'y'},{t:'10.40',x:'Didisposisi ke Unit Hukum & Klaim dan Anak usaha · Pemeliharaan Jalan · batas tanggapan 1×24 jam',k:'p'},{t:'13.20',x:'Anak usaha · Pemeliharaan Jalan: lubang KM 23 sudah ditambal ✓',k:'g'}]}
+ if(t.id==='MS-0390'){t.disp=[{to:'Unit Hukum & Klaim',st:'belum',late:'lewat 3 jam'},{to:'Anak usaha · Pemeliharaan Jalan',st:'selesai'}];t.log=[{t:'10.31',x:'Pindah ke DM · tiket AD-2270 dibuat',k:'y'},{t:'10.40',x:'Diteruskan ke TROOPS · PIC Unit Hukum & Klaim dan Anak usaha · Pemeliharaan Jalan · batas tanggapan 1×24 jam',k:'p'},{t:'13.20',x:'Anak usaha · Pemeliharaan Jalan: lubang KM 23 sudah ditambal ✓',k:'g'}]}
  if(t.id==='MS-0409'){t.escTo='Pimpinan CC';t.log=[{t:'14.31',x:'Dieskalasi ke Pimpinan CC oleh Dimas',k:'p'}]}
  if(t.id==='MS-0380')t.closeType='tuntas';});
 /* aduan from other channels (handled at their own desk) */
@@ -4474,18 +4441,22 @@ const O=[
  {id:'AD-5104',ch:'CC',u:'Penelepon (demo)',anon:1,x:'CCTV di KM 21 JORR arah Pondok Indah mati, di aplikasi gambarnya hitam sejak pagi.',kat:'Perangkat CCTV / ITS',ruas:'JORR · KM 21',day:0,jam:'14.20',st:'belum',resp:0,by:'—',log:[]},
  {id:'AD-5103',ch:'X',u:'@putri_demo',x:'Petugas MCS di Cawang–Tomang–Pluit kurang ramah waktu saya minta bantuan ban pecah.',kat:'Layanan petugas',ruas:'Cawang–Tomang–Pluit · KM 8',day:0,jam:'14.15',st:'belum',resp:0,by:'—',log:[]},
  {id:'AD-5102',ch:'WA',u:'+62 8xx-xxxx-5530',anon:1,x:'Lampu PJU KM 12 Kunciran–Cengkareng mati, rawan malam hari.',kat:'Penerangan jalan',ruas:'Kunciran–Cengkareng · KM 12',day:0,jam:'14.11',st:'belum',resp:0,by:'—',log:[]},
- {id:'AD-5101',ch:'WA',u:'+62 8xx-xxxx-1182',anon:1,x:'Toilet rest area KM 57 arah Jakarta airnya mati.',kat:'Fasilitas rest area',ruas:'Japek · KM 57 B',day:0,jam:'14.02',st:'sedang',resp:6,by:'Agen WA · Rudi',disp:[{to:'Anak usaha · Pengelola Rest Area',st:'belum',late:'lewat 1 jam'}],log:[{t:'14.08',x:'Dibalas Agen WA · Rudi → Sedang ditangani',k:'y'},{t:'14.10',x:'Didisposisi ke Anak usaha · Pengelola Rest Area · batas 3 jam',k:'p'}]},
+ {id:'AD-5113',ch:'X',u:'@rina_demo',x:'Macet parah Japek KM 47 arah Cikampek, ada tabrakan ya? Sampai jam berapa?',kat:'Info lalu lintas',ruas:'Japek · KM 47',day:0,jam:'14.12',st:'belum',ev:'KR-02',disp:[],log:[]},
+ {id:'AD-5112',ch:'IG',u:'@andre.demo',x:'Lajur kanan KM 47 ditutup, ada apa min?',kat:'Info lalu lintas',ruas:'Japek · KM 47',day:0,jam:'14.15',st:'belum',ev:'KR-02',disp:[],log:[]},
+ {id:'AD-5111',ch:'WA',u:'+62 8xx-xxxx-7734',anon:1,x:'Saya tertahan di KM 46 arah Cikampek, ada pengalihan?',kat:'Info lalu lintas',ruas:'Japek · KM 46',day:0,jam:'14.18',st:'belum',ev:'KR-02',disp:[],log:[]},
+ {id:'AD-5110',ch:'X',u:'@fajar_demo',x:'Derek sudah otw belum ke KM 47? Antrean panjang.',kat:'Layanan derek',ruas:'Japek · KM 47',day:0,jam:'14.21',st:'belum',ev:'KR-02',disp:[],log:[]},
+ {id:'AD-5101',ch:'WA',u:'+62 8xx-xxxx-1182',anon:1,x:'Toilet rest area KM 57 arah Jakarta airnya mati.',kat:'Fasilitas rest area',ruas:'Japek · KM 57 B',day:0,jam:'14.02',st:'sedang',resp:6,by:'Agen WA · Rudi',disp:[{to:'Anak usaha · Pengelola Rest Area',st:'belum',late:'lewat 1 jam'}],log:[{t:'14.08',x:'Dibalas Agen WA · Rudi → Sedang ditangani',k:'y'},{t:'14.10',x:'Diteruskan ke TROOPS · PIC Anak usaha · Pengelola Rest Area · batas 3 jam',k:'p'}]},
  {id:'AD-5099',ch:'APP',u:'Pengguna aplikasi (demo)',x:'Riwayat perjalanan tidak muncul setelah update aplikasi.',kat:'Aplikasi',ruas:'—',day:0,jam:'12.05',st:'sedang',resp:15,by:'Tim Aplikasi',log:[{t:'12.20',x:'Dibalas Tim Aplikasi → Sedang ditangani',k:'y'}]},
- {id:'AD-5098',ch:'CC',u:'Penelepon (demo)',anon:1,x:'Kartu tol tidak terbaca di gerbang, saldo masih ada.',kat:'Transaksi / saldo',ruas:'Japek · GT Cikarang Utama',day:0,jam:'11.20',st:'selesai',ct:'tiket',resp:4,by:'Call center · Wati',log:[{t:'11.24',x:'Diterima Call center · Wati → Sedang ditangani',k:'y'},{t:'11.40',x:'Didisposisi ke Unit Layanan Transaksi',k:'p'},{t:'13.05',x:'Unit Layanan Transaksi: saldo dikembalikan ✓',k:'g'},{t:'13.10',x:'Ditandai selesai · lewat tiket',k:'g'}]},
+ {id:'AD-5098',ch:'CC',u:'Penelepon (demo)',anon:1,x:'Kartu tol tidak terbaca di gerbang, saldo masih ada.',kat:'Transaksi / saldo',ruas:'Japek · GT Cikarang Utama',day:0,jam:'11.20',st:'selesai',ct:'tiket',resp:4,by:'Call center · Wati',log:[{t:'11.24',x:'Diterima Call center · Wati → Sedang ditangani',k:'y'},{t:'11.40',x:'Diteruskan ke TROOPS · PIC Unit Layanan Transaksi',k:'p'},{t:'13.05',x:'Unit Layanan Transaksi: saldo dikembalikan ✓',k:'g'},{t:'13.10',x:'Ditandai selesai · lewat tiket',k:'g'}]},
  {id:'AD-5097',ch:'TT',u:'@roadtrip_demo',x:'Video antrean panjang di GT Cikampek Utama pagi tadi.',kat:'Antrean gerbang',ruas:'Japek · GT Cikampek Utama',day:0,jam:'09.15',st:'selesai',ct:'tuntas',resp:11,by:'Sari',log:[{t:'09.26',x:'Dibalas Sari → Sedang ditangani',k:'y'},{t:'10.02',x:'Ditandai selesai · tuntas',k:'g'}]},
- {id:'AD-5084',ch:'WA',u:'+62 8xx-xxxx-4410',anon:1,x:'Lampu penerangan jalan mati di KM 30 arah Bogor.',kat:'Penerangan jalan',ruas:'Jagorawi · KM 30',day:1,jam:'20.10',st:'selesai',ct:'tiket',resp:7,by:'Agen WA · Rudi',log:[{t:'20.17',x:'Dibalas Agen WA · Rudi',k:'y'},{t:'20.20',x:'Didisposisi ke Anak usaha · Pemeliharaan Jalan',k:'p'},{t:'23.40',x:'Ditandai selesai · lewat tiket',k:'g'}]},
- {id:'AD-5079',ch:'CC',u:'Penelepon (demo)',anon:1,x:'Kaca mobil retak kena batu dari truk di KM 92.',kat:'Kerusakan jalan / klaim',ruas:'Cipularang · KM 92',day:1,jam:'15.40',st:'selesai',ct:'tiket',resp:5,by:'Call center · Wati',log:[{t:'15.45',x:'Diterima Call center · Wati',k:'y'},{t:'16.00',x:'Didisposisi ke Unit Hukum & Klaim',k:'p'},{t:'18.30',x:'Ditandai selesai · lewat tiket',k:'g'}]},
+ {id:'AD-5084',ch:'WA',u:'+62 8xx-xxxx-4410',anon:1,x:'Lampu penerangan jalan mati di KM 30 arah Bogor.',kat:'Penerangan jalan',ruas:'Jagorawi · KM 30',day:1,jam:'20.10',st:'selesai',ct:'tiket',resp:7,by:'Agen WA · Rudi',log:[{t:'20.17',x:'Dibalas Agen WA · Rudi',k:'y'},{t:'20.20',x:'Diteruskan ke TROOPS · PIC Anak usaha · Pemeliharaan Jalan',k:'p'},{t:'23.40',x:'Ditandai selesai · lewat tiket',k:'g'}]},
+ {id:'AD-5079',ch:'CC',u:'Penelepon (demo)',anon:1,x:'Kaca mobil retak kena batu dari truk di KM 92.',kat:'Kerusakan jalan / klaim',ruas:'Cipularang · KM 92',day:1,jam:'15.40',st:'selesai',ct:'tiket',resp:5,by:'Call center · Wati',log:[{t:'15.45',x:'Diterima Call center · Wati',k:'y'},{t:'16.00',x:'Diteruskan ke TROOPS · PIC Unit Hukum & Klaim',k:'p'},{t:'18.30',x:'Ditandai selesai · lewat tiket',k:'g'}]},
  {id:'AD-5076',ch:'IG',u:'@lina_demo',x:'Rest area KM 88 kotor, tempat sampah penuh.',kat:'Fasilitas rest area',ruas:'Cipularang · KM 88',day:1,jam:'10.12',st:'selesai',ct:'tuntas',resp:9,by:'Sari',log:[{t:'10.21',x:'Dibalas Sari',k:'y'},{t:'12.00',x:'Ditandai selesai · tuntas',k:'g'}]},
  {id:'AD-5061',ch:'X',u:'@arief_demo',x:'Info buka tutup jalur di Puncak hari ini?',kat:'Info lalu lintas',ruas:'Jagorawi · Ciawi',day:2,jam:'07.40',st:'selesai',ct:'tuntas',resp:5,by:'Dimas',log:[{t:'07.45',x:'Dibalas Dimas',k:'y'},{t:'08.30',x:'Ditandai selesai · tuntas',k:'g'}]},
- {id:'AD-5058',ch:'FB',u:'Yuni (demo)',x:'Mesin top up di rest area KM 19 rusak.',kat:'Transaksi / saldo',ruas:'Japek · KM 19',day:2,jam:'13.15',st:'selesai',ct:'tiket',resp:10,by:'Dimas',log:[{t:'13.25',x:'Dibalas Dimas',k:'y'},{t:'13.30',x:'Didisposisi ke Unit Layanan Transaksi',k:'p'},{t:'17.10',x:'Ditandai selesai · lewat tiket',k:'g'}]},
+ {id:'AD-5058',ch:'FB',u:'Yuni (demo)',x:'Mesin top up di rest area KM 19 rusak.',kat:'Transaksi / saldo',ruas:'Japek · KM 19',day:2,jam:'13.15',st:'selesai',ct:'tiket',resp:10,by:'Dimas',log:[{t:'13.25',x:'Dibalas Dimas',k:'y'},{t:'13.30',x:'Diteruskan ke TROOPS · PIC Unit Layanan Transaksi',k:'p'},{t:'17.10',x:'Ditandai selesai · lewat tiket',k:'g'}]},
  {id:'AD-5052',ch:'IG',u:'@bagus_demo',x:'Promo apa ini min? (tautan mencurigakan)',kat:'Lainnya',ruas:'—',day:2,jam:'18.02',st:'selesai',ct:'skip',resp:3,by:'Sari',log:[{t:'18.05',x:'Ditandai selesai · tidak perlu (spam)',k:'g'}]},
  {id:'AD-5040',ch:'X',u:'@wira_demo',x:'Contraflow arah Bandung jam berapa?',kat:'Info lalu lintas',ruas:'Cipularang',day:3,jam:'09.10',st:'selesai',ct:'tuntas',resp:6,by:'Sari',log:[{t:'09.16',x:'Dibalas Sari',k:'y'},{t:'10.00',x:'Ditandai selesai · tuntas',k:'g'}]},
- {id:'AD-5037',ch:'WA',u:'+62 8xx-xxxx-0927',anon:1,x:'Derek lama datang di KM 70.',kat:'Layanan derek',ruas:'Cipularang · KM 70',day:3,jam:'16.25',st:'selesai',ct:'tiket',resp:4,by:'Agen WA · Rudi',log:[{t:'16.29',x:'Dibalas Agen WA · Rudi',k:'y'},{t:'16.35',x:'Didisposisi ke Anak usaha · Layanan Derek & Ambulans',k:'p'},{t:'18.00',x:'Ditandai selesai · lewat tiket',k:'g'}]}];
+ {id:'AD-5037',ch:'WA',u:'+62 8xx-xxxx-0927',anon:1,x:'Derek lama datang di KM 70.',kat:'Layanan derek',ruas:'Cipularang · KM 70',day:3,jam:'16.25',st:'selesai',ct:'tiket',resp:4,by:'Agen WA · Rudi',log:[{t:'16.29',x:'Dibalas Agen WA · Rudi',k:'y'},{t:'16.35',x:'Diteruskan ke TROOPS · PIC Anak usaha · Layanan Derek & Ambulans',k:'p'},{t:'18.00',x:'Ditandai selesai · lewat tiket',k:'g'}]}];
 const hm=s=>{const m=String(s||'').match(/(\d{1,2})\.(\d{2})/);return m?+m[1]*60+ +m[2]:0};
 const tm=s=>String(s||'').replace(/^Kemarin\s*/,'');
 /* one row shape for both sources */
@@ -4498,7 +4469,7 @@ function row(src){
 function stat(r){
  if(r.stRaw==='selesai')return{g:'dn',k:'selesai',lab:'Selesai',c:'g',sub:CT[r.ct]||'tuntas'};
  if(r.escTo)return{g:'op',k:'disp',lab:'Dieskalasi',c:'p',sub:'ke '+r.escTo};
- if(r.disp.some(d=>d.st!=='selesai'))return{g:'op',k:'disp',lab:'Didisposisi',c:'p',sub:r.disp.filter(d=>d.st!=='selesai').map(d=>d.to.replace('Anak usaha · ','Anak usaha · ')).join(', ')};
+ if(r.disp.some(d=>d.st!=='selesai'))return{g:'op',k:'disp',lab:'Tiket TROOPS',c:'p',sub:r.disp.filter(d=>d.st!=='selesai').map(d=>d.to.replace('Anak usaha · ','Anak usaha · ')).join(', ')};
  if(r.disp.length&&r.disp.every(d=>d.st==='selesai'))return{g:'op',k:'sedang',lab:'Unit sudah melapor',c:'y',sub:'tinggal kabari pelapor lalu tutup tiket'};
  if(r.stRaw==='belum')return{g:'op',k:'belum',lab:'Belum ditangani',c:'r',sub:'belum ada petugas'};
  return{g:'op',k:'sedang',lab:'Sedang ditangani',c:'y',sub:(r.by||'')+(r.cv?.st==='lanjut'?' · ada lanjutan':r.cv?.st==='tunggu'?' · menunggu pengguna':r.cv?.st==='dm'?' · di DM':'')};
@@ -4562,6 +4533,16 @@ function timeline(r){const s=stat(r),L=[];
 const unS=s=>String(s||'').replace(/^(Anak usaha|Regional|Pengelola ruas|Kantor pusat) · /,'');
 const tkOf=r=>{if(r.cv&&!r.cv.tick)r.cv.tick='AD-'+String(Date.now()).slice(-6);return (r.cv&&r.cv.tick)||r.tick||r.id};
 const gr=r=>r.cv?['Halo Kak','Kakak','di sini']:['Selamat siang Bapak/Ibu','Bapak/Ibu','lewat '+CH[r.ch][0]];
+const trpOf=(r,d)=>d.trp||(d.trp='TRP-'+String(r.id).replace(/\D/g,'').slice(-4)+'-'+((r.disp||[]).indexOf(d)+1));
+const APPN='Travoy';
+function tkCard(r,d,j,done){const ok=d.st==='selesai',t0=(d.th&&d.th[0]&&d.th[0].t)||r.jam||'';
+ const S=[['Diteruskan ke TROOPS',t0,1,''],['Diterima PIC '+unS(d.to)+(d.ptg?' · '+d.ptg:''),d.ack||'',!!(d.ack||ok),''],['Perbaikan selesai',d.repAt||'',ok,d.rep?'📄 '+d.rep:''],['Pelanggan dikabari lewat '+(r.ch==='APP'?APPN:CH[r.ch][0]+' & '+APPN),r.kabAt||(done?'✓':''),!!(done||r.kabAt),'']];
+ const cur=S.findIndex(x=>!x[2]);
+ return`<div class="tk"><div class="tk-top"><span class="tk-no">TROOPS · ${esc(trpOf(r,d))}</span><span class="tk-st ${ok?'g':'p'}">${ok?'Selesai':'Sedang dikerjakan'}</span>${!ok&&!done?`<span class="tk-dl" style="color:${d.late?'#ff8a95':'inherit'}">${esc(window.ADtenggat?ADtenggat(d):(d.late||d.batas||''))}</span>`:''}</div>
+ <ol class="tk-tl">${S.map((x,i)=>`<li class="${x[2]?'ok':''} ${i===cur?'cur':''}"><i>${x[2]?'✓':i+1}</i><div><b>${esc(x[0])}</b>${x[1]&&x[1]!=='✓'?`<span>${esc(x[1])}</span>`:''}${x[3]?`<p>${esc(x[3])}</p>`:''}</div></li>`).join('')}</ol>
+ ${d.bukti&&d.bukti.length?`<div class="tk-bk">${d.bukti.map((f,q)=>`<figure data-fj="${j}" data-fq="${q}">${fotoSVG(f)}<figcaption>Foto dari TROOPS</figcaption></figure>`).join('')}<div>${d.bkOk?`<p class="tk-ok">✓ Foto diterima petugas CC ${esc(d.bkOk)}</p>`:done?'':`<button class="s-btn y" data-bkok="${j}">✓ Terima foto</button><button class="s-btn" data-bkno="${j}">✕ Minta foto ulang</button>`}</div></div>`:''}
+ ${d.th&&d.th.length?`<details class="ad-uth"><summary>Catatan dari TROOPS · ${d.th.length}</summary>${d.th.map(m=>`<div class="ad-um ${m.dr}"><b>${m.dr==='icc'?'Corporate Communication':m.dr==='unit'?esc(unS(d.to))+(d.ptg?' · '+esc(d.ptg):''):'TROOPS'}</b><span>${esc(m.t)}</span><p>${esc(m.x)}</p></div>`).join('')}</details>`:''}
+ ${!ok&&!done?(repOpen===j?`<div class="ad-repf"><label>Status dari TROOPS<textarea id="aRepX" rows="2">${esc(repDef(r))}</textarea></label><label>Foto (opsional)<input type="file" id="aRepF" accept="image/*"></label><div class="ad-bt"><button class="s-btn sm y" id="aRepS" data-j="${j}">Simpan</button><button class="s-btn sm" id="aRepC">Batal</button></div></div>`:`<button class="s-btn sm ad-repb" data-rp="${j}">Catat status manual</button>`):''}</div>`}
 const dispMsg=(r,to)=>{const g=gr(r);return`${g[0]}, aduan ${g[1]} sudah kami catat dengan nomor ${tkOf(r)} dan kami teruskan ke ${unS(to)} untuk ditangani. Kami kabari lagi ${g[2]} setelah ada hasil penanganan 🙏`};
 const repDef=r=>`Penanganan aduan ${r.kat} di ${r.ruas} sudah selesai dilakukan petugas di lapangan.`;
 const closeMsg=r=>{const d=r.disp.filter(x=>x.st==='selesai');const g=gr(r);return`${g[0]}, update aduan nomor ${tkOf(r)}: ${d.map(x=>unS(x.to)).join(' dan ')||'petugas kami'} sudah menyelesaikan penanganan. ${d.map(x=>x.rep).filter(Boolean).join(' ')} Terima kasih sudah melapor, semoga perjalanan ${g[1]} lancar 🙏`.split(/ +/).join(' ')};
@@ -4571,9 +4552,17 @@ const kdOf=r=>{if(r.kodeLacak)return r.kodeLacak;if(r.cv){if(!r.cv.kode)r.cv.kod
 window.ADkode=kdOf;window.ADkodeBaru=kdNew;
 const kdMsg=r=>`Kode lacak aduan ${tkOf(r)}: ${kdOf(r)}. Cek status aduan di halaman Lacak Aduan dengan nomor tiket dan kode ini. Kode ini rahasia, jangan dibagikan.`;
 const sendKode=(r,quiet)=>{if(r.kdSent)return false;const x=kdMsg(r);if(r.cv&&window.CVdm)window.CVdm(r.id,x,'Kode lacak');else r.log.push({t:clock(),x:'Kode lacak dikirim ke pelapor lewat '+(CH[r.ch]||['kanal'])[0]+' pesan pribadi (simulasi): “'+x+'”',k:'y'});r.kdSent=clock();if(r.cv)r.cv.kdSent=r.kdSent;if(r.o)r.o.kdSent=r.kdSent;audit('Kode lacak',r.id+' → pelapor (DM)');if(!quiet)ICC.toast('Kode lacak terkirim ke pelapor lewat DM');return true};
+const evOf=r=>{const id=r.o&&r.o.ev;return id&&window.KR?KR.EV.find(e=>e.id===id):null};
+const evRows=e=>O.filter(o=>o.ev===e.id);
+const evMsg=e=>`Info resmi: ${e.judul}. ${e.lajur}. Petugas sudah di lokasi dan penanganan sedang berjalan. Pembaruan kami sampaikan di ${APPN} dan X.`;
+function evBan(r){const e=evOf(r);if(!e)return'';const rs=evRows(e),left=rs.filter(o=>!o.evSent).length;
+ return`<div class="ev-ban"><div><b>🔗 Bagian dari kejadian</b><span>${esc(e.judul)}</span><em>${rs.length} aduan tentang kejadian ini · ${left?left+' belum dapat info resmi':'semua sudah dapat info resmi'}</em></div>
+ <div class="ev-bt">${left?`<button class="s-btn y" id="evSend">Kirim info resmi ke ${left} pelapor</button>`:''}<button class="s-btn" id="evGo">Buka Penanganan Krisis</button></div>
+ <p class="ev-pv">“${esc(evMsg(e))}”</p></div>`}
+window.ADevRows=id=>O.filter(o=>o.ev===id);
 const notify=(r,x,what)=>{if(r.cv)return window.CVnotify&&window.CVnotify(r.id,x,what);r.log.push({t:clock(),x:what+' dikirim ke pelapor lewat '+CH[r.ch][0]+' (simulasi): “'+x+'”',k:'y'});return true};
 function steps(r){const s=stat(r),rep=r.cv?r.cv.msgs.some(m=>m.w==='us'):r.stRaw!=='belum',dsp=r.disp.length>0,unit=dsp&&r.disp.every(d=>d.st==='selesai'),done=s.g==='dn';
- const S=[['Diterima',1],['Ditanggapi',rep||done],['Didisposisi',dsp],['Koordinasi unit',dsp&&r.disp.every(d=>d.ack||d.st==='selesai')],['Laporan unit',unit],['Selesai',done]];const cur=S.findIndex(x=>!x[1]);
+ const S=[['Diterima',1],['Ditanggapi',rep||done],['Tiket TROOPS',dsp],['Diterima PIC',dsp&&r.disp.every(d=>d.ack||d.st==='selesai')],['Selesai di TROOPS',unit],['Selesai',done]];const cur=S.findIndex(x=>!x[1]);
  return`<div class="ad-stp">${S.map((x,i)=>`<div class="${x[1]?'ok':''} ${i===cur?'cur':''}"><i>${x[1]?'✓':i+1}</i><span>${x[0]}</span></div>`).join('')}</div>`}
 let repOpen=-1;
 const uDone=r=>r.disp.length>0&&r.disp.every(d=>d.st==='selesai');
@@ -4585,7 +4574,7 @@ function det(){
  el.innerHTML=`<div class="ad-dtop"><span class="ad-bk" id="aDBack">← Kembali ke laporan</span><span class="ad-cr">Manajemen Aduan Publik › ${DAYS[r.day][0]} › ${done?'Sudah selesai':'Belum selesai'}</span><span class="s-demo">DEMO DATA</span>
  <span class="ad-nv"><span data-n="-1" class="${i>0?'':'off'}">‹ Aduan sebelumnya</span><span>${i+1} dari ${pos.length}</span><span data-n="1" class="${i<pos.length-1?'':'off'}">Aduan berikutnya ›</span></span></div>
  <div class="ad-dg"><div class="s-c">
-  <div class="ad-hd"><b>Kasus #${esc(r.id)}</b>${chIc(r.ch)}<span class="ap ${s.c}">${s.lab}</span><span class="ap s">Tiket ${esc(tkOf(r))}</span><span class="ap s ad-kd" title="Kode lacak untuk pelapor (rahasia, dikirim lewat DM)">Kode lacak <b>${esc(kdOf(r))}</b></span>${(r.kdSent||(r.cv&&r.cv.kdSent))?`<span class="ap g">✓ Kode terkirim via DM ${esc(r.kdSent||r.cv.kdSent)}</span>`:`<button type="button" class="ad-kdb" id="aKd">🔒 Kirim kode lacak via DM</button>`}</div>
+  ${evBan(r)}<div class="ad-hd"><b>Kasus #${esc(r.id)}</b>${chIc(r.ch)}<span class="ap ${s.c}">${s.lab}</span><span class="ap s">Tiket ${esc(tkOf(r))}</span><span class="ap s ad-kd" title="Kode lacak untuk pelapor (rahasia, dikirim lewat DM)">Kode lacak <b>${esc(kdOf(r))}</b></span>${(r.kdSent||(r.cv&&r.cv.kdSent))?`<span class="ap g">✓ Kode terkirim via DM ${esc(r.kdSent||r.cv.kdSent)}</span>`:`<button type="button" class="ad-kdb" id="aKd">🔒 Kirim kode lacak via DM</button>`}</div>
   ${steps(r)}${rateCard(r)}
   <div class="ad-meta"><div><small>Pengirim</small><b>${esc(r.u)}</b></div><div><small>Kategori</small><b>${esc(r.kat)}</b></div><div><small>Ruas</small><b>${esc(r.ruas)}</b></div><div><small>Petugas</small><b>${esc(r.by||'Belum ada')}</b></div></div>
   <div class="ad-qt">“${esc(r.first)}”${r.x!==r.first?`<br><span style="color:#9fb3cf;font-size:12px">Terbaru: “${esc(r.x)}”</span>`:''}</div>
@@ -4599,14 +4588,14 @@ function det(){
   ${!r.cv&&!done&&uDone(r)?`<div class="ad-rp"><label>Kabar penyelesaian untuk pelapor lewat ${esc(CH[r.ch][0])}<textarea id="aClX" rows="3">${esc(closeMsg(r))}</textarea></label><div class="ad-rpb"><small></small><button class="s-btn sm y" id="aClS">Kirim kabar penyelesaian & tutup tiket</button></div></div>`:''}
   <div class="ad-bt">${r.cv?'<button class="s-btn sm" id="aToCv">💬 Buka di Percakapan Medsos ↗</button><button class="s-btn sm" id="aToPb">📢 Buat info publik</button>':`<span class="ad-why">Ditangani lewat ${CH[r.ch][0]}.</span><button class="s-btn sm" id="aToPb">📢 Buat info publik</button>`}${!done&&r.disp.some(d=>d.st!=='selesai')?'<button class="s-btn sm" id="aRem">🔔 Ingatkan unit</button>':''}</div>
  </div><div>
-  <div class="ad-box"><h4>↳ Disposisi ke unit / anak usaha</h4>
-   ${r.disp.length?`<div class="ad-dl">${r.disp.map((d,j)=>`<div><span class="ap ${d.st==='selesai'?'g':'p'}">${d.st==='selesai'?'Laporan masuk':'Menunggu'}</span>${esc(d.to)}<em style="color:${d.late?'#ff8a95':'#9fb3cf'}">${esc(d.st==='selesai'?(d.repAt?'laporan '+d.repAt:''):(window.ADtenggat?ADtenggat(d):(d.late||d.batas||'')))}</em>${d.rep?`<p class="ad-rep">📄 ${esc(d.rep)}</p>`:''}${d.bukti&&d.bukti.length?`<div class="ad-bk">${d.bukti.map((f,q)=>`<figure data-fj="${j}" data-fq="${q}">${fotoSVG(f)}<figcaption>Bukti penyelesaian</figcaption></figure>`).join('')}<p class="ad-vf">✓ Diambil dari kamera aplikasi (bukan galeri) · ✓ Waktu & lokasi tercap otomatis · ✓ Foto unik, tidak dipakai di tiket lain${d.bkOk?'<b> · Diterima petugas CC '+esc(d.bkOk)+'</b>':''}</p>${d.bkOk||done?'':`<button class="s-btn sm" data-bkok="${j}">✓ Terima bukti</button><button class="s-btn sm" data-bkno="${j}">✕ Tolak bukti · minta foto ulang</button>`}</div>`:''}${d.th&&d.th.length?`<details class="ad-uth"${d.st==='selesai'?'':' open'}><summary>💬 Riwayat dengan ${esc(unS(d.to))} · ${d.th.length} catatan</summary>${d.th.map(m=>`<div class="ad-um ${m.dr}"><b>${m.dr==='icc'?'Corporate Communication':m.dr==='unit'?esc(unS(d.to))+(d.ptg?' · '+esc(d.ptg):''):'Sistem'}</b><span>${esc(m.t)}</span><p>${esc(m.x)}</p>${m.f?`<span class="ad-att">📎 BUKTI PENYELESAIAN.JPG <small>· lihat di bagian Bukti penyelesaian di atas</small></span>`:''}</div>`).join('')}</details>`:''}${d.st!=='selesai'&&!done?(repOpen===j?`<div class="ad-repf"><label>Laporan penyelesaian dari unit<textarea id="aRepX" rows="2">${esc(repDef(r))}</textarea></label><label>Foto bukti dari unit (opsional)<input type="file" id="aRepF" accept="image/*"></label><div class="ad-bt"><button class="s-btn sm y" id="aRepS" data-j="${j}">Simpan laporan unit</button><button class="s-btn sm" id="aRepC">Batal</button></div></div>`:`<button class="s-btn sm ad-repb" data-rp="${j}">📄 Catat laporan penyelesaian unit</button>`):''}</div>`).join('')}</div>`:''}
-   ${done?'<p class="ad-why" style="margin-top:6px">Aduan sudah selesai. Disposisi baru tidak diperlukan.</p>':`<div class="ad-ff" style="margin-top:${r.disp.length?10:0}px"><label>Tujuan<select id="aTo">${optHtml}</select></label><label>Sifat<span class="ad-seg" id="aSf"><em>Biasa</em><em class="on">Segera</em><em>Sangat segera</em></span></label>
-   <label>Batas tanggapan<select id="aBt"><option>3 jam</option><option selected>1 × 24 jam</option><option>2 × 24 jam</option><option>3 × 24 jam</option></select></label><label>Tembusan<select id="aTb"><option>—</option><option selected>Pimpinan CC</option><option>Corporate Secretary</option></select></label></div>
-   <label class="ad-full">Catatan untuk unit<textarea id="aNt">Mohon ditindaklanjuti: ${esc(r.kat.toLowerCase())} di ${esc(r.ruas)}. Kronologi${r.tick?' dan tiket':''} terlampir.</textarea></label>
+  <div class="ad-box"><h4>↳ Perbaikan lewat TROOPS</h4>
+   ${r.disp.map((d,j)=>tkCard(r,d,j,done)).join('')}
+   ${done?'<p class="ad-why" style="margin-top:6px">Aduan sudah selesai. Tiket baru tidak diperlukan.</p>':`<div class="ad-ff" style="margin-top:${r.disp.length?10:0}px"><label>PIC / unit (saran AI)<select id="aTo">${optHtml}</select></label><label>Prioritas<span class="ad-seg" id="aSf"><em>Biasa</em><em class="on">Segera</em><em>Sangat segera</em></span></label>
+   <label style="display:none">Batas tanggapan<select id="aBt"><option>3 jam</option><option selected>1 × 24 jam</option><option>2 × 24 jam</option><option>3 × 24 jam</option></select></label><label style="display:none">Tembusan<select id="aTb"><option>—</option><option selected>Pimpinan CC</option><option>Corporate Secretary</option></select></label></div>
+   <label class="ad-full">Isi tiket (disiapkan AI, diperiksa petugas)<textarea id="aNt">Mohon ditindaklanjuti: ${esc(r.kat.toLowerCase())} di ${esc(r.ruas)}. Kronologi${r.tick?' dan tiket':''} terlampir.</textarea></label>
    <div class="ad-ai">✦ Saran AI: kategori <b>${esc(r.kat)}</b> di <b>${esc(String(r.ruas).split(' · ')[0])}</b> biasanya ditangani <b>${esc(sugg)}</b>.${JD&&JD.why?` Jenis masalah: ${esc(JD.why)}.`:''}${JD&&JD.office?` Kantor ruas: ${esc(JD.office)}.`:''}</div>
-   <label class="ad-ck"><input type="checkbox" id="aKb" checked> Kabari pelapor otomatis lewat ${esc(CH[r.ch][0])} bahwa aduannya sudah didisposisi</label><div class="ad-pv" id="aKbPv"></div>
-   <div class="ad-bt"><button class="s-btn sm y" id="aDisp">Kirim disposisi</button><p class="ad-why">Simulasi: unit membalas ±8 detik, pengingat otomatis ±20 detik, laporan penyelesaian ±35 detik setelah disposisi.</p></div>`}</div>
+   <label class="ad-ck"><input type="checkbox" id="aKb" checked> Kabari pelapor otomatis lewat ${esc(CH[r.ch][0])} bahwa aduannya sudah diteruskan ke tim perbaikan</label><div class="ad-pv" id="aKbPv"></div>
+   <div class="ad-bt"><button class="s-btn sm y" id="aDisp">Teruskan ke TROOPS</button><p class="ad-why">Simulasi: TROOPS mengirim nomor tiket, lalu status perbaikan ±8 dan ±35 detik.</p></div>`}</div>
   <div class="ad-box es"><h4>⚑ Eskalasi ke pimpinan</h4>
    ${r.escTo?`<p class="ad-why" style="color:#cfc4ff;margin-bottom:8px">Sudah dieskalasi ke <b>${esc(r.escTo)}</b>. Menunggu keputusan.</p>`:''}
    ${done?'<p class="ad-why">Aduan sudah selesai.</p>':`<div class="ad-lv" id="aLv">${LEVELS.map((l,j)=>`<span class="${(r.escTo?l===r.escTo:j===0)?'on':''}">${l}</span>`).join('')}</div>
@@ -4628,11 +4617,13 @@ function det(){
  $$('#aSf em').forEach(e=>e.onclick=()=>$$('#aSf em').forEach(x=>x.classList.toggle('on',x===e)));
  $$('#aLv span').forEach(e=>e.onclick=()=>$$('#aLv span').forEach(x=>x.classList.toggle('on',x===e)));
  $('#aDisp')?.addEventListener('click',()=>{const to=$('#aTo').value,sf=$('#aSf .on').textContent,bt=$('#aBt').value;
-  if(r.disp.some(d=>d.to===to&&d.st!=='selesai'))return ICC.toast('Aduan ini sudah didisposisi ke '+esc(to),'o');
-  const jm=/3 jam/.test(bt)?3:24*(parseInt(bt)||1);r.disp.push({to,st:'belum',batas:'batas '+bt,at:Date.now(),due:Date.now()+jm*3600e3,th:[{t:clock(),dr:'icc',x:'Disposisi tiket '+tkOf(r)+' · '+r.kat+' di '+r.ruas+'. Sifat '+sf.toLowerCase()+', batas '+bt+'. Mohon laporan penyelesaian beserta foto bukti.'},{t:clock(),dr:'sis',x:'🔔 Notifikasi terkirim ke petugas unit lewat WA & email (simulasi)'}]});r.log.push({t:clock(),x:'Didisposisi ke '+to+' · '+sf.toLowerCase()+' · batas '+bt,k:'p'});r.log.push({t:clock(),x:'🔔 Pemberitahuan disposisi terkirim ke '+unS(to)+' (WA & email petugas unit · simulasi). Pengingat otomatis terjadwal saat sisa waktu 25% dan saat tenggat lewat.',k:'b'});
-  if(r.cv)r.cv.disp=r.disp;audit('Disposisi',r.id+' → '+to);const kb=$('#aKb')&&$('#aKb').checked;if(kb)notify(r,dispMsg(r,to),'Kabar disposisi');if(kb)sendKode(r,1);window.BEaksi&&BEaksi(r,'disposisi',{ke:to,sifat:sf,batas:bt,catatan:($('#aNt')||{}).value||'',kabari:!!kb,teks:kb?dispMsg(r,to):undefined});ICC.toast('Disposisi terkirim ke '+esc(to)+(kb?' · pelapor sudah dikabari':''));window.CVrefresh&&window.CVrefresh();det()});
+  if(r.disp.some(d=>d.to===to&&d.st!=='selesai'))return ICC.toast('Tiket TROOPS untuk '+esc(to)+' masih berjalan','o');
+  const jm=/3 jam/.test(bt)?3:24*(parseInt(bt)||1);r.disp.push({to,st:'belum',batas:'batas '+bt,at:Date.now(),due:Date.now()+jm*3600e3,th:[]});const nd=r.disp[r.disp.length-1],no=trpOf(r,nd);nd.th.push({t:clock(),dr:'icc',x:'Aduan '+tkOf(r)+' diteruskan ke TROOPS · nomor tiket '+no+' · '+r.kat+' di '+r.ruas+'. Prioritas '+sf.toLowerCase()+', batas '+bt+'. Rujukan aduan '+tkOf(r)+'.'},{t:clock(),dr:'sis',x:'TROOPS meneruskan tiket '+no+' ke PIC '+unS(to)+' (simulasi)'});r.log.push({t:clock(),x:'Tiket TROOPS '+no+' dibuat · PIC '+to+' · '+sf.toLowerCase()+' · batas '+bt,k:'p'});
+  if(r.cv)r.cv.disp=r.disp;audit('Disposisi',r.id+' → '+to);const kb=$('#aKb')&&$('#aKb').checked;if(kb)notify(r,dispMsg(r,to),'Kabar disposisi');if(kb)sendKode(r,1);window.BEaksi&&BEaksi(r,'disposisi',{ke:to,sifat:sf,batas:bt,catatan:($('#aNt')||{}).value||'',kabari:!!kb,teks:kb?dispMsg(r,to):undefined});ICC.toast('Diteruskan ke TROOPS · tiket '+esc(trpOf(r,r.disp[r.disp.length-1]))+' · PIC '+esc(to)+(kb?' · pelapor sudah dikabari':''));window.CVrefresh&&window.CVrefresh();det()});
  const kpv=()=>{const p=$('#aKbPv');if(p)p.textContent=$('#aKb').checked?'“'+dispMsg(r,$('#aTo').value)+'”':''};$('#aTo')?.addEventListener('change',kpv);$('#aKb')?.addEventListener('change',kpv);kpv();
  $$('[data-rp]').forEach(b=>b.onclick=()=>{repOpen=+b.dataset.rp;det()});
+ $('#evGo')?.addEventListener('click',()=>{const e=evOf(r);window.KR&&KR.open(e.id)});
+ $('#evSend')?.addEventListener('click',()=>{const e=evOf(r),m=evMsg(e);let n=0;evRows(e).filter(o=>!o.evSent).forEach(o=>{const x=find(o.id);o.evSent=clock();o.st='sedang';o.by='Petugas CC · info resmi kejadian';o.resp=o.resp||3;(o.log=o.log||[]).push({t:clock(),x:'Info resmi kejadian '+e.id+' dikirim ke pelapor lewat '+CH[o.ch][0]+' (simulasi): “'+m+'”',k:'y'});n++});audit('Info resmi kejadian',e.id+' → '+n+' pelapor');ICC.toast('Info resmi terkirim ke '+n+' pelapor');window.CVrefresh&&window.CVrefresh();det()});
  $$('[data-bkok]').forEach(b=>b.onclick=()=>{const d=r.disp[+b.dataset.bkok];d.bkOk=clock();(d.th=d.th||[]).push({t:clock(),dr:'icc',x:'Bukti penanganan diperiksa dan diterima.'});r.log.push({t:clock(),x:'Bukti foto dari '+d.to+' diterima',k:'g'});if(r.cv){r.cv.disp=r.disp;r.cv.log=r.log}audit('Bukti diterima',r.id+' ← '+d.to);window.CVrefresh&&window.CVrefresh();det()});
  $$('[data-bkno]').forEach(b=>b.onclick=()=>{const d=r.disp[+b.dataset.bkno];(d.th=d.th||[]).push({t:clock(),dr:'icc',x:'Bukti ditolak: foto belum menunjukkan hasil penanganan dengan jelas. Mohon kirim foto ulang dari lokasi.'});d.st='belum';d.bukti=[];d.rep='';d.ack=d.ack||clock();d.rem=d.rem||clock();d.at=Date.now()-SIM.rem;r.log.push({t:clock(),x:'Bukti dari '+d.to+' ditolak · unit diminta mengirim ulang',k:'r'});if(r.cv){r.cv.disp=r.disp;r.cv.log=r.log}audit('Bukti ditolak',r.id+' ← '+d.to);ICC.toast('Bukti ditolak · unit diminta kirim foto ulang','o');window.CVrefresh&&window.CVrefresh();det()});
  $$('.ad-bk figure').forEach(f=>f.onclick=()=>{const d=r.disp[+f.dataset.fj],x=d.bukti[+f.dataset.fq];const o=document.createElement('div');o.className='ad-zoom';o.innerHTML=`<div>${fotoSVG(x)}<p>${esc(x.ph||'')} · ${esc(x.lok||'')} · ${esc(x.w||'')} WIB · Petugas ${esc(x.oleh||'')} · klik untuk menutup</p></div>`;o.addEventListener('click',()=>o.parentNode.removeChild(o));document.body.appendChild(o)});
@@ -4689,7 +4680,7 @@ const rateTick=(r,now)=>{if(stat(r).g!=='dn')return false;const t=r.cv||r.o;if(!
  const n=(r.disp||[]).some(d=>d.bkOk)||!(r.disp||[]).length?5:4,k=KOM[n],x=k[(String(r.id).length)%k.length];t.rating={n,x,t:clock()};r.log.push({t:clock(),x:'⭐ Pelapor memberi penilaian '+n+'/5: “'+x+'”',k:'g'});if(r.cv)r.cv.log=r.log;window.BEaksi&&BEaksi(r,'penilaian',{nilai:n,komentar:x});return true};
 const SIMREP={'Penerangan jalan / PJU':'Lampu PJU di lokasi sudah diganti dan menyala normal kembali.','Perangkat CCTV / ITS':'Perangkat CCTV sudah diperbaiki dan kembali menayangkan gambar normal.','Fasilitas rest area':'Fasilitas di rest area sudah diperbaiki dan dapat digunakan kembali.','Transaksi / saldo':'Transaksi sudah dicek; selisih saldo dikembalikan ke kartu pelapor dalam 3 hari kerja.','Kondisi jalan':'Kerusakan jalan di lokasi sudah ditambal sementara; perbaikan permanen dijadwalkan.'};
 const SIM={ack:8e3,lok:16e3,rem:22e3,rep:35e3};
-const seed=(r,d)=>{const t0=r.jam||clock(),by=unS(d.to);d.th=[{t:t0,dr:'icc',x:'Disposisi tiket '+tkOf(r)+' · '+r.kat+' di '+r.ruas+'. Mohon laporan penyelesaian beserta foto bukti.'},{t:t0,dr:'sis',x:'🔔 Notifikasi terkirim ke petugas unit lewat WA & email (simulasi)'}];
+const seed=(r,d)=>{const t0=r.jam||clock(),by=unS(d.to);d.th=[{t:t0,dr:'icc',x:'Aduan '+tkOf(r)+' diteruskan ke TROOPS · nomor tiket '+trpOf(r,d)+' · '+r.kat+' di '+r.ruas+'. Rujukan aduan '+tkOf(r)+'.'},{t:t0,dr:'sis',x:'TROOPS meneruskan tiket '+trpOf(r,d)+' ke PIC '+by+' (simulasi)'}];
  const p=simPetugas(d);d.ack=d.ack||t0;d.th.push({t:t0,dr:'unit',x:'Diterima. Tiket '+tkOf(r)+' kami teruskan ke tim lapangan, petugas: '+p});
  if(d.late)d.th.push({t:t0,dr:'sis',x:'⏰ Pengingat otomatis: '+d.late});
  if(d.st==='selesai'){d.rep=d.rep||SIMREP[r.kat]||repDef(r);const w=d.repAt||t0,f={ph:'bukti',w,lok:r.ruas,oleh:p,sn:String(1e5+((r.id||'').length*7919)%9e5)};d.th.push({t:w,dr:'unit',x:'Selesai: '+d.rep,f});d.bukti=d.bukti&&d.bukti.length?d.bukti:[f];d.bkOk=d.bkOk||w}};
@@ -6114,6 +6105,7 @@ function render(){const e=cur(),l=e.lv||e.ai,L=LV[l],R=rek(e,l),now=clk(),el=now
    ${e.lv?'':'<p class="kr-note">SOP berjalan setelah level ditetapkan manusia. Sebelum itu AI hanya menyiapkan.</p>'}</div>
 
   <div class="s-c"><h3>Rekomendasi AI <span class="kr-sub">disiapkan AI · dikirim setelah disetujui manusia</span></h3>
+   ${(()=>{const L=window.ADevRows?ADevRows(e.id):[];return L.length?`<div class="kr-r kr-ad"><h4>🔗 Aduan tentang kejadian ini · ${L.length}</h4>${L.map(o=>`<p data-adid="${o.id}"><b>${o.id}</b> ${o.x.length>60?o.x.slice(0,58)+'…':o.x} <span class="${o.evSent?'g':'r'}">${o.evSent?'sudah dapat info resmi':'belum dibalas'}</span></p>`).join('')}</div>`:''})()}
    <div class="kr-r"><h4>⏱ Kecepatan</h4><p>Holding statement paling lambat <b>T+${R.dl} mnt (${hm(e.t0+R.dl*60)})</b> · ${e.done.hold?'<span class="g">sudah terkirim</span>':now>e.t0+R.dl*60?'<span class="r">terlambat '+Math.ceil((now-e.t0-R.dl*60)/60)+' mnt</span>':'<span class="y">sisa '+Math.floor((e.t0+R.dl*60-now)/60)+' mnt</span>'}</p></div>
    <div class="kr-r"><h4>✎ Narasi (draf holding statement)</h4><div class="kr-dr">${esc(R.nar)}</div>
     <div class="kr-kp"><div><small>Pesan kunci</small>${R.pesan.map(x=>`<span class="g">✓ ${esc(x)}</span>`).join('')}</div><div><small>Hindari</small>${R.hindari.map(x=>`<span class="r">✕ ${esc(x)}</span>`).join('')}</div></div></div>
@@ -6128,6 +6120,7 @@ function render(){const e=cur(),l=e.lv||e.ai,L=LV[l],R=rek(e,l),now=clk(),el=now
   </div></div>
  </div></div>`;
  $('#krBack').onclick=()=>window.ICCshow('dash');
+ $$('[data-adid]',sec).forEach(x=>x.onclick=()=>window.ADopen&&ADopen(x.dataset.adid));
  $$('[data-e]',sec).forEach(x=>x.onclick=()=>{sel=x.dataset.e;render()});
  $$('[data-lv]',sec).forEach(b=>b.onclick=()=>{const v=+b.dataset.lv;e.lv=v;e.lvBy='Supervisor CC (DEMO)';e.lvAt=clk();audit('Penetapan level krisis',e.id+' · '+LV[v].n+(v!==e.ai?' (berbeda dari usulan AI '+LV[e.ai].n+')':'')+' · '+e.lvBy);toast(LV[v].n+' ditetapkan. SOP berjalan.',v===3?'r':'y');render();badge()});
  $$('[data-st]',sec).forEach(b=>b.onclick=()=>{const k=b.dataset.st;if(e.done[k])delete e.done[k];else{e.done[k]=clk();audit('SOP krisis',e.id+' · '+k+' selesai')}render()});
@@ -6181,125 +6174,6 @@ let tries=0;const t=setInterval(()=>{if(lay()||++tries>40)clearInterval(t)},150)
 new MutationObserver(()=>{if(side.classList.contains('sd'))MAP.forEach(([k,key])=>{const n=find(k);if(n)icon(n,key)})}).observe(side,{childList:true});
 })();
 
-/* Masuk sebagai Pusat atau Anak usaha (tanpa kata sandi).
-   Anak usaha hanya melihat disposisi yang ditujukan ke unitnya, dengan tampilan yang sama. */
-(function(){
-const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const PUB=['Unit Operasi Ruas','Unit Layanan Transaksi','Unit Layanan Digital','Unit Hukum & Klaim','Anak usaha · Operator Jalan Tol (Command Center, CCTV & layanan lalu lintas)','Anak usaha · Pemeliharaan Jalan','Anak usaha · Pengelola Rest Area','Anak usaha · Layanan Derek & Ambulans'];
-let GC=null;
-const groups=()=>{if(GC)return GC;if(typeof window.JMDISP!=='function')return GC=[['Anak usaha & unit',PUB]];
- const S=new Set(),rs=['Japek · KM 47','JORR · KM 21','Cipularang · KM 88','Surabaya–Gempol · KM 31','Semarang–Solo · KM 432','Bali Mandara','Palikanci','Jagorawi','Belmera','Balikpapan–Samarinda','Manado–Bitung','Pandaan–Malang','Solo–Ngawi','Ngawi–Kertosono','Kunciran–Cengkareng','—'],ks=['PJU','Perangkat CCTV / ITS','Fasilitas rest area','Layanan derek','Transaksi / saldo','Kondisi jalan','Aplikasi','Layanan petugas'];
- rs.forEach(ru=>ks.forEach(k=>{try{(JMDISP({ruas:ru,kat:k,x:''}).groups||[]).forEach(([,it])=>it.forEach(u=>S.add(u)))}catch(e){}}));
- const ORD=[['Anak usaha','Anak usaha pendukung'],['Regional','Regional'],['Pengelola ruas','Anak usaha pengelola ruas'],['Kantor pusat','Kantor pusat']];
- const G=ORD.map(([k,l])=>[l,[...S].filter(u=>u.startsWith(k+' · ')).sort()]).filter(g=>g[1].length);
- G.push(['Unit internal',PUB.filter(u=>!/^Anak usaha/.test(u))]);return GC=G};
-const nm=u=>String(u||'').replace(/^(Anak usaha|Pengelola ruas|Regional|Kantor pusat|Unit internal) · /,'');
-const ROLE='icc-role';
-const getRole=()=>{try{return sessionStorage.getItem(ROLE)||'pusat'}catch(e){return 'pusat'}};
-const setRole=v=>{try{sessionStorage.setItem(ROLE,v)}catch(e){}};
-
-/* ---------- pilihan peran di halaman masuk ---------- */
-function loginPick(){const go=$('#lgGo');if(!go||$('#lgRole'))return;
- const w=document.createElement('div');w.id='lgRole';w.className='lg-role';
- w.innerHTML=`<div class="lg-rl">Masuk sebagai</div>
- <div class="lg-rt"><button type="button" data-r="pusat" class="on"><b>Pusat</b><span>Corporate Communication</span></button><button type="button" data-r="unit"><b>Anak usaha / unit</b><span>Menerima disposisi</span></button></div>
- <select id="lgUnit" hidden>${groups().map(([g,it])=>`<optgroup label="${esc(g)}">${it.map(u=>`<option value="${esc(u)}">${esc(nm(u))}</option>`).join('')}</optgroup>`).join('')}</select>`;
- go.parentNode.insertBefore(w,go);
- ['lgEm','lgPw'].forEach(id=>{const i=document.getElementById(id);if(!i)return;const l=document.querySelector('label[for="'+id+'"]');l&&l.classList.add('lg-hide');const f=i.closest('.lg-f');f&&f.classList.add('lg-hide')});
- ['.lg-row','.lg-or','#lgSso'].forEach(q=>{const e=document.querySelector('#lgv '+q);e&&e.classList.add('lg-hide')});
- [...document.querySelectorAll('#lgv p,#lgv div')].forEach(e=>{if(e.children.length===0&&/^Gunakan email kantor/.test(e.textContent.trim()))e.textContent='Pilih peran Anda, lalu masuk.'});
- const nt=document.getElementById('lgNote');if(nt)nt.innerHTML='Mockup DEMO: tidak perlu email atau kata sandi.<br>Akses hanya untuk pegawai yang berwenang.';
- const btn=$$('[data-r]',w),sel=$('#lgUnit',w);
- const lab=()=>{const u=$('[data-r].on',w).dataset.r==='unit';sel.hidden=!u;go.lastChild&&go.lastChild.nodeType===3?go.lastChild.textContent=u?'Masuk ke portal unit':'Masuk ke Command Center':0};
- btn.forEach(b=>b.onclick=()=>{btn.forEach(x=>x.classList.toggle('on',x===b));lab()});
- go.addEventListener('click',()=>{const u=$('[data-r].on',w).dataset.r==='unit';setRole(u?sel.value:'pusat')},true);
- const f=go.closest('form');f&&f.addEventListener('submit',()=>{const u=$('[data-r].on',w).dataset.r==='unit';setRole(u?sel.value:'pusat')},true)}
-loginPick();setTimeout(loginPick,300);
-
-/* ---------- portal unit ---------- */
-const main=$('.main');if(!main)return;
-const sec=document.createElement('section');sec.className='slv unv';sec.id='unv';sec.hidden=true;main.appendChild(sec);
-window.ICCV=window.ICCV||{};window.ICCV.un=['#unv','portal-unit','Disposisi Masuk','UNrender'];
-let U=null,tab='op',sel=null;
-const mine=()=>{const A=window.ADunit?ADunit.rows():[];const out=[];A.forEach(r=>(r.disp||[]).forEach((d,j)=>{if(d.to===U)out.push({r,d,j})}));return out.sort((a,b)=>(b.d.at||0)-(a.d.at||0))};
-const stOf=d=>d.st==='selesai'?['Laporan terkirim','g']:d.ack?['Sedang ditangani','y']:['Belum diterima','r'];
-function render(){if(!U)return;if(tab==='pk')return renderPk();const L=mine(),op=L.filter(x=>x.d.st!=='selesai'),dn=L.filter(x=>x.d.st==='selesai'),S=tab==='op'?op:dn;
- const cur=sel&&L.find(x=>x.r.id===sel.id&&x.j===sel.j);
- sec.innerHTML=`<div class="s-top"><h1>Disposisi Masuk</h1><span class="s-demo">DEMO DATA</span><span class="un-who">${esc(nm(U))}</span></div>
- <div class="un-g"><div class="s-c un-l"><div class="un-tabs"><button type="button" data-t="op" class="${tab==='op'?'on':''}">Perlu ditindaklanjuti <i>${op.length}</i></button><button type="button" data-t="dn" class="${tab==='dn'?'on':''}">Selesai <i>${dn.length}</i></button><button type="button" data-t="pk" class="${tab==='pk'?'on':''}">Info pekerjaan <i>${(window.PKUlist?PKUlist(U):[]).length}</i></button></div>
- ${S.length?S.map(x=>{const s=stOf(x.d);return`<div class="un-it ${cur&&cur.r.id===x.r.id&&cur.j===x.j?'on':''}" data-id="${esc(x.r.id)}" data-j="${x.j}"><div class="un-ih"><b>${esc(ADunit.tk(x.r))}</b><span class="ap ${s[1]}">${s[0]}</span></div><p>${esc(x.r.first||x.r.x)}</p><div class="un-im"><span>${esc(x.r.kat)} · ${esc(x.r.ruas)}</span>${x.d.st!=='selesai'&&window.ADtenggat?`<em>${esc(ADtenggat(x.d))}</em>`:''}</div></div>`}).join(''):`<p class="un-e">${tab==='op'?'Tidak ada disposisi yang perlu ditindaklanjuti.':'Belum ada disposisi yang selesai.'}</p>`}</div>
- <div class="s-c un-d">${cur?det(cur):'<p class="un-e">Pilih disposisi di kiri untuk melihat isi dan membalas ke Corporate Communication Pusat.</p>'}</div></div>`;
- $$('[data-t]',sec).forEach(b=>b.onclick=()=>{tab=b.dataset.t;sel=null;render()});
- $$('.un-it',sec).forEach(e=>e.onclick=()=>{sel={id:e.dataset.id,j:+e.dataset.j};render()});
- if(cur)bindDet(cur);badge(op.length)}
-function det(x){const r=x.r,d=x.d,s=stOf(d);
- return`<div class="un-dh"><div><b>${esc(ADunit.tk(r))}</b> <span class="ap ${s[1]}">${s[0]}</span></div>${d.st!=='selesai'&&window.ADtenggat?`<em>${esc(ADtenggat(d))}</em>`:''}</div>
- <div class="un-q"><span>Isi aduan (data pribadi pelapor disembunyikan)</span><p>${esc(r.first||r.x)}</p><small>${esc(r.kat)} · ${esc(r.ruas)} · masuk ${esc(r.jam||'')}</small></div>
- <h4>Percakapan dengan Corporate Communication Pusat</h4>
- <div class="un-th">${(d.th||[]).map(m=>`<div class="un-m ${m.dr}"><span>${m.dr==='unit'?esc(nm(U)):m.dr==='icc'?'Corporate Communication Pusat':'Sistem'} · ${esc(m.t)}</span><p>${esc(m.x)}</p>${m.f?`<div class="un-f">📎 BUKTI PENYELESAIAN.JPG</div>`:''}</div>`).join('')}</div>
- ${d.st==='selesai'?`<p class="un-ok">✓ Laporan penyelesaian sudah terkirim ${esc(d.repAt||'')}. Corporate Communication Pusat akan mengabari pelapor.</p>`:`
- ${d.ack?'':`<div class="un-a"><input id="unPtg" placeholder="Nama petugas lapangan (opsional)"><button type="button" class="s-btn" id="unAck">Terima disposisi</button></div>`}
- <div class="un-a"><input id="unMsg" placeholder="Kirim progres, mis. tim sudah di lokasi…"><button type="button" class="s-btn" id="unSend">Kirim progres</button></div>
- <div class="un-rep"><label for="unRep">Laporan penyelesaian</label><textarea id="unRep" rows="3" placeholder="Tuliskan hasil penanganan, mis. lampu PJU sudah diganti dan menyala normal."></textarea>
- <label class="un-ph"><input type="checkbox" id="unPh" checked> Lampirkan foto bukti · BUKTI PENYELESAIAN.JPG</label>
- <button type="button" class="s-btn pri" id="unRepS">Kirim laporan penyelesaian</button></div>`}`}
-function bindDet(x){const r=x.r,j=x.j;
- const a=$('#unAck');a&&(a.onclick=()=>{ADunit.act(r,j,'ack',($('#unPtg').value||'').trim(),nm(U));ICC.toast('Disposisi diterima');render()});
- const s=$('#unSend');s&&(s.onclick=()=>{const v=$('#unMsg').value.trim();if(!v)return ICC.toast('Tulis progres dulu','o');ADunit.act(r,j,'msg',v,nm(U));render()});
- const p=$('#unRepS');p&&(p.onclick=()=>{const v=$('#unRep').value.trim();if(!v)return ICC.toast('Isi laporan penyelesaian dulu','o');if(!$('#unPh').checked)return ICC.toast('Lampirkan foto bukti dulu','o');ADunit.act(r,j,'rep',v,nm(U));ICC.toast('Laporan penyelesaian terkirim ke Corporate Communication Pusat','g');tab='dn';render()})}
-function badge(n){const b=$('#unBd');if(b){b.textContent=n||'';b.style.display=n?'':'none'}}
-
-/* ---------- kirim info pekerjaan / gangguan ke Pusat (nota dinas) ---------- */
-let pkSel=null;
-const PKST=s=>/terbit/i.test(s)?'g':/Disetujui|Diverifikasi/.test(s)?'y':/verifikasi/i.test(s)?'p':'r';
-function renderPk(){const L=window.PKUlist?PKUlist(U):[],cur=pkSel&&L.find(e=>e.id===pkSel),op=mine().filter(x=>x.d.st!=='selesai').length,dn=mine().length-op;
- sec.innerHTML=`<div class="s-top"><h1>Info Pekerjaan</h1><span class="s-demo">DEMO DATA</span><span class="un-who">${esc(nm(U))}</span></div>
- <div class="un-g"><div class="s-c un-l"><div class="un-tabs"><button type="button" data-t="op">Perlu ditindaklanjuti <i>${op}</i></button><button type="button" data-t="dn">Selesai <i>${dn}</i></button><button type="button" data-t="pk" class="on">Info pekerjaan <i>${L.length}</i></button></div>
- <button type="button" class="s-btn pri un-new" id="pkNew">＋ Kirim nota pekerjaan baru</button>
- ${L.length?L.map(e=>`<div class="un-it ${cur&&cur.id===e.id?'on':''}" data-pk="${esc(e.id)}"><div class="un-ih"><b>${esc(e.id)}</b><span class="ap ${PKST(e.stt)}">${esc(e.stt)}</span></div><p>${esc(e.pk)} · ${esc(e.ruas)} KM ${esc(e.km)}</p><div class="un-im"><span>${esc(e.nd||'')}</span></div></div>`).join(''):'<p class="un-e">Belum ada nota yang dikirim.</p>'}</div>
- <div class="s-c un-d">${cur?pkDet(cur):pkForm()}</div></div>`;
- $$('[data-t]',sec).forEach(b=>b.onclick=()=>{tab=b.dataset.t;sel=null;render()});
- $$('[data-pk]',sec).forEach(b=>b.onclick=()=>{pkSel=b.dataset.pk;render()});
- $('#pkNew').onclick=()=>{pkSel=null;render()};
- const g=$('#pkSend');g&&(g.onclick=pkSend);badge(op)}
-const RU=['Jakarta–Cikampek','Jagorawi','JORR (Seksi E & W2S)','Cawang–Tomang–Pluit','Jakarta–Tangerang','Kunciran–Cengkareng','Kunciran–Serpong','Prof. Dr. Ir. Sedyatmo','Cipularang','Padaleunyi','Palimanan–Kanci','Semarang Seksi A, B, C','Surabaya–Gempol','Bali Mandara'];
-function pkForm(){const d=new Date(Date.now()+864e5),p=n=>String(n).padStart(2,'0'),dt=(x,h)=>`${x.getFullYear()}-${p(x.getMonth()+1)}-${p(x.getDate())}T${p(h)}:00`,d2=new Date(d.getTime()+864e5);
- return`<div class="un-dh"><div><b>Nota pekerjaan / gangguan baru</b></div><em>dikirim ke Corporate Communication Pusat</em></div>
- <p class="un-hint">Isi rencana pekerjaan atau gangguan di ruas Anda. Pusat memeriksa, meminta verifikasi ${esc(window.ICC_OPS||'pusat kendali')}, lalu menyiapkan info publik di semua kanal.</p>
- <div class="pk-f">
- <label>Nomor nota dinas<input id="pkNd" value="ND-${p(d.getDate())}${p(d.getMonth()+1)}/UNIT/${d.getFullYear()}"></label>
- <label>Jenis<select id="pkCat"><option value="pres">Pekerjaan jalan / preservasi</option><option value="ins">Gangguan mendadak (jalur cepat)</option><option value="rek">Rekayasa lalu lintas</option></select></label>
- <label class="w2">Jenis pekerjaan<input id="pkPk" value="Pemeliharaan perkerasan (overlay)"></label>
- <label>Ruas tol<select id="pkRu">${RU.map(r=>`<option>${esc(r)}</option>`).join('')}</select></label>
- <label>Lokasi KM<input id="pkKm" value="52+400 s.d. 52+800"></label>
- <label>Arah<input id="pkAr" value="Cikampek"></label>
- <label>Lajur<span class="pk-ln"><select id="pkCl"><option>1</option><option selected>2</option><option>3</option></select> ditutup dari <select id="pkNl"><option>2</option><option>3</option><option selected>4</option></select></span></label>
- <label>Mulai<input id="pkMu" type="datetime-local" value="${dt(d,22)}"></label>
- <label>Selesai<input id="pkSe" type="datetime-local" value="${dt(d2,5)}"></label>
- <label class="w2">Catatan untuk Pusat<textarea id="pkNt" rows="2">Pekerjaan malam hari. Rambu dan petugas pengatur lalu lintas disiapkan di KM 51.</textarea></label>
- </div><button type="button" class="s-btn pri" id="pkSend">Kirim nota ke Pusat</button>`}
-function pkSend(){const v=id=>($('#'+id).value||'').trim();if(!v('pkKm')||!v('pkPk'))return ICC.toast('Isi jenis pekerjaan dan lokasi KM dulu','o');
- const id=PKUsend({nd:v('pkNd'),cat:v('pkCat'),pk:v('pkPk'),ruas:v('pkRu'),km:v('pkKm'),arah:v('pkAr'),cl:v('pkCl'),nl:v('pkNl'),mu:v('pkMu'),se:v('pkSe'),note:v('pkNt')},U,nm(U));
- ICC.toast('📨 Nota '+id+' terkirim ke Corporate Communication Pusat','g');pkSel=id;render()}
-function pkDet(e){return`<div class="un-dh"><div><b>${esc(e.id)}</b> <span class="ap ${PKST(e.stt)}">${esc(e.stt)}</span></div><em>${esc(e.nd||'')}</em></div>
- <div class="un-q"><span>Isi nota</span><p>${esc(e.pk)} · ${esc(e.ruas)} KM ${esc(e.km)} arah ${esc(e.arah)}</p><small>Lajur ${esc(e.cl)} dari ${esc(e.nl)} ditutup · ${esc((e.mu||'').replace('T',' '))} s.d. ${esc((e.se||'').replace('T',' '))}</small></div>
- <h4>Riwayat dengan Corporate Communication Pusat</h4>
- <div class="un-th">${(e.th||[]).map(m=>`<div class="un-m ${m.dr}"><span>${m.dr==='unit'?esc(nm(U)):m.dr==='icc'?'Corporate Communication Pusat':'Sistem'} · ${esc(m.t)}</span><p>${esc(m.x)}</p></div>`).join('')}</div>`}
-window.UNrender=render;
-
-function enterUnit(u){U=u;window.ICC_UNIT=u;document.documentElement.classList.add('unit-mode');
- const side=$('.side');if(side&&!$('#unNav')){const h=document.createElement('div');h.className='sd-h un-h';h.textContent='Portal unit';const n=document.createElement('div');n.className='nv on';n.id='unNav';n.style.cursor='pointer';n.innerHTML='<span class="ic">✉</span><span class="sd-t">Disposisi Masuk</span><span class="bd" id="unBd"></span>';n.onclick=()=>window.ICCshow('un');side.insertBefore(n,side.firstChild);side.insertBefore(h,n)}
- const usr=$('.top .usr');if(usr){usr.innerHTML=`<div class="av">${esc(nm(u).replace(/^PT\s+/,'').slice(0,2).toUpperCase())}</div><div><b>${esc(nm(u))}</b><span>Portal anak usaha · unit</span></div>`}
- if(!$('#unOut')){const b=document.createElement('button');b.type='button';b.id='unOut';b.className='un-out';b.textContent='Keluar';b.onclick=()=>{try{sessionStorage.removeItem(ROLE);sessionStorage.removeItem('icc-in')}catch(e){}location.hash='';location.reload()};const t=$('.top');t&&t.appendChild(b)}
- const show=window.ICCshow;if(show&&!show._un){const w=function(v){return show.call(this,'un')};w._un=1;window.ICCshow=w}
- window.ICCshow('un');render();setInterval(()=>{if(!sec.hidden&&!sec.contains(document.activeElement))render()},4000)}
-
-/* masuk: tunggu halaman login tertutup */
-const tryEnter=()=>{const lg=$('#lgv');const open=lg&&lg.style.display!=='none'&&document.documentElement.classList.contains('lg-lock');if(open)return false;const r=getRole();if(r&&r!=='pusat'){if(!window.ADunit)return false;enterUnit(r)}return true};
-let n=0;const t=setInterval(()=>{if(tryEnter()||++n>600)clearInterval(t)},250);
-})();
-
 /* ===== Pekerjaan Unit: nota rencana pekerjaan / gangguan dari anak usaha -> diperiksa per isian standar
    -> verifikasi pusat kendali -> info publik di Multichannel. Info disebarkan walau tidak ada aduan. DEMO ===== */
 (function(){
@@ -6346,17 +6220,17 @@ function render(){const A=window.PKUall?PKUall():[];if(!A.length){sec.innerHTML=
  <div class="pu-g">
  <div class="s-c pu-in"><div class="pu-ih"><b>Kotak masuk</b><span>${A.length} nota</span></div>
   <div class="pu-tabs">${TABS.map(([k,n])=>`<button type="button" data-t="${k}" class="${tab===k?'on':''}">${n} <i>${A.filter(x=>grp(x)===k).length}</i></button>`).join('')}</div>
-  ${L.length?L.map(x=>{const c=chip(x);return`<div class="pu-it ${x.id===sel?'on':''}" data-id="${esc(x.id)}"><div class="pu-im"><span>${esc(x.unitN||x.unit)} · ${esc(x.via||'Portal unit')}</span><em class="pu-c ${c[1]}">${c[0]}</em></div><b>${esc(x.pk)}</b><p>${esc(x.ruas)} arah ${esc(x.arah||'?')} · KM ${esc(x.km)}${x.mu?' · '+esc(fd(x.mu)):''}</p>${x.seen?'':'<i class="pu-new">Baru</i>'}</div>`}).join(''):'<p class="pu-e">Tidak ada nota di tab ini.</p>'}
+  ${L.length?L.map(x=>{const c=chip(x);return`<div class="pu-it ${x.id===sel?'on':''}" data-id="${esc(x.id)}"><div class="pu-im"><span>${esc(x.unitN||x.unit)} · ${esc(x.via||'JIMMS')}</span><em class="pu-c ${c[1]}">${c[0]}</em></div><b>${esc(x.pk)}</b><p>${esc(x.ruas)} arah ${esc(x.arah||'?')} · KM ${esc(x.km)}${x.mu?' · '+esc(fd(x.mu)):''}</p>${x.seen?'':'<i class="pu-new">Baru</i>'}</div>`}).join(''):'<p class="pu-e">Tidak ada nota di tab ini.</p>'}
  </div>
  <div class="pu-mid">
   <div class="s-c"><div class="pu-hh"><b>Kabar asli dari unit</b><span class="pu-c b">belum diubah</span></div>
-   <div class="pu-raw"><small>${esc(e.unitN||e.unit)} · ${esc(e.via||'Portal unit')}${e.nd?' · '+esc(e.nd):''}</small><p>“${esc(e.raw||((e.th||[])[0]||{}).x||'')}”</p></div></div>
+   <div class="pu-raw"><small>${esc(e.unitN||e.unit)} · ${esc(e.via||'JIMMS')}${e.nd?' · '+esc(e.nd):''}</small><p>“${esc(e.raw||((e.th||[])[0]||{}).x||'')}”</p></div></div>
   <div class="s-c"><div class="pu-hh"><b>Hasil baca AI · diperiksa per isian standar</b><span>${ok} dari 8 isian lengkap${g.cl?' · 1 bentrok':''}</span></div>
    <div class="pu-bar"><i style="width:${ok/8*100}%"></i></div>
    <div class="pu-std">${S.map(x=>`<div class="pu-sr ${x[1]}"><span>${x[0]}</span><span><b>${esc(x[2])}</b>${x[3]?`<em>${esc(x[3])}</em>`:''}</span><i>${{ok:'✓',w:'!',x:'✕',p:'⏳'}[x[1]]}</i></div>`).join('')}</div>
    ${C.length?`<div class="pu-cl ${e.clashOk?'ok':''}"><b>⇄ Cek data lain</b><p>${C.map(o=>`Berdekatan dengan <b>${esc(o.pk)}</b> KM ${esc(o.km)} arah ${esc(o.arah)}, ${esc(fd(o.mu))} (${esc(o.unitN||o.unit)}).`).join(' ')} Dua penutupan lajur berdekatan di jam yang sama.</p>${e.clashOk?'<span class="pu-c g">✓ sudah dikoordinasikan</span>':'<button type="button" class="s-btn sm" id="puClOk">Tandai sudah dikoordinasikan</button>'}</div>`:''}
   </div>
-  ${S.some(x=>['w','x'].includes(x[1]))||C.length&&!e.clashOk?`<div class="s-c pu-ask"><b>Pertanyaan balik ke unit · disusun AI, dikirim petugas</b><textarea id="puQ" rows="4">${esc(question(e,S,C))}</textarea><div class="pu-ab"><button type="button" class="s-btn pri" id="puQS" ${e.stt==='Menunggu jawaban unit'?'disabled':''}>${e.stt==='Menunggu jawaban unit'?'Menunggu jawaban unit…':'Kirim pertanyaan ke unit'}</button></div></div>`:''}
+  ${S.some(x=>['w','x'].includes(x[1]))||C.length&&!e.clashOk?`<div class="s-c pu-ask"><b>Pertanyaan balik ke unit lewat ${esc(e.via||'JIMMS')} · disusun AI, dikirim petugas</b><textarea id="puQ" rows="4">${esc(question(e,S,C))}</textarea><div class="pu-ab"><button type="button" class="s-btn pri" id="puQS" ${e.stt==='Menunggu jawaban unit'?'disabled':''}>${e.stt==='Menunggu jawaban unit'?'Menunggu jawaban unit…':'Kirim pertanyaan ke unit'}</button></div></div>`:''}
  </div>
  <div class="pu-r">
   <div class="s-c"><div class="pu-hh"><b>Catatan resmi (sumber)</b></div>
@@ -6372,7 +6246,7 @@ function render(){const A=window.PKUall?PKUall():[];if(!A.length){sec.innerHTML=
  $('#puBack').onclick=()=>window.ICCshow('cc');
  $$('[data-t]',sec).forEach(b=>b.onclick=()=>{tab=b.dataset.t;sel=null;render()});
  $$('.pu-it',sec).forEach(b=>b.onclick=()=>{sel=b.dataset.id;render()});
- const q=$('#puQS');q&&(q.onclick=()=>{PKUmsg(e.id,$('#puQ').value.trim(),fixOf(e));ICC.toast('↩ Pertanyaan dikirim ke '+(e.unitN||'unit'),'y');render()});
+ const q=$('#puQS');q&&(q.onclick=()=>{PKUmsg(e.id,$('#puQ').value.trim(),fixOf(e));ICC.toast('↩ Pertanyaan dikirim lewat '+(e.via||'JIMMS')+' ke '+(e.unitN||'unit'),'y');render()});
  const v=$('#puVer');v&&(v.onclick=()=>{PKUverify(e.id);render()});
  const c=$('#puClOk');c&&(c.onclick=()=>{PKUclashOk(e.id);render()});
  badge()}
