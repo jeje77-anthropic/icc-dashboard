@@ -285,6 +285,7 @@ function pkuStrip(){const v=$('#pbv .pb-v');if(!v)return;let w=$('#pkuIn');if(!w
  $$('[data-pku]',w).forEach(b=>b.onclick=()=>window.PKUopen(b.dataset.pku))}
 window.PKUall=()=>E.filter(e=>e.unit);
 window.PKUget=id=>E.find(e=>e.id===id&&e.unit);
+window.PBev=id=>E.find(e=>e.id===id);
 window.PKUseen=id=>{const e=window.PKUget(id);if(!e||e.seen)return;e.seen=1;if(e.stt==='Menunggu pemeriksaan Pusat'){e.stt='Sedang diperiksa Pusat';pkTh(e,'icc','Nota diterima Corporate Communication Pusat dan sedang diperiksa.')}pkuSave()};
 window.PKUverify=id=>{const e=window.PKUget(id);if(e)pkuAsk(e,gate(e))};
 window.PKUmsg=(id,x,fix)=>{const e=window.PKUget(id);if(!e)return;pkTh(e,'icc',x);e.asked=1;e.stt='Menunggu jawaban unit';log('Pertanyaan ke unit',e.id);pkuSave();

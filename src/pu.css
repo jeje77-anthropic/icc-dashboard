@@ -93,3 +93,5 @@ html.light .pu-raw,html.light .pu-rec div,html.light .pu-m,html.light .pu-ask te
 .puv .pv-tb tr.ok td b{color:inherit}.puv .pv-tb tr.ok th{color:#9fb3cf}
 .puv .pv-tb td b{color:#e8eef8!important}.puv .pv-tb tr{border-top:1px solid #1d3a60!important}.puv .pv-tb th,.puv .pv-tb td{border-top:0!important;border-bottom:0!important}
 [data-theme=light] .puv .pv-tb td b{color:#0d1a2e!important}[data-theme=light] .puv .pv-tb tr{border-top-color:#e3e9f2!important}
+.pv-kv em.pv-h12{margin-top:6px;font-size:14px;color:#8fb8ff}.pv-kv em.pv-h12.late{color:#ff8a95}
+[data-theme=light] .pv-kv em.pv-h12{color:#1f4fa8}
