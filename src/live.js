@@ -27,21 +27,25 @@ const POOL=[
  {pf:'IG',u:'@bali.demo',rd:'bali',f:.5,ruas:'Nusa Dua–Benoa · GT Ngurah Rai',kat:'Transaksi / saldo',type:'Keluhan',sent:'neg',x:'Kartu ditolak di GT Ngurah Rai padahal saldo cukup.'},
  {pf:'X',u:'@bitung_demo',rd:'manbit',f:.5,ruas:'Manado–Bitung · KM 25',kat:'Fasilitas rest area',type:'Pertanyaan',sent:'neu',x:'Tol Manado–Bitung sudah ada rest area belum ya?'},
  {pf:'TH',u:'@surabaya_demo',rd:'ngsby',f:.85,ruas:'Surabaya–Mojokerto · GT Waru',kat:'Antrean gerbang',type:'Apresiasi',sent:'pos',x:'GT Waru pagi ini lancar, petugasnya sigap. Terima kasih!'}];
-let i=0,on=true,timer=null,n=0;const MAX=30;
+let i=0,on=true,timer=null,n=0;const MAX=60;
 const lay=document.createElement('div');lay.className='lv-lay';box.appendChild(lay);const NS='http://www.w3.org/2000/svg',G=document.createElementNS(NS,'g');G.setAttribute('class','lv-g');svg.appendChild(G);
 /* toggle chip in the map header */
 const head=box.closest('.card')&&box.closest('.card').querySelector('.ch .r');
 const chip=document.createElement('button');chip.className='lv-chip on';chip.type='button';chip.title='Aduan baru dari medsos muncul di peta';
 chip.innerHTML='<i></i>Live aduan';if(head)head.prepend(chip);
-chip.onclick=()=>{on=!on;chip.classList.toggle('on',on);chip.lastChild.textContent=on?'Live aduan':'Live aduan (jeda)';if(on)plan(2500);else clearTimeout(timer)};
+chip.onclick=()=>{on=!on;chip.classList.toggle('on',on);chip.lastChild.textContent=on?'Live aduan':'Live aduan (jeda)';if(on)plan(1200);else clearTimeout(timer)};
 const sp=o=>{const p=svg.querySelector('.rd[data-k="'+o.rd+'"] path.vis');if(!p)return null;return p.getPointAtLength(p.getTotalLength()*o.f)};
 const pt=o=>{const p=svg.querySelector('.rd[data-k="'+o.rd+'"] path.vis');if(!p)return null;const L=p.getTotalLength(),q=p.getPointAtLength(L*o.f),m=p.getScreenCTM(),b=box.getBoundingClientRect();
  if(!m)return null;const P=svg.createSVGPoint();P.x=q.x;P.y=q.y;const s=P.matrixTransform(m);return{x:s.x-b.left,y:s.y-b.top,w:b.width,h:b.height}};
 const live=[],PG=[];let loop=false;
 const place=()=>{const b=box.getBoundingClientRect();
  const m=svg.getScreenCTM(),k=m&&m.a?m.a:1;PG.forEach(g=>{g.core.setAttribute('r',7/k);g.core.setAttribute('stroke-width',2/k);g.ring.setAttribute('r',7/k);g.ring.setAttribute('stroke-width',2/k);g.hit.setAttribute('r',14/k)});
- live.forEach(c=>{const p=pt(c.o);if(!p)return;const right=p.x>p.w*.6;c.el.classList.toggle('lv-l',right);c.el.style.left=(right?p.x-14:p.x+14)+'px';
-  const eh=c.el.offsetHeight||140,up=p.y>p.h*.45;c.el.style.top=Math.max(8,Math.min(p.h-eh-8,up?p.y-eh-12:p.y+12))+'px';
+ /* pop-up tidak saling menumpuk: coba 4 posisi di sekitar titik, kalau semua bertabrakan geser di bawah pop-up sebelumnya */
+ const used=[],B=lay.getBoundingClientRect();document.querySelectorAll('#pop,#mapbox > .wr-k.wr-ov,#mapbox .mz,#mapbox .zoom,#mapbox [class*="zm"]').forEach(x=>{if(!x.offsetParent||x===lay)return;const a=x.getBoundingClientRect();if(a.width&&a.height)used.push({x:a.left-B.left,y:a.top-B.top,w:a.width,h:a.height})});const hit=(r)=>used.some(u=>r.x<u.x+u.w+6&&r.x+r.w+6>u.x&&r.y<u.y+u.h+6&&r.y+r.h+6>u.y);
+ live.forEach(c=>{const p=pt(c.o);if(!p)return;const ew=c.el.offsetWidth||280,eh=c.el.offsetHeight||140,cl=(v,a,z)=>Math.max(a,Math.min(z,v));
+  const r0=p.x>p.w*.6,u0=p.y>p.h*.45,cand=[[r0,u0],[r0,!u0],[!r0,u0],[!r0,!u0]].map(([rt,up])=>({rt,x:cl(rt?p.x-14-ew:p.x+14,8,p.w-ew-8),y:cl(up?p.y-eh-12:p.y+12,8,p.h-eh-8),w:ew,h:eh}));
+  let r=cand.find(q=>!hit(q));if(!r){let best=null,bd=1e9;for(let y=8;y<=p.h-eh-8;y+=24)for(let x=8;x<=p.w-ew-8;x+=24){const q={rt:false,x,y,w:ew,h:eh};if(hit(q))continue;const d=Math.hypot(x+ew/2-p.x,y+eh/2-p.y);if(d<bd){bd=d;best=q}}r=best||cand[0]}
+  used.push(r);c.el.classList.toggle('lv-l',r.rt);c.el.style.left=(r.rt?r.x+ew:r.x)+'px';c.el.style.top=r.y+'px';
   c.el.style.visibility=(p.x<0||p.y<0||p.x>p.w||p.y>p.h)?'hidden':''});
  if(live.length||PG.length)requestAnimationFrame(place);else loop=false};
 const run=()=>{if(!loop){loop=true;requestAnimationFrame(place)}};
@@ -54,9 +58,11 @@ const card=o=>{const old=live.find(c=>c.o===o);if(old){old.el.classList.add('lv-
  el.innerHTML=`<div class="lv-h"><span class="lv-ch" style="background:${c[1]}">${c[0]}</span><b>${esc(o.u)}</b><span class="lab ${LAB[o.type]}">${o.type}</span><button class="lv-x" title="Tutup">×</button></div>
  <div class="lv-r">📍 ${esc(o.ruas)} · ${esc(o.kat)}</div><p>${esc(o.x)}</p>
  <div class="lv-b">${o.t?`<button data-a="cv">Balas di Percakapan Medsos</button><button data-a="ad">🎫 Tiket ${esc(o.t.tick||o.t.id)} · Disposisi</button>`:'<span>Apresiasi · tidak perlu tindak lanjut</span>'}</div>`;
+ /* paling banyak 2 pop-up tampil; yang paling lama ditutup (kecuali sedang disorot mouse) */
+ live.filter(r=>!r.dying&&!r.el.matches(':hover')).slice(0,Math.max(0,live.filter(r=>!r.dying).length-1)).forEach(r=>r.kill&&r.kill());
  lay.append(el);const rec={o,el};live.push(rec);run();
- const kill=()=>{el.classList.add('lv-out');setTimeout(()=>{el.remove();const k=live.indexOf(rec);if(k>-1)live.splice(k,1)},400)};
- let tm=setTimeout(kill,9000);el.onmouseenter=()=>clearTimeout(tm);el.onmouseleave=()=>{tm=setTimeout(kill,3000)};
+ const kill=()=>{if(rec.dying)return;rec.dying=1;el.classList.add('lv-out');setTimeout(()=>{el.remove();const k=live.indexOf(rec);if(k>-1)live.splice(k,1)},400)};
+ rec.kill=kill;let tm=setTimeout(kill,9000);el.onmouseenter=()=>clearTimeout(tm);el.onmouseleave=()=>{tm=setTimeout(kill,3000)};
  el.querySelector('.lv-x').onclick=kill;
  el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{kill();b.dataset.a==='cv'?window.CVopen(o.t.id):window.ADopen(o.t.id)})};
 const pop=()=>{if(!on)return;if(n>=MAX){on=false;chip.classList.remove('on');chip.lastChild.textContent='Live aduan (selesai demo)';return}
@@ -74,6 +80,6 @@ const pop=()=>{if(!on)return;if(n>=MAX){on=false;chip.classList.remove('on');chi
  setTimeout(()=>{g.el.remove();const j=PG.indexOf(g);if(j>-1)PG.splice(j,1)},45000);
  card(o);run();
  plan()};
-const plan=ms=>{clearTimeout(timer);timer=setTimeout(pop,ms??(7000+Math.random()*4000))};
-plan(2500);
+const plan=ms=>{clearTimeout(timer);timer=setTimeout(pop,ms??(3000+Math.random()*2000))};
+plan(1200);
 window.LVpause=()=>{on=false;clearTimeout(timer);chip.classList.remove('on')};}}
