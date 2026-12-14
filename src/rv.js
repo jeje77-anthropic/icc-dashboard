@@ -6,7 +6,7 @@ const clock=()=>($('.clock b')?.textContent||'14:32').slice(0,5).replace(':','.'
 const card=()=>$$('.card').find(c=>/Draf AI Menunggu/.test($('.ch h3',c)?.textContent||''));
 const audit=(a,d)=>window.PBaudit&&window.PBaudit(a,d);
 const DONE=[],ESC=new Set(),CHS={};
-const CHN={Wz:'Waze',WZ:'Waze',GM:'Google Maps',TV:'TV/Media',IG:'Instagram',X:'X',WA:'WhatsApp',f:'Facebook',TT:'TikTok','📰':'Media',TH:'Threads','@':'Threads',YT:'YouTube',APP:'Aplikasi'};
+const CHN={WAZE:'Waze & Google Maps',FB:'Facebook',WEB:'Website',VMS:'Papan VMS',Wz:'Waze',WZ:'Waze',GM:'Google Maps',TV:'TV/Media',IG:'Instagram',X:'X',WA:'WhatsApp',f:'Facebook',TT:'TikTok','📰':'Media',TH:'Threads','@':'Threads',YT:'YouTube',APP:'Aplikasi'};
 const chOf=a=>[...new Set($$('.chs .chi',a).map(c=>c.dataset.ik||c.title||c.textContent.trim()).filter(Boolean))];
 const chSt=(tt,c)=>(CHS[tt]||{})[c]||'ok';
 const src=m=>/Multichannel/i.test(m)?'Multichannel':/hak jawab|klarifikasi|media/i.test(m)?'Media & Reputasi':/rekomendasi|pengalihan/i.test(m)?'Rekomendasi AI':'Command Center';
